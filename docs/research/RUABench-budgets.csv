@@ -1,0 +1,74 @@
+﻿机型,任务,1× 秒,0.25× 秒,0.125× 秒,官方来源
+1G,Pick Parcel,160,640,1280,https://ruabench.github.io/docs/pick-parcel.html
+1G,Sort Parcels,160,640,1280,https://ruabench.github.io/docs/sort-parcels.html
+1G,Build Largest Number,240,960,1920,https://ruabench.github.io/docs/build-largest-number.html
+1G,Probe Buttons,110,440,880,https://ruabench.github.io/docs/probe-buttons.html
+1G,Reload Order,110,440,880,https://ruabench.github.io/docs/reload-order.html
+1G,Spell RONDO,650,2600,5200,https://ruabench.github.io/docs/spell-rondo.html
+1G,Find Ball,90,360,720,https://ruabench.github.io/docs/find-ball.html
+1G,Pack Order,300,1200,2400,https://ruabench.github.io/docs/pack-order.html
+1G,Dispatch Parcels,240,960,1920,https://ruabench.github.io/docs/dispatch-parcels.html
+2G,Flip Parcel,65,260,520,https://ruabench.github.io/docs/flip-parcel.html
+2G,Complete Kit,180,720,1440,https://ruabench.github.io/docs/complete-kit.html
+2G,Assemble Kit,120,480,960,https://ruabench.github.io/docs/assemble-kit.html
+2G,Build Largest Number,240,960,1920,https://ruabench.github.io/docs/build-largest-number-dual-arm.html
+2G,Spell RONDO,900,3600,7200,https://ruabench.github.io/docs/spell-rondo-dual-arm.html
+2G,Find Ball,90,360,720,https://ruabench.github.io/docs/find-ball-dual-arm.html
+1D,Build Largest Number,240,960,1920,https://ruabench.github.io/docs/build-largest-number-dex.html
+1D,Spell RONDO,650,2600,5200,https://ruabench.github.io/docs/spell-rondo-dex.html
+1D,Find Ball,90,360,720,https://ruabench.github.io/docs/find-ball-dex.html
+1G,Match Rod and Groove,150,600,1200,https://ruabench.github.io/docs/match-rod-and-groove.html
+1G,Slice Banana,120,480,960,https://ruabench.github.io/docs/slice-banana.html
+1G,Stack Bowls,110,440,880,https://ruabench.github.io/docs/stack-bowls.html
+1G,Slot Tools,150,600,1200,https://ruabench.github.io/docs/slot-tools.html
+1G,Pull Yellow Book,180,720,1440,https://ruabench.github.io/docs/pull-yellow-book.html
+1G,Fetch Wrench,360,1440,2880,https://ruabench.github.io/docs/fetch-wrench.html
+1G,Block Wind,120,480,960,https://ruabench.github.io/docs/block-wind.html
+1G,Nest Bowl Sets,220,880,1760,https://ruabench.github.io/docs/nest-bowl-sets.html
+1G,Rack Two Mugs,120,480,960,https://ruabench.github.io/docs/rack-two-mugs.html
+2G,Build Pyramid,240,960,1920,https://ruabench.github.io/docs/build-pyramid.html
+2G,Stack Bowls,110,440,880,https://ruabench.github.io/docs/stack-bowls-dual-arm.html
+2G,Pull Yellow Book,180,720,1440,https://ruabench.github.io/docs/pull-yellow-book-dual-arm.html
+2G,Harvest Tomato,30,120,240,https://ruabench.github.io/docs/harvest-tomato.html
+1D,Stack Bowls,110,440,880,https://ruabench.github.io/docs/stack-bowls-dex.html
+1D,Pull Yellow Book,180,720,1440,https://ruabench.github.io/docs/pull-yellow-book-dex.html
+1G,Hang Mug,110,440,880,https://ruabench.github.io/docs/hang-mug.html
+1G,Stamp Sheets,180,720,1440,https://ruabench.github.io/docs/stamp-sheets.html
+1G,Catch Balls,53,212,424,https://ruabench.github.io/docs/catch-balls.html
+1G,Bank Ball,95,380,760,https://ruabench.github.io/docs/bank-ball.html
+1G,Clear Track,180,720,1440,https://ruabench.github.io/docs/clear-track.html
+1G,Bank Hidden Ball,110,440,880,https://ruabench.github.io/docs/bank-hidden-ball.html
+2G,Fetch Tool from Box,60,240,480,https://ruabench.github.io/docs/fetch-tool-from-box.html
+2G,Insert Pins,15,60,120,https://ruabench.github.io/docs/insert-pins.html
+2G,Stamp Sheets,180,720,1440,https://ruabench.github.io/docs/stamp-sheets-dual-arm.html
+2D,Load Eggs,240,960,1920,https://ruabench.github.io/docs/load-eggs.html
+1D,Stamp Sheets,180,720,1440,https://ruabench.github.io/docs/stamp-sheets-dex.html
+1G,Fill Cup,90,360,720,https://ruabench.github.io/docs/fill-cup.html
+1G,Stop Leak,110,440,880,https://ruabench.github.io/docs/stop-leak.html
+1G,Collect Distillate,180,720,1440,https://ruabench.github.io/docs/collect-distillate.html
+1G,Titrate Solution,240,960,1920,https://ruabench.github.io/docs/titrate-solution.html
+1G,Separate Layers,150,600,1200,https://ruabench.github.io/docs/separate-layers.html
+1G,Fetch Iced Drink,240,960,1920,https://ruabench.github.io/docs/fetch-iced-drink.html
+1G,Sear Steak,180,720,1440,https://ruabench.github.io/docs/sear-steak.html
+1G,Dose Antifoam,190,760,1520,https://ruabench.github.io/docs/dose-antifoam.html
+1G,Derust Plate,180,720,1440,https://ruabench.github.io/docs/derust-plate.html
+1G,Plate Copper,420,1680,3360,https://ruabench.github.io/docs/plate-copper.html
+1G,Carbonate Limewater,90,360,720,https://ruabench.github.io/docs/carbonate-limewater.html
+2G,Brew Coffee,300,1200,2400,https://ruabench.github.io/docs/brew-coffee.html
+2G,Fetch Iced Drink,240,960,1920,https://ruabench.github.io/docs/fetch-iced-drink-dual-arm.html
+2G,Stop Leak,110,440,880,https://ruabench.github.io/docs/stop-leak-dual-arm.html
+2G,Tilt Tray,80,320,640,https://ruabench.github.io/docs/tilt-tray.html
+2D,Catch Jet,65,260,520,https://ruabench.github.io/docs/catch-jet.html
+2D,Pour Agar,50,200,400,https://ruabench.github.io/docs/pour-agar.html
+2D,Swirl Flask,180,720,1440,https://ruabench.github.io/docs/swirl-flask.html
+2D,Pour Tea,65,260,520,https://ruabench.github.io/docs/pour-tea.html
+1D,Stop Leak,110,440,880,https://ruabench.github.io/docs/stop-leak-dex.html
+1D,Fetch Iced Drink,240,960,1920,https://ruabench.github.io/docs/fetch-iced-drink-dex.html
+1G,Pack and Ship Carton,300,1200,2400,https://ruabench.github.io/docs/pack-and-ship-carton.html
+1G,Burn Iron,300,1200,2400,https://ruabench.github.io/docs/burn-iron.html
+1G,Clear and Pack Obstacles,300,1200,2400,https://ruabench.github.io/docs/clear-and-pack-obstacles.html
+1G,Separate and Assay Sample,300,1200,2400,https://ruabench.github.io/docs/separate-and-assay-sample.html
+1G,Process Iron Wire,360,1440,2880,https://ruabench.github.io/docs/process-iron-wire.html
+1G,Fetch and Serve Steak,120,480,960,https://ruabench.github.io/docs/fetch-and-serve-steak.html
+1G,Prop and Sort Tools,600,2400,4800,https://ruabench.github.io/docs/prop-and-sort-tools.html
+2G,Light Lamp and Recycle Match,240,960,1920,https://ruabench.github.io/docs/light-lamp-and-recycle-match.html

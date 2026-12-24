@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Skydive 本机验证</title>
+<style>body{background:#f3f6fa;color:#172e43;font:18px system-ui;margin:0}main{max-width:810px;margin:10vh auto;padding:28px}small{font:600 14px system-ui;color:#16675c}article{background:white;border:1px solid #cddae5;border-radius:20px;text-align:center;padding:38px 10px;margin:30px 0}button{background:#1456bc;color:white;border:0;border-radius:12px;font:600 22px system-ui;padding:18px 32px;cursor:pointer;margin:6px}button:disabled{background:#cddae5}h1{font-size:30px}p{line-height:1.7}#info{font-size:15px}#box{min-height:120px}#reset{background:white;color:#174777;font-size:15px;padding:10px 16px}</style>
+<main><small>SKYDIVE　 /　 本机观测实验</small><h1>等待画面更新后再操作</h1>
+<p>请在 Skydive 中输入下方指令</p><p><b>只操作此页。点击“开始”，等按钮出现后按提示选两次，显示完成就停止。</b></p>
+<article><h2 id="label">准备就绪</h2><div id="box"></div><div id="info"></div></article>
+<p>页面只记录本页按钮事件和相对时间，无需登录。Skydive 会共享屏幕，测试前请隐藏敏感内容。</p><button id="reset">重置测试</button></main>
+<script>
+const box=document.querySelector('#box'),label=document.querySelector('#label'),info=document.querySelector('#info');
+let base,round=0,timer,ts,log=[],id;
+function record(kind){let t=Math.round(performance.now()-base);log.push([kind,t]);if(location.hostname==='127.0.0.1')fetch('/event',{method:'POST',body:JSON.stringify({id,kind,t})}).catch(()=>{});return t}
+function btn(text,fn){const b=document.createElement('button');b.innerText=text;b.onclick=fn;box.append(b)}
+function reset(){clearTimeout(timer);id=Math.random().toString(36).slice(2);base=performance.now();log=[];round=0;box.replaceChildren();label.textContent='准备就绪';info.textContent='';btn('开始',()=>{record('start');step()})}
+function step(){round++;box.replaceChildren();label.textContent='正在更新…';const n=round;timer=setTimeout(()=>{const target=Math.floor(Math.random()*3);const options=n===1?['海洋','天空','森林']:['四月','七月','九月'];label.textContent='第 '+n+' 步　请选择「'+options[target]+'」';options.forEach((v,i)=>btn(v,()=>{if(i!==target){record('miss'+n);return}const dt=record('hit'+n)-ts;info.textContent+='　第 '+n+' 步 '+dt+' ms　';if(n===1)step();else{box.replaceChildren();label.textContent='完成';record('done')}}));ts=record('show'+n)},n===1?450:1200)}
+document.querySelector('#reset').onclick=reset;reset();
+</script></html>

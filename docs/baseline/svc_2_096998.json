@@ -1,0 +1,15 @@
+{
+  "env": "osworld.full@0.1",
+  "task": "os__b6781586-6346-41cd-935a-a6b1487918fc@1",
+  "start_ts": 1798118102.7880497,
+  "end_ts": 1798118144.5380845,
+  "steps": 13,
+  "verifier": {
+    "mode": "program",
+    "mode_source": "task",
+    "decided": true,
+    "passed": false,
+    "score": 0.0,
+    "feedback": "OSWorld b6781586-6346-41cd-935a-a6b1487918fc canonical reward=0.0 at commit 315a7603173feadf1b8a85cbc006c93ffe1dc1a1"
+  }
+}

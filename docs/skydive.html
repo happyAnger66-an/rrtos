@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skydive 架构拆解 · 从屏幕到动作</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:75px}body{margin:0;background:#f7f8f6;color:#152538;font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;--blue:#164ddd;--green:#00765e;--orange:#ae470c;--rule:#d7dfe4}main,nav{max-width:1160px;margin:auto;padding:0 32px}header{background:#f7f8f6f5;border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:5}nav,.row,.controls,.tags{display:flex;align-items:center;gap:16px;flex-wrap:wrap}nav{min-height:62px;font-size:14px;gap:24px}nav b{margin-right:auto;font:700 15px monospace;letter-spacing:1px}nav b:before{content:'◢ ';color:var(--blue)}a{color:var(--blue);text-underline-offset:4px}nav a{color:inherit;text-decoration:none}button,select{font:inherit;font-size:14px;background:white;border:1px solid #cad4de;border-radius:7px;padding:6px 14px;color:inherit;cursor:pointer}button:hover,nav a:hover{color:var(--blue);border-color:var(--blue)}button.primary{background:var(--blue);color:white;border-color:var(--blue)}.mono,small,.eyebrow{font:600 12px/1.6 ui-monospace,Consolas,monospace;letter-spacing:1px;color:#51647b}.eyebrow{color:var(--blue);letter-spacing:2px}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,5vw,64px);letter-spacing:-.04em;line-height:1.22;margin:14px 0 20px}h2{font-size:clamp(25px,3vw,35px);letter-spacing:-.025em;line-height:1.35;margin:8px 0 15px}h3{font-size:19px;margin:12px 0 6px}p{color:#44566b}section{padding:48px 0;border-top:1px solid var(--rule)}.intro{padding:50px 0 32px}.lead{font-size:18px;max-width:890px}.stats{display:grid;grid-template-columns:1fr 1fr 1.25fr;margin:28px 0 16px}.stats div{padding-left:25px;border-left:1px solid #cbd6dc}.stats div:first-child{border:0;padding:0}.stats strong{display:block;font:650 clamp(28px,4vw,46px)/1.2 system-ui;color:var(--blue);letter-spacing:-.045em}.stats span,.note,footer{font-size:14px;color:#52657b}.tags{gap:8px}.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600;color:var(--blue);background:#e6eeff}.client{background:#d9f5eb;color:var(--green)}.guess{background:#ffeada;color:var(--orange)}.row{justify-content:space-between}.panel{margin:22px 0 14px;border:1px solid #cdd7df;border-radius:15px;background:white;overflow:hidden}.board{background:radial-gradient(#d8e0ed .8px,transparent 1px) 0 0/16px 16px;padding:28px 5%;position:relative}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:62px 9%;position:relative}.node{position:relative;z-index:1;padding:16px 8px;border:1.5px solid #b9c9da;border-radius:10px;box-shadow:0 3px 6px #18345509;transition:.25s}.node b{display:block;font-size:18px}.node small{font-size:11px;color:#60738c}.node.active{border-color:var(--blue);background:#edf3ff;color:#123ec1;box-shadow:0 0 0 4px #dce7ff}.node svg{vertical-align:middle;margin-right:9px;color:var(--blue)}.node:nth-child(4){grid-area:2/3}.node:nth-child(5){grid-area:2/2}.node:nth-child(6){grid-area:2/1}.arrow{position:absolute;top:50%;left:100%;height:2px;background:#849cb9;width:33%;pointer-events:none}.arrow:after{content:'';position:absolute;right:0;top:-4px;border-left:8px solid #849cb9;border-block:5px solid transparent}.arrow i{position:absolute;width:8px;height:8px;background:var(--blue);border-radius:100%;top:-3px;opacity:0}.active .arrow i{animation:flow 1.3s linear infinite}.paused .arrow i{animation-play-state:paused}@keyframes flow{0%{left:0;opacity:1}95%{opacity:1}100%{left:92%;opacity:0}}.node:nth-child(3) .arrow,.node:nth-child(6) .arrow{width:62px;transform-origin:left;left:50%;top:100%;transform:rotate(90deg)}.node:nth-child(6) .arrow{top:0;transform:rotate(-90deg)}.node:nth-child(4) .arrow,.node:nth-child(5) .arrow{left:-33%;transform:rotate(180deg)}.center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;background:#f1f5fc;padding:3px 14px;border-radius:18px;color:#355982;font:600 12px monospace}.controls{padding:14px 22px;border-block:1px solid var(--rule);gap:9px}.controls small{margin-left:auto}.detail{padding:16px 24px 20px;min-height:137px}.detail h3{margin-top:0}.detail span{vertical-align:middle;margin-left:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px}.two>div{min-width:0}pre{background:#10233a;color:#d5e6ff;padding:19px 22px;border-radius:10px;font:14px/1.8 monospace;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}code{font:14px monospace;color:#154dba}aside{margin-top:18px;border-left:3px solid var(--blue);padding:10px 18px;background:#eaf0fa}.pad{padding:22px 26px}.track{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:10px;margin:10px 0;font-size:14px}.rail{background:repeating-linear-gradient(to right,#e7edf3 0 1px,#f5f7fa 1px 10%);height:32px;position:relative;border-radius:5px}.bar{position:absolute;top:2px;bottom:2px;border-radius:4px;color:white;font:600 12px/28px system-ui;text-align:center;overflow:hidden;white-space:nowrap}.timeline{position:relative}.cursor{position:absolute;top:0;bottom:0;left:110px;right:0;pointer-events:none}.cursor i{position:absolute;height:100%;width:2px;left:0;background:#112235;box-shadow:0 0 0 2px white}.cursor i:after{content:'▾';position:absolute;top:-19px;left:-5px}.legend{font-size:13px;display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.legend span:before{content:'● ';color:var(--c)}input{accent-color:var(--blue);width:100%;cursor:pointer}label{display:block;margin:12px 0 0;font-size:14px}output{float:right;font:600 16px monospace;color:var(--blue)}.dark{background:#10233a;color:white;padding:24px;border-radius:10px}.dark p,.dark small{color:#c6d6ed}.dark strong{font-size:32px;color:#81edcf}.dark hr{border:0;border-top:1px solid #41566c}table{width:100%;font-size:15px;border-collapse:collapse;margin:18px 0}td,th{padding:12px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}th{background:#ebeff3}footer{padding:26px 0 60px;border-top:1px solid var(--rule)}footer a{display:block}.actions{display:flex;gap:10px;margin:18px 0}.actions div{flex:1;background:#e8f1ff;color:#244978;text-align:center;padding:12px 4px;border-radius:6px}.actions div.ok{background:#d9f5eb;color:#00664e}.actions div.no{background:#ffeada;color:#984008}.actions b{display:block;font-size:14px}.actions small{letter-spacing:0;color:inherit}
+@media(max-width:760px){nav,main{padding:0 16px}nav{gap:13px;font-size:13px;min-height:48px}nav b,nav button{display:none}nav{justify-content:space-between}.intro,section{padding:30px 0}.two{grid-template-columns:1fr;gap:12px}.stats div{padding-left:10px}.stats span,.note{font-size:12px}.stats strong{font-size:24px}.board{padding:20px 14px}.grid{grid-template-columns:1fr 1fr;gap:38px 12%}.node{padding:10px 2px}.node b{font-size:15px}.node small{letter-spacing:0;font-size:10px}.node svg{display:none}.node:nth-child(3){grid-area:2/2}.node:nth-child(4){grid-area:3/2}.node:nth-child(5){grid-area:3/1}.node:nth-child(6){grid-area:2/1}.center{display:none}.node:nth-child(n) .arrow{left:50%;top:100%;width:38px;transform-origin:left;transform:rotate(90deg)}.node:nth-child(1) .arrow{left:100%;top:50%;width:27%;transform:none}.node:nth-child(4) .arrow{left:0;top:50%;width:27%;transform:rotate(180deg)}.node:nth-child(n+5) .arrow{top:0;transform:rotate(-90deg)}.controls,.detail,.pad{padding:12px}.detail{min-height:200px}.controls small{font-size:10px}.track{grid-template-columns:70px 1fr;font-size:12px}.cursor{left:80px}.bar{font-size:0}.actions{gap:5px}.actions small{font-size:10px}td,th{font-size:13px;padding:7px}td:first-child{width:26%}.lead{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media print{header,.controls,.cursor,button#reset,button#take,input{display:none}section{padding:16px 0}.panel,.two,table,pre,.stats{break-inside:avoid}*{print-color-adjust:exact}footer a:after{content:"  " attr(href);font-size:10px}body{font-size:13px}.detail{min-height:0}}
+</style>
+<header><nav><b>AI INFRA / 01</b><a href="#arch">架构</a><a href="#latency">时序</a><a href="#infer">推理</a><a href="#control">接管</a><a href="#cost">容量</a><a href="#refs">来源</a><button onclick="window.print()">打印 / PDF</button></nav></header>
+<main><div class="intro">
+<div class="eyebrow">SYSTEMS NOTE　/　REALTIME COMPUTER USE</div>
+<h1>Skydive 如何看、想、动</h1>
+<p class="lead">从按需截图到持续观察，模型可以在操作电脑时继续接收画面和语音。提速的关键在于减少每一步的等待，同时让用户随时能接管鼠标。</p>
+<div class="stats"><div><strong>17×</strong><span>默认档 · 看到变化后点击</span></div><div><strong>26×</strong><span>最快档 · 看到变化后点击</span></div><div><strong>11 → 2 <em style="font-size:.42em;font-style:normal">分钟</em></strong><span>OSWorld 2.1 · 单任务约用时</span></div></div>
+<p class="note">同为 GPT-6.1 Terra，基线是旧版 Computer Use 的快速档。任务准确率相近，整项任务提速约 5.5 倍。<a href="#refs">查看测试口径 ↗</a></p></div>
+<section id="arch"><div class="row"><div class="eyebrow">01 / ARCHITECTURE</div><div class="tags"><span class="tag">官方披露</span><span class="tag client">客户端分析</span><span class="tag guess">工程推演</span></div></div>
+<h2>一次点击，如何形成反馈闭环？</h2>
+<p>假设你说“打开报表，切到本月”。沿箭头播放，或点击任意模块，查看它接收了什么、何时可以继续。</p>
+<div class="panel"><div class="board"><div class="grid" id="nodes"></div><div class="center">↻　持续观测 · 动作反馈</div></div>
+<div class="controls"><button class="primary" id="play">▶ 播放闭环</button><button id="prev">上一步</button><button id="next">下一步</button><small id="counter"></small></div>
+<div class="detail"><h3 id="title"></h3><p id="desc"></p></div></div>
+<p class="note">图中用先后顺序解释依赖关系。运行时音视频持续传输，多个环节可同时工作。绿色标记来自 Chronos 对 macOS 客户端的分析，橙色标记表示服务端参考实现。</p>
+<div class="two"><div><h3>上行 · 画面与语音</h3><p>按作者的分析，macOS 原生进程负责采屏、多屏拼接和硬件编码。H.264 视频帧通过 SEI 携带采集时间，Opus 音频走 WebRTC。提前准备连接可以缩短首次操作的等待。</p></div>
+<div><h3>下行 · 命令与反馈</h3><p>动作通过数据通道下发，客户端执行键鼠事件、绘制浮层并报告结果。带回观测时间戳有助于识别旧画面。即使画面很新，执行前仍需检查窗口和目标是否变化。</p></div></div></section>
+<section id="latency"><div class="eyebrow">02 / TIMELINE</div><h2>把等待时间重叠起来</h2><p>下面用两个连续动作做对照。第一步打开筛选框，第二步选择“本月”。第二步必须看到菜单，视频采集和连接准备却可以提前进行。</p>
+<div class="panel pad"><div class="row"><b>串行请求与连续流</b><button id="run" class="primary">▶ 播放时序</button></div><div class="legend" id="legend"></div><div class="timeline" style="margin-top:26px"><div id="lanes"></div><div class="cursor"><i id="needle"></i></div></div>
+<input id="seek" type="range" min="0" max="1000" value="0" aria-label="查看时间点"><p id="phase" class="note"></p></div>
+<p class="note">时序图为相对时间示意，不能用色块宽度推算真实毫秒数。官方未公布各阶段的耗时分解。</p>
+<aside><b>为什么响应快了 26 倍，整个任务只快了约 5.5 倍？</b><p>点击后的网页加载、弹窗出现和应用渲染仍需时间。提前推流能让模型更早看到结果，但无法让尚未出现的菜单提前可用。两个基准测量的环节也不同。</p></aside>
+</section>
+<section id="infer"><div class="eyebrow">03 / STREAMING INFERENCE</div><h2>模型生成动作时，新画面怎么进来？</h2>
+<p><span class="tag">官方披露</span> Skydive 持续传输桌面视频，语音以音频 Token 流直接输入模型。公开信息没有说明每秒多少帧真正进入语言模型，也没有给出 KV Cache 的写入方式。</p>
+<div class="two"><div><h3>① 先决定哪些画面值得计算</h3><p>采集帧率、传输帧率和模型观测帧率可以不同。H.264 利用帧间冗余节省带宽。若解码后仍逐帧做完整视觉编码，GPU 开销和上下文增长依然很大。</p><pre>桌面视频 → 解码 → 检查画面变化
+  ├─ 重复帧     → 合并或跳过
+  ├─ 局部变化   → 裁剪并保留全局位置
+  └─ 弹窗或切屏 → 立即保留完整画面</pre><p class="note">普通帧积压时优先处理新画面。错误提示等短暂出现的关键帧要单独保留。</p></div>
+<div><h3>② 在生成间隙追加观测</h3><p>以常规自回归模型为例，视觉编码器把图像变成特征，投影到模型输入空间，再用新增输入做一次前向计算，即增量 Prefill。历史 KV 可以复用。</p><pre>已有 KV ──┬─ 追加画面 A → 生成“打开菜单”
+          ├─ 追加执行回执和画面 B
+          ├─ 生成“选择本月”
+          └─ 追加语音“改看上月” → 重新决策</pre><p class="note">视觉特征不能直接当作每一层的 K/V。独立视觉记忆加交叉注意力也是可能方案。</p></div></div>
+<aside><span class="tag guess">工程推演</span> <b>调度器要同时保护两条延迟路径</b><p>大块视觉 Prefill 可能阻塞正在生成的动作。可将视觉输入分块，限制每轮新增 Token，优先处理用户打断、执行失败和关键画面。若模型已根据旧画面生成动作，还要取消失效的待执行指令。</p></aside>
+<h3>长会话如何续接</h3><p>Chronos 从客户端协议中观察到任务队列、版本快照和按任务保存的笔记。可据此设计三层状态。短期画面和动作保存在推理上下文，任务进度由运行时维护，需要延续的信息写入限长笔记。窗口接近上限时，用最新画面、笔记和已确认动作重建上下文。重建后要检查任务进度，避免重复执行。</p>
+</section>
+<section id="control"><div class="eyebrow">04 / ACTION PROTOCOL</div><h2>模型已生成，不等于电脑已执行</h2>
+<p>作者从客户端协议推测，模型可以输出短命令，服务端按进度下发事件。下面是简化示例，实际协议和模型输出未公开。</p>
+<div class="two"><div><pre>click 512 300
+text "本月报表"</pre><p>结构化 JSON 也可以增量解析。紧凑协议的价值在于减少生成长度，并让客户端尽早知道哪些准备工作可以先做。</p></div><div><p><code>begin</code>　开始预览或准备光标位置。<br><code>delta</code>　增量绘制标注或输入文字。<br><code>ready</code>　命令已完整，仍需检查执行条件。<br><code>cancelled</code>　终止尚未执行的部分。</p><p class="note">取消无法自动撤销已输入的文字或已提交的操作。</p></div></div>
+<div class="panel pad"><div class="row"><b>模拟接管 · 第 2 步刚执行完</b><button id="take" class="primary">接管鼠标</button></div>
+<div class="actions" id="steps"></div><p id="feedback" aria-live="polite"></p></div>
+<p>本地先停止动作并释放按键，再上报执行记录和最新画面。服务端可给每轮动作设置版本号，拒绝迟到的旧命令。重新规划前要核对真实结果，尤其要避免把丢失回执误判为执行失败。</p>
+<aside><b>安全检查应当约束动作提交。</b><p>OpenAI 确认采用两阶段实时监控，允许用户接管，并对部分敏感动作暂停供检查。监控与生成能重叠多少仍未披露。涉及发送、删除等操作时，应在产生外部影响前完成检查。</p></aside>
+</section>
+<section id="cost"><div class="eyebrow">05 / CAPACITY LAB</div><h2>一段视频会占用多少 KV Cache？</h2>
+<p>拖动参数，观察模型观测频率与显存之间的关系。这里用一个假设的 Transformer 做容量估算，所有参数都可离线计算，未使用 GPT 的内部规格。</p>
+<div class="panel pad"><div class="row"><b>单会话输入模型</b><button id="reset">恢复示例</button></div><div class="two">
+<div id="inputs"></div><div class="dark" aria-live="polite"><small>单会话 · 上下文增长</small><br><strong id="rate"></strong> tokens/s<hr>
+<small>重建前可持续时间</small><br><strong id="ttl"></strong> 秒<hr>
+<small>单会话 · 首分钟或首次重建前的新增 KV</small><br><strong id="mem"></strong> GiB<hr><p id="agg"></p></div></div>
+<details open><summary>估算公式与假设</summary>
+<p class="note">视觉输入速率 = 候选帧率 × 每帧 Token × 保留率。另计音频 25 tokens/s × 30% 活跃时间，以及每秒 3 个动作 × 8 tokens。窗口 131,072 tokens，达到 85% 时重建。初始提示、内部推理、回执和重建开销忽略不计。</p>
+<p class="note">每 Token 的 KV = K 和 V 两份 × 80 层 × 8 个 KV 头 × 128 维 × 2 字节 = 320 KiB。按完整保留、无压缩计算，未计模型权重、临时激活和分片。并发结果假设会话负载相同。</p></details></div>
+<h3>部署时应联合观察哪些指标？</h3>
+<table><thead><tr><th>问题</th><th>建议指标</th><th>如何判断</th></tr></thead><tbody>
+<tr><td>模型是否在看旧画面</td><td>执行时帧龄 P95、过期动作拒绝率</td><td>从客户端采集到实际执行计时，检查积压和界面变更。</td></tr>
+<tr><td>新输入是否挤占生成</td><td>视觉 Prefill 排队、动作 Token 间隔 P99</td><td>按视觉输入量分桶，比较长尾延迟与分块预算。</td></tr>
+<tr><td>用户能否及时接管</td><td>本地停止延迟、接管后误执行数</td><td>区分本地停止与云端取消，分别测试网络抖动。</td></tr>
+<tr><td>提速是否值得</td><td>任务成功率、耗时、每个成功任务的成本</td><td>按同一组任务评估。套餐额度不能直接换算成 GPU 成本。</td></tr>
+</tbody></table>
+<p><b>建议的验证顺序</b>　固定模型与任务，先对比按需截图和连续观测，再依次加入动作增量解析、视觉帧筛选和分块 Prefill。每次只改变一个因素，同时记录错误点击、任务成功率和资源开销。</p>
+</section>
+<footer id="refs"><div class="eyebrow">06 / SOURCES</div><h3>来源与证据边界</h3>
+<a href="https://zhuanlan.zhihu.com/p/2116253018836448549">Chronos · OpenAI Skydive 架构解析：为什么这么快 ↗</a>客户端协议、动作事件、任务笔记与服务端推断。本文未独立复核客户端二进制文件。
+<a href="https://openai.com/index/meet-skydive/">OpenAI · Meet Skydive ↗</a>产品行为、音视频输入与性能对比。17× 和 26× 来自视觉响应测试，11 分钟与 2 分钟来自 OSWorld 2.1。
+<a href="https://deploymentsafety.openai.com/gpt-6-1-terra/skydive">OpenAI · GPT-6.1 Terra 系统卡 §10 ↗</a>两阶段监控与安全评估。架构图、动画和容量计算均为解释性示意，未使用生产遥测数据。
+</footer></main>
+<script>
+const $=id=>document.getElementById(id);
+const data=[
+['桌面采集','SCREEN + MIC','画面与语音持续上传','你说“打开报表”时，模型已经可以观察桌面。执行期间视频继续传输，后半句“切到本月”也能随音频流到达。',0,'M2 3H22V17H2ZM12 17V21M7 21H17'],
+['实时传输','WEBRTC','把时间和画面一起传递','据客户端分析，视频帧带有采集时间。客户端可将动作的参考帧与当前窗口比较，判断模型看到的界面是否仍然有效。',1,'M2 12H6L9 3L14 21L17 12H22'],
+['观测筛选','VISION + AUDIO','选择下一次推理需要的信息','报表打开后，界面可能连续刷新。可合并重复画面，优先编码菜单弹出等关键变化。视频传输帧率不等于模型读入帧率。',2,'M3 4H21L14 12V19L10 21V12Z'],
+['模型推理','SESSION + KV','复用历史，追加新观测','一种实现是在生成间隙追加视觉和音频输入，复用已有 KV。模型据此生成打开筛选菜单的动作。实际缓存结构未公开。',2,'M3 7L12 2L21 7L12 12ZM3 12L12 17L21 12M3 17L12 22L21 17'],
+['动作检查','ACTION + SAFETY','区分准备动作与正式提交','官方确认存在两阶段实时监控。模型准备选择“本月”时，系统可检查动作是否符合用户意图。具体并行方式未公开。',0,'M12 2L21 6V12Q20 18 12 22Q4 18 3 12V6ZM8 12L11 15L16 9'],
+['执行回执','EXECUTE + ACK','用实际结果开始下一轮','客户端执行选择并报告结果。若用户抢先接管，尚未执行的动作被跳过。新的画面和执行记录让模型知道当前选中了哪个月份。',1,'M4 2L21 13L13 14L10 22Z']];
+const tag=['官方披露','客户端分析','工程推演'],cls=['','client','guess'];
+$('nodes').innerHTML=data.map(([name,en,,,,path],i)=>'<button class="node"><small>0'+(i+1)+' / '+en+'</small><b><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>'+name+'</b><span class="arrow"><i></i></span></button>').join('');
+let index=0,timer=null;const nodes=[...document.querySelectorAll('.node')];
+function show(n){index=(n+6)%6;nodes.forEach((e,i)=>{e.classList.toggle('active',i===index);e.setAttribute('aria-pressed',i===index)});let [,,title,desc,k]=data[index];$('title').innerHTML=title+'<span class="tag '+cls[k]+'">'+tag[k]+'</span>';$('desc').textContent=desc;$('counter').textContent='0'+(index+1)+' / 06'}
+function pause(){clearInterval(timer);timer=null;$('play').textContent='▶ 播放闭环';$('nodes').classList.add('paused')}
+$('play').onclick=()=>{if(timer)return pause();$('nodes').classList.remove('paused');$('play').textContent='Ⅱ 暂停';timer=setInterval(()=>show(index+1),3600)};
+nodes.forEach((e,i)=>e.onclick=()=>{pause();show(i)});$('next').onclick=()=>{pause();show(index+1)};$('prev').onclick=()=>{pause();show(index-1)};pause();show(0);
+const colors=['#1263ce','#6144be','#007967','#996019'],labels=['采集与传输','模型计算','检查与执行','等待界面'];
+$('legend').innerHTML=labels.map((s,i)=>'<span style="--c:'+colors[i]+'">'+s+'</span>').join('');
+let lanes=[['串行请求',[[0,14,0],[14,20,1],[34,10,2],[44,12,3],[56,14,0],[70,20,1],[90,10,2]]],['连续观测',[[0,58,0,'视频流持续传输']]],['模型计算',[[5,14,1,'打开菜单'],[34,13,1,'选择本月']]],['检查执行',[[14,8,2],[22,10,3,'等菜单'],[42,9,2]]]];
+$('lanes').innerHTML=lanes.map(([l,bs])=>'<div class="track">'+l+'<div class="rail">'+bs.map(([x,w,c,s])=>'<div class="bar" style="left:'+x+'%;width:'+w+'%;background:'+colors[c]+'">'+(s||'')+'</div>').join('')+'</div></div>').join('');
+let raf=0;function draw(){let n=+$('seek').value/10;$('needle').style.left=n+'%';$('phase').textContent=n<14?'画面持续到达，首批有效观测就绪后开始推理。':n<22?'动作逐步生成，检查可提前开始，提交前仍需通过校验。':n<34?'菜单尚未出现。此时继续采集，等待新画面确认状态。':n<51?'已看到菜单，可以选择“本月”。串行方案仍在完成第一步。':n<100?'连续流已完成两步。串行方案还需要处理下一张截图和指令。':'两种方案都已完成。可拖动滑块回看任意阶段。'}
+function stop(){cancelAnimationFrame(raf);raf=0;$('run').textContent='▶ 播放时序'}
+$('seek').oninput=()=>{stop();draw()};$('run').onclick=()=>{if(raf)return stop();if(+$('seek').value>=1000)$('seek').value=0;const start=performance.now()-$('seek').value*10;$('run').textContent='Ⅱ 暂停';function tick(t){$('seek').value=(t-start)/10;draw();if(+$('seek').value<1000)raf=requestAnimationFrame(tick);else stop()}raf=requestAnimationFrame(tick)};draw();
+let taken=false;function takeover(){ $('steps').innerHTML=['打开报表','展开筛选','选择本月','点击应用'].map((s,i)=>'<div class="'+(i<2?'ok':taken?'no':'')+'"><b>'+s+'</b><small>'+(i<2?'ACK 已执行':taken?'NACK 跳过':'等待执行')+'</small></div>').join('');$('feedback').textContent=taken?'用户已接管。客户端保持菜单展开，取消后两步并回传新画面。恢复时从当前筛选状态继续，避免再次点击菜单将它关闭。':'模型已生成四步，客户端只确认了前两步。点击“接管鼠标”，查看剩余动作如何处理。';$('take').textContent=taken?'重置示例':'接管鼠标'}$('take').onclick=()=>{taken=!taken;takeover()};takeover();
+const fields=[['候选帧率',' FPS',1,30,1,5],['每帧视觉 Token','',64,2048,64,256],['进入模型的帧占比','%',0,100,1,30],['并发会话数','',1,128,1,32]];
+$('inputs').innerHTML=fields.map(([s,u,min,max,step,v],i)=>'<label for="r'+i+'">'+s+'<output id="o'+i+'"></output></label><input id="r'+i+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'">').join('');
+function calc(){let [fps,tok,ratio,n]=fields.map((f,i)=>{let v=+$('r'+i).value;$('o'+i).textContent=v+f[1];return v});let input=fps*tok*ratio/100+7.5,rate=input+24,ttl=131072*.85/rate;$('rate').textContent=rate.toFixed(1);$('ttl').textContent=ttl.toFixed(1);$('mem').textContent=(Math.min(60,ttl)*rate*320/1048576).toFixed(2);$('agg').textContent=n+' 路并发合计每秒输入 '+Number((input*n).toFixed(1)).toLocaleString()+' 个 Token，输出 '+(24*n).toLocaleString()+' 个动作 Token。'}
+$('inputs').oninput=calc;$('reset').onclick=()=>{fields.forEach((f,i)=>$('r'+i).value=f[5]);calc()};calc();
+</script></html>

@@ -1,0 +1,104 @@
+// Design draft. This is an external interface, not the protocol of any upstream project.
+// One authenticated connection per stream. The client owns a monotonic epoch.
+// Open never arms a robot. Reconnect creates a new session and requires local re-arm.
+syntax = "proto3";
+package private_rt.v1;
+
+service Realtime {
+  rpc Control(stream ClientEvent) returns (stream ServerEvent);
+  rpc PushObservations(stream Observation) returns (stream Receipt);
+}
+enum Mode { MODE_UNSPECIFIED = 0; REPLAY = 1; SIM = 2; SHADOW = 3; SUPERVISED = 4; }
+message Open {
+  string device_id = 1;
+  Mode mode = 2;
+  string profile_digest = 3; // immutable sensor, units, action and calibration manifest
+  string policy_id = 4;
+  uint64 tick_ns = 5;
+  string clock_id = 6; // local monotonic boot ID, or simulation episode clock
+}
+message Session {
+  string id = 1;
+  uint64 epoch = 2;
+}
+message Ready {
+  Session session = 1;
+  uint32 observation_credits = 2;
+  string profile_digest = 3;
+  string model_revision = 4;
+  repeated string capabilities = 5;
+}
+message View {
+  string camera = 1;
+  uint64 capture_ns = 2;
+  oneof source { bytes jpeg = 3; string media_frame_ref = 4; }
+}
+message Observation {
+  Session session = 1;
+  uint64 obs_id = 2;
+  uint64 capture_ns = 3; // in client's declared clock
+  uint64 tick = 4;
+  repeated View views = 5;
+  repeated float state = 6;
+  bool key_event = 7;
+  uint64 state_ns = 8;
+}
+message Receipt {
+  Session session = 1;
+  uint64 obs_id = 2;
+  enum Stage { UNKNOWN = 0; ACCEPTED = 1; EXTENDED = 2; DROPPED = 3; CONSUMED = 4; }
+  Stage stage = 3; // EXTENDED only after KV commit, CONSUMED for non-KV policy
+  uint32 returned_credits = 4; // exactly once per input on terminal receipt
+  string reason = 5;
+}
+message Instruction { string text = 1; uint64 base_obs_id = 2; }
+// Local supervisor validates the suggestion before acknowledging it.
+// Accept only for this epoch and a known, unexpired goal. This never arms hardware.
+message GoalDecision {
+  string goal_id = 1;
+  bool accepted = 2;
+  string reason = 3;
+}
+message Invalidate {
+  string reason = 1; // event session.epoch = new epoch; always stop locally first
+  uint64 last_applied_tick = 2;
+}
+message Heartbeat { uint64 tick = 1; }
+message Ack {
+  string action_id = 1;
+  enum Result { UNKNOWN = 0; REJECTED = 1; PARTIAL = 2; APPLIED = 3; }
+  Result result = 2;
+  uint64 applied_count = 3; // executed prefix within this chunk
+  uint64 last_applied_tick = 4;
+  string reason = 5;
+}
+message ClientEvent {
+  Session session = 1; // absent only for Open
+  uint64 seq = 2;
+  oneof body { Open open = 3; Instruction instruction = 4; Invalidate invalidate = 5;
+    Ack ack = 6; Heartbeat heartbeat = 7; bool close = 8; GoalDecision goal_decision = 9; }
+}
+message Step { repeated float values = 1; }
+message Chunk {
+  string action_id = 1;
+  uint64 obs_id = 2;
+  uint64 capture_ns = 3; // echo for local age checks, never use cloud wall time
+  uint64 start_tick = 4;
+  uint64 max_age_ns = 5; // local limit always wins
+  repeated Step steps = 6;
+  string profile_digest = 7;
+  string goal_id = 8;
+}
+message Goal {
+  string goal_id = 1;
+  string skill_id = 2; // allowlisted semantic skill, never shell or free-form motor commands
+  uint64 obs_id = 3;
+  uint64 valid_until_tick = 4;
+}
+message ServerEvent {
+  Session session = 1;
+  uint64 seq = 2;
+  oneof body { Ready ready = 3; Goal proposed_goal = 4; Chunk chunk = 5;
+    uint64 invalidated_epoch = 6; string fault = 7; Heartbeat heartbeat = 8;
+    string text_delta = 9; }
+}

@@ -1,17 +1,55 @@
-# 5090 · CUA-Speedrun 0.3.14 / OSWorld-50
+# RRTOS · 单会话桌面操作基线
 
-所有命令从 /home/ubuntu/zhangxiaoan/cua-speedrun 运行。登录后先执行 source env.sh。
+在 Ubuntu x86_64 上运行 CUA-Speedrun 0.3.14 与 OSWorld-50。Agent 按步读取虚拟桌面截图，通过本机 vLLM 调用 Qwen3-VL-8B-Instruct-FP8，解析完整动作后交给虚拟机执行。全双工和推理中追加观测属于后续设计。
 
-- ./status.sh 查看下载及运行日志摘要。cua-speedrun doctor 检查本机能力，忽略未配置的 Modal。
-- 模型由 get_model.py 从 ModelScope Qwen/Qwen3-VL-8B-Instruct-FP8 下载并逐文件校验。推理独立使用 .infer，评测使用 .venv。
-- 镜像由 parallel.py 从 ModelScope xlangai/ubuntu_osworld 分段下载，重跑会读取 data/Ubuntu.qcow2.progress。原始压缩包需保留在 data。具备 KVM、qemu-system-x86、qemu-utils、libguestfs-tools 后运行 ./prepare.sh，由上游脚本核对 SHA256，创建定制磁盘。
-- 模型启动前检查显存和端口。运行 ./serve.sh，仅监听 127.0.0.1:18091。在另一终端 source env.sh 后执行 python agent/init.py && python test_model.py 验证截图定位。
-- ./run.sh smoke 单独运行修改虚拟机时区的任务，最多 12 步。./run.sh osworld-50 全量串行评测，每个任务最多 100 步。查看 data/runs 和 cua-speedrun evaluations。
-- Agent 基于内置 qwen3vl 改造，init.py 仅检查本机端点。--no-gpu 限制的是评测客户端，模型服务单独使用 GPU。服务端使用本地模型文件，未启用 Modal。OSWorld 部分任务会从外网下载素材。
-- 当前为逐截图调用的基准，未实现全双工观测和动态注入。
+[设计评审](docs/design.html) · [完整设计](docs/design.full-20261224.html) · [双工协议草案](docs/realtime.proto) · [Skydive 实测](docs/research/Skydive.html) · [评测预算](docs/research/benchmark-budget.html)
 
-## 本机验证
-- ./start.sh 后台启动模型，查看 logs/serve 和 logs/server.pid。curl -fsS http://127.0.0.1:18091/health 检查就绪。已启动时直接复用。停止请运行 ./stop.sh。
-- 0.3.14 原始 hook 使用 osworld_server.service，此固定镜像实际是 osworld.service。subset.py 只修正本地评测副本启动服务名、名称和版本。请使用 ./run.sh 的目录参数，不要直接使用内置名称。
-- 第 1 次评测因服务名错误取消。第 2 次评测 svc_2_096998 运行完毕，时区任务得分 0。cua-speedrun status 2 或 data/runs/svc_2_096998 查看结果。agent.stderr 记录模型返回和点击坐标，frame_*.png 是输入图，episode 下是轨迹和评分。
-- 启动脚本使用本机回环地址，未配置开机启动。网络代理和 Hugging Face 任务素材未配置，不能据此推断全部任务可用。
+| 目录 | 维护内容 |
+|---|---|
+| [env](env/) | OSWorld 镜像准备、任务集生成、服务名称适配、任务清单和评测依赖 |
+| [agent](agent/agent.py) | 基于 CUA-Speedrun 内置 qwen3vl 的观测、历史、动作解析与执行循环 |
+| [inference](inference/) | ModelScope 权重清单与校验、vLLM 0.11.2 安装、服务启停 |
+| [deploy](deploy/) | 共享路径、安装入口和本机检查 |
+| [tests](tests/) | 通过真实推理端点测试截图定位 |
+
+[CUA-Speedrun](https://github.com/cua-speedrun/cua-speedrun) 内置 Gym-Anything 和 OSWorld 导入脚本。[vLLM](https://github.com/vllm-project/vllm) 负责模型执行。两者通过锁定版本安装，上游库源码保留在各自 Python 环境中。
+
+## 复用现有 5090
+
+在 5090 的仓库根目录用 Bash 执行。现有服务仅监听 127.0.0.1:18091。若服务未启动，先执行 ./inference/start.sh 并查看 "$BASE/logs/serve"。
+
+```bash
+export RRTOS_HOME=/home/ubuntu/zhangxiaoan/cua-speedrun
+source deploy/env.sh
+./deploy/status.sh
+QWEN_TEMPERATURE=0 python -m tests.test_model
+./run.sh smoke
+```
+
+全量评测执行 `./run.sh osworld-50`。单任务最多 12 步，全量每题最多 100 步，并发为 1。评测客户端使用 --no-gpu，独立模型服务使用 GPU。部分任务需要访问外部站点或下载素材。结果在 `$BASE/data/runs`。只在需要释放资源时执行 `./inference/stop.sh`，共享服务停止后会影响其他调用者。
+
+## 新机安装
+
+参考环境为 Ubuntu 22.04、Python 3.10、可读写 /dev/kvm 的用户和支持 CUDA 12.8 的 NVIDIA 驱动。管理员安装 qemu-system-x86、qemu-utils、libguestfs-tools、python3.10-venv、curl、unzip、git、build-essential，按需授予 KVM 权限。模型和镜像较大，建议预留 100 GiB。全新部署使用独立运行目录，勿对已部署的环境重复执行安装。
+
+```bash
+export RRTOS_HOME="$PWD/.runtime"
+./deploy/install.sh
+source deploy/env.sh
+./env/get_vm.sh
+./env/prepare.sh
+python inference/get_model.py
+./inference/start.sh
+# 等待服务就绪
+./deploy/status.sh
+QWEN_TEMPERATURE=0 python -m tests.test_model
+./run.sh smoke
+```
+
+脚本从 ModelScope 获取镜像和权重并校验 SHA-256。安装还需访问 PyPI、PyTorch、Ubuntu 快照源和 uv 托管 Python 下载源。env/fetch_debs.py 可在运行目录内提前缓存制镜所需的 deb。评测和推理分别使用 .venv 与 .infer。
+
+## 对照记录
+
+- Git 标签 `baseline-5090` 保留迁移前的脚本，包括一次性下载工具和安装重试脚本。[原部署说明](docs/baseline/server-original.md) 中的路径仅适用于原目录。
+- 本地任务集版本 0.1.1 修正了启动钩子中的服务名，镜像使用 osworld.service。任务与评分逻辑沿用上游。env/manifests 保存当时的任务顺序。
+- 运行 `svc_2_096998` 完成了截图、推理、操作、评分闭环。Agent 重复点击，未完成 UTC 时区设置。[评分记录](docs/baseline/svc_2_096998.json) 为 0。没有全量 50 题成绩。

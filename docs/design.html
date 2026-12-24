@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skydive · 全双工实时交互方案评审</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f8f8;color:#162f40;font:15px/1.65 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:30px 26px}nav,footer,.row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}nav,footer{font-size:14px}nav b{letter-spacing:2px;margin-right:auto;color:#007164}a{color:#16609e;text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:clamp(25px,4vw,36px);margin:26px 0 3px;letter-spacing:-.6px}h2{font-size:21px;margin:0}p{margin:4px 0;color:#425b6d}.row{justify-content:space-between;margin:25px 0 11px}i{color:#007568;font:600 15px monospace;margin-right:10px}
+article{background:white;border:1px solid #d2e0e3;border-radius:15px;overflow:hidden}button{font:inherit;font-size:14px;border:none;border-radius:7px;color:#355363;padding:6px 12px;background:transparent;cursor:pointer}button[aria-pressed=true]{background:#006e61;color:white}
+#tabs{background:#e5eeee;padding:4px;border-radius:10px}.map{display:grid;grid-template-columns:1fr .65fr 1fr .65fr 1fr;align-items:center;padding:20px;gap:6px;text-align:center}
+.map div{border:1px solid currentColor;border-radius:11px;padding:14px 4px;background:#edf9f5;color:#006e61}.map div:nth-of-type(2){color:#92531a;background:#fff7eb}.map div:last-child{color:#254da2;background:#eff5ff}
+strong{display:block;font-size:17px}small{font-size:13px;color:#526678}output{display:block;font-weight:600;margin:12px 0 0;border-top:1px solid #19334720;padding:10px 0 0;font-size:14px}
+aside{font-size:13px;color:#2260b4}aside span{display:block;color:#007461;margin-top:12px}aside:before,aside span:before{display:block;font:22px/1 monospace;content:'⟶'}aside span:before{content:'⟵'}
+
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.metrics article{padding:16px 20px}
+.metrics strong{color:#006e61;margin-bottom:5px}
+.metrics p{font-size:14px;margin:0}
+footer{margin:24px 0 4px;gap:8px 20px;font-size:14px}
+footer b{color:#506575}
+@media(max-width:760px){.metrics{grid-template-columns:1fr}
+main{padding:16px}nav{gap:10px}nav b{width:100%}.map{grid-template-columns:1fr;padding:12px}.map div{padding:8px}.map output{margin-top:4px;padding-top:4px}aside,aside span{display:flex;align-items:center;justify-content:center;gap:7px;margin:0}aside:before{content:'↓'}aside span:before{content:'↑'} }
+.opt .opBox{background:white;border:1px solid #ccdce1;border-radius:16px;overflow:hidden;margin:16px 0}
+.opt .opRow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 16px;background:#f5f9fa}
+.opt .opRow strong{margin-left:auto;color:#006958}
+.opt button[aria-pressed=true],.opt .opCtrl button:first-child{background:#006958;color:white}
+.opt .opPan{overflow:auto}.opt svg{display:block;width:100%;min-width:650px}
+#interrupts svg{min-width:815px}
+.opt .opCtrl input{flex:1;min-width:95px;accent-color:#007361}
+.opt output{font:600 14px monospace;min-width:100px;color:#006958}
+.opt .opBars{display:flex;gap:2px;margin:10px 15px 15px;position:relative}
+.opt .opBars button{padding:8px 1px;line-height:1.5;border:0;min-width:0;border-radius:5px;font-size:clamp(11px,1.3vw,15px);background:#e4edf4;color:#183449}
+.opt .opBars button[aria-pressed=true]{background:#214fc0;color:white}
+.opt .opBars:after{content:"";position:absolute;top:-5px;bottom:-4px;width:2px;background:#d54a09;left:var(--at);pointer-events:none}
+.opMetrics{display:flex;text-align:center;color:#c5dce5;background:#173344;font-size:14px;padding:9px 0}.opMetrics span{flex:1}.opMetrics b{display:block;color:#8ef4d8;font-size:21px}
+@media(max-width:620px){.opt .opRow{padding:10px 8px;gap:5px}.opt button{padding:6px 9px}.opt .opBars{margin:5px}.opt .opBars button{overflow-wrap:anywhere}.opt .opMetrics{font-size:12px}}
+@media print{.opt .opCtrl{display:none}.opt svg,#interrupts svg{min-width:0}.opt .opBox{break-inside:avoid;print-color-adjust:exact}}
+#opKey{padding:10px 16px;border-bottom:1px solid #d7e3eb;font-size:13px;color:#294858}
+#opKey div{display:flex;flex-wrap:wrap;gap:4px 18px}#opKey div+div{margin-top:6px}
+#opKey span{display:inline-flex;align-items:center;gap:6px}
+#opKey i{width:13px;height:13px;border-radius:3px;background:var(--key);print-color-adjust:exact}
+#opKey .marks i{background:none;border-radius:0;width:4px;border-left:var(--key)}
+
+.metrics{grid-template-columns:minmax(0,1fr);gap:20px}
+.metrics article{padding:0;min-width:0}
+.metrics article>strong,.metrics article>b,.metrics article>p{margin-inline:18px}
+.metrics article>strong{margin-top:14px}
+.opt .opBox{border:0;border-top:1px solid #d2e0e3;border-radius:0;margin:14px 0 0}
+.opt .opRow button{border:1px solid #cfdfe4}
+.opt output{padding:0;border:0;margin:0}
+#opKey i{margin:0}
+#responseMath{margin:18px 0 12px;background:white;border:1px solid var(--line);border-radius:14px;padding:0 clamp(10px,2vw,26px) 16px;font-variant-numeric:tabular-nums}
+#responseMath h3{font-size:18px;margin:15px 0 10px;padding:0}
+#responseMath h3:not(:first-child){border-top:1px solid var(--line);padding-top:14px}
+#responseMath .eq,#responseMath .goal{font:clamp(17px,2vw,22px)/1.5 Georgia,serif;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 .25em;color:#12394b}
+#responseMath sub{font:500 .63em system-ui;vertical-align:-.3em}
+#responseMath .eq small{font:14px system-ui;color:#496372;margin-left:12px}
+#responseMath .ex,#responseMath summary{font-size:14px;text-align:center;color:#526976;margin-top:9px}
+#responseMath summary{cursor:pointer;color:#176853}
+#responseMath details p{font-size:14px;margin:6px}
+#responseMath .fork{max-width:720px;margin:14px auto 9px;display:grid;grid-template-columns:1fr auto 1.6fr auto 1fr;align-items:center;gap:8px;text-align:center;font-size:14px}
+#responseMath .fork>div:not(.branches),#responseMath .branches>div{padding:9px 2px;background:#eef3fc;border-radius:8px;color:#28487b}
+#responseMath .fork>span{font-size:20px;color:#49717d}
+#responseMath .fork b{display:block;font-size:16px}
+#responseMath .branches{display:grid;gap:5px;border-inline:2px solid #89a6b0;padding:0 6px;border-radius:12px}
+#responseMath .branches>div{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;background:#f1f4f5;color:#536875;padding:4px}
+#responseMath .branches>div.longer{background:#d9f4ea;color:#006454;font-weight:650}
+#rmTotal{text-align:center;color:#006653;font-weight:650}
+@media(max-width:580px){#responseMath .fork{gap:2px;font-size:12px}#responseMath .fork b{font-size:13px}#responseMath .eq small{margin:6px 0 0;width:100%}#responseMath .ex,#rmTotal{font-size:13px}#responseMath .eq span:first-child{width:100%}}
+#rmCompare{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px auto}
+#rmCompare button{flex:1;min-width:95px;padding:6px 4px;line-height:1.5}
+#rmCompare b{display:block;font-size:18px}
+#rmCompare button[aria-pressed=true]{background:#edf7f4;color:#006958;border-color:#006958;box-shadow:inset 0 0 0 1px #006958}
+#responseMath .minEq{font-size:clamp(15px,2vw,20px);text-align:center;color:#005d50;font-weight:650}
+
+#responseMath{--line:#d2e0e3;margin:0;border:0;border-top:1px solid var(--line);border-radius:0}
+#responseMath i{font:italic 1em Georgia,serif;margin:0;color:inherit}
+#rmCompare button{border:1px solid #d2e0e3;min-width:0}
+#responseMath .eq span{white-space:nowrap}
+@media(max-width:580px){#rmCompare button{font-size:12px}#rmCompare b{font-size:15px}#responseMath .fork{grid-template-columns:1fr auto 1.8fr auto 1fr}}
+</style>
+<main>
+<nav><b>SKYDIVE / 方案评审</b><a href="design.full-20261224.html">完整设计 ↗</a></nav>
+<h1>全双工实时交互架构</h1>
+<div class="row"><h2><i>01</i>感知、推理与执行并行</h2><div id="tabs"><button aria-pressed="true">持续交互</button><button aria-pressed="false">目标变更</button><button aria-pressed="false">本地接管</button></div></div>
+<article>
+<div class="map" aria-live="polite">
+<div><strong>Env · 设备端</strong><small>感知与执行控制</small><output>执行中持续上报观测</output></div>
+<aside>观测 · 指令 · 回执<span>技能 · 取消</span></aside>
+<div><strong>Agent · 云端</strong><small>任务编排与动作校验</small><output>合并观测与执行反馈</output></div>
+<aside>上下文 · 取消<span>技能候选</span></aside>
+<div><strong>推理 · 云端</strong><small>场景理解与技能选择</small><output>预测下一步动作</output></div>
+</div></article>
+<div class="row"><h2><i>02</i>延迟优化目标</h2></div>
+<div class="metrics">
+<article class="opt" id="oneAction"><strong>A　单次动作延迟</strong><b>观测采集 → 动作生效</b><p>重叠传输与计算，复用上下文，缩短动作输出。</p><div class="opBox">
+<div class="opRow"><button data-mode="0">原始预算</button><button data-mode="1">短动作假设</button><strong></strong></div>
+<div class="opPan"><svg viewBox="0 0 900 248" aria-label="左侧设备上传画面，右侧模型分三步处理，指令返回设备执行">
+<defs><marker id="opArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10" fill="#607986"/></marker></defs>
+<rect x="28" y="42" width="248" height="161" rx="14" fill="#173344"/><rect x="38" y="52" width="228" height="141" rx="7" fill="#2465a7"/>
+<path d="M12 203H292L280 213H24Z" fill="#8296a5"/>
+<g stroke="white" stroke-width="2" fill="none"><circle cx="189" cy="115" r="26"/><circle cx="189" cy="115" r="13"/><path d="M155 115h68M189 81v68"/></g>
+<path id="opMouse" d="M0 0l4 24 6-7 8 10 5-4-9-10 10-2Z" fill="#102938" stroke="white" stroke-width="2"/>
+<path d="M276 85C352 85 345 48 420 48H569M570 182H439C361 182 363 151 279 151" stroke="#607986" fill="none" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#opArrow)"/>
+<circle id="opDot" r="7" fill="#dc581b"/><g text-anchor="middle" fill="#365664" font-size="16"><text x="423" y="33">① 采集并上传画面</text><text x="423" y="211">⑤ 返回并执行点击</text><text x="152" y="237">Env · 设备端</text><text x="725" y="237">Inference · GPU</text></g>
+<rect x="579" y="14" width="300" height="199" rx="15" fill="#173344"/><g id="opGpu"></g><text id="opStage" x="424" y="118" text-anchor="middle" fill="#006957" font-size="20" font-weight="700"></text>
+</svg></div>
+<div class="opBars"></div>
+<div class="opRow opCtrl"><button>播放</button><button>上一步</button><button>下一步</button><input type="range" min="0" aria-label="单次动作时间"><output></output></div>
+</div></article>
+<article class="opt" id="interrupts"><strong>B　新事件响应延迟</strong><b>事件发生 → 旧动作停止 / 新动作生效</b><p>并行撤销与重规划，缩短各层不可打断的时间。</p><div class="opBox">
+<div class="opRow"><button data-mode="0">粗粒度</button><button data-mode="1">只细分模型更新</button><button data-mode="2">各流细分</button></div>
+<div class="opMetrics"></div><div style="display:flex;gap:6px 24px;flex-wrap:wrap;justify-content:center;background:#edf6ff;padding:9px 10px;font-size:15px;color:#194877"><b>15 Hz　·　1000 ÷ 15 ≈ 66.7 ms / 帧</b><span>41 ms 目标移动 → 66.7 ms 首帧　<b>等待 25.7 ms</b></span></div>
+<div id="opKey" aria-label="时序图图例"><div><span><i style="--key:#967033"></i>等待</span><span><i style="--key:#2859bf"></i>上传与视觉编码</span><span><i style="--key:#cf4711"></i>撤销旧版本</span><span><i style="--key:#7251ae"></i>生成与下发 B</span><span><i style="--key:#00755f"></i>执行 B 或停止回执</span><span><i style="--key:#526c83"></i>旧候选或执行 A</span><span><i style="--key:#748795"></i>停下后保持</span><span><i style="--key:#ecf1f5"></i>无标记时段</span></div><div class="marks"><span><i style="--key:2px dashed #dc5318"></i>目标移动</span><span><i style="--key:2px solid #101d26"></i>当前时刻</span><span><i style="--key:3px solid #33617d"></i>相机采样</span><span><i style="--key:1px solid #748795"></i>可处理事件的时刻</span></div></div>
+<div class="opPan"><svg viewBox="0 0 960 442" aria-label="Env、Agent、推理服务并发处理新观测、取消与动作的时间轴"></svg></div>
+<div class="opRow opCtrl"><button>播放</button><button>上一步</button><button>下一步</button><input type="range" min="0" step="0.1" aria-label="各流时间"><output></output></div>
+</div>
+<figure id="responseMath">
+<h3>1　流水线稳态输出间隔</h3>
+<div class="eq"><span><i>T</i><sub>间隔</sub> = max(<i>T</i>₁, <i>T</i>₂, …, <i>T</i>ₙ)</span><small>理想流水线 · 优先缩短最慢阶段</small></div>
+<div class="ex"><a href="design.full-20261224.html#flashcua">FlashCUA</a>　max(25, <b>55</b>, 20) = <b>55 ms</b>　·　单帧耗时 100 ms</div>
+<h3>2　新事件响应时间</h3>
+<div class="eq"><span><i>T</i><sub>响应</sub> = <i>T</i><sub>发现</sub> + </span><span>max(<i>T</i><sub>停止旧动作</sub>, <i>T</i><sub>生成并送达新动作</sub>)</span><span> + <i>T</i><sub>执行等待</sub></span></div>
+<div class="fork">
+<div>发现变化<b id="rmDiscover"></b></div><span>→</span>
+<div class="branches"><div>停止旧动作<b id="rmOld"></b></div><div>生成并送达新动作<b id="rmNew"></b></div></div>
+<span>→</span><div>执行等待<b id="rmWait"></b></div>
+</div>
+<div id="rmTotal" aria-live="polite"></div>
+<details><summary>展开分步计算与假设</summary>
+<p id="rmA"></p><p id="rmB"></p><p id="rmC"></p>
+<p>两个分支从 Agent 确认变化起算。设备本地确认旧动作已停，无需等待云端回执。示例按固定周期检查，忽略拆分开销。</p>
+<p>三种方案均在第 92 ms 完成编码。模型检查周期从 80 ms 缩短到 10 ms，接纳时刻从 160 ms 提前到 100 ms。再把设备切换周期从 40 ms 缩短到 10 ms，执行时刻从 160 ms 提前到 140 ms。</p></details>
+<h3>3　比较方案，哪个响应最快？</h3>
+<div class="ex">同一方案，两条并行分支取 <b>max</b>。不同方案，端到端响应时间取 <b>min</b>。</div>
+<div id="rmCompare" aria-label="点击切换第 2 节方案"></div>
+<div class="minEq">最短 T<sub>响应</sub> = <span id="rmMin"></span></div>
+<div class="ex">假设三种方案都满足设备、算力和动作正确性要求。结果仅适用于本例。</div>
+</figure>
+</article>
+</div>
+<footer><b>参考</b><a href="design.full-20261224.html#scope">并发总图</a><a href="design.full-20261224.html#oneAction">单次动作</a><a href="design.full-20261224.html#interrupts">新事件响应</a><a href="design.full-20261224.html#buildPlan">组件选型</a><a href="design.full-20261224.html#minicpm">开源实现</a><a href="design.full-20261224.html#benchmarks">评测集</a><a href="realtime.proto">接口草案</a></footer>
+</main>
+<script>
+const outputs=document.querySelectorAll('.map output');
+const states=[Array.from(outputs,n=>n.textContent),
+['在安全边界停止冲突动作','拦截旧结果，发起重规划','依据新目标重新生成'],
+['立即撤销自动执行权','暂停下发，取消推理','结束当前生成']];
+const buttons=document.querySelectorAll('#tabs button');
+buttons.forEach((b,k)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));outputs.forEach((x,j)=>x.textContent=states[k][j])});
+;(()=>{
+function player(id,init,initial){
+ const root=document.getElementById(id),q=s=>root.querySelector(s),modes=[...root.querySelectorAll('[data-mode]')], [play,prev,next]=root.querySelectorAll('.opCtrl button'),slider=q('input'),out=q('output');
+ let time,run,steps,end,draw;
+ function seek(v){time=Math.max(0,Math.min(end,v));slider.value=time;out.textContent=(+time.toFixed(1))+' / '+end+' ms';draw(time);prev.disabled=!time;next.disabled=time===end;play.textContent=run?'暂停':time===end?'重播':'播放'}
+ function stop(){clearInterval(run);run=null}
+ function jump(v){stop();seek(v)}
+ function set(i,t){stop();modes.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));({steps,end,draw}=init(q,i,jump));slider.max=end;seek(t)}
+ modes.forEach((b,i)=>b.onclick=()=>set(i,time===end?1:time))
+ play.onclick=()=>{if(run)return jump(time);if(time===end)seek(0);run=setInterval(()=>{if(time+1>=end)stop();seek(time+1)},8000/end);seek(time)}
+ slider.oninput=()=>jump(+slider.value);prev.onclick=()=>jump(steps.filter(x=>x<time).pop()||0);next.onclick=()=>jump(steps.find(x=>x>time)??end);set(id==='interrupts'?2:0,initial)
+}
+player('oneAction',(q,i,jump)=>{
+ const names=['采集上传','ViT','Prefill','Decode','返回执行'],dur=[25,16,20,i?9:19,20],steps=[0];
+ dur.forEach(d=>steps.push(steps.at(-1)+d));const end=steps.at(-1),bars=q('.opBars')
+ q('.opRow strong').textContent='单次动作 ≈ '+end+' ms'+(i?'　节省 10 ms':'')
+ bars.innerHTML=names.map((n,j)=>'<button style="flex:'+dur[j]+'">'+n+'<br>'+dur[j]+' ms</button>').join('')
+ ;[...bars.children].forEach((b,j)=>b.onclick=()=>jump(steps[j]))
+ const paths=q('svg').querySelector('path[stroke-dasharray]').getAttribute('d').split('M').slice(1).map(d=>{let p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M'+d);return p})
+ return {steps,end,draw(t){
+ let j=Math.min(4,steps.findIndex(x=>x>t)===-1?4:steps.findIndex(x=>x>t)-1),f=(t-steps[j])/dur[j]
+ bars.style.setProperty('--at',100*t/end+'%');[...bars.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===j))
+ q('#opStage').textContent=t===end?'点击已执行':names[j]
+ let p=paths[j===4?1:0],pos=p.getPointAtLength(p.getTotalLength()*f),dot=q('#opDot')
+ dot.setAttribute('cx',pos.x);dot.setAttribute('cy',pos.y);dot.style.display=(j===0||j===4)&&t<end?'':'none'
+ q('#opMouse').setAttribute('transform','translate('+(j===4?97+92*f:97)+' '+(j===4?144-29*f:144)+')')
+ q('#opGpu').innerHTML=['② 视觉编码','③ Prefill','④ Decode'].map((n,k)=>{
+ let y=26+k*60,v=Math.min(1,Math.max(0,(t-steps[k+1])/dur[k+1]))
+ return '<rect x="591" y="'+y+'" width="276" height="54" rx="7" fill="'+(j===k+1?'#126c65':'#274555')+'"/><text x="604" y="'+(y+32)+'" fill="white" font-size="17">'+n+'</text>'+(k===2?'<text x="708" y="'+(y+32)+'" font-size="15" fill="#97ffde" font-family="monospace">'+'«click!189,115»'.slice(0,Math.floor('«click!189,115»'.length*v))+'</text>':'<rect x="724" y="'+(y+20)+'" width="125" height="12" rx="4" fill="#142f3e"/><rect x="724" y="'+(y+20)+'" width="'+(125*v)+'" height="12" rx="4" fill="#7de2cd"/>')
+ }).join('')
+ }}
+},64)
+function timing(i){
+ const fine=i===2,cam=1000/15,ms=v=>+v.toFixed(1),period=[cam,fine?5:40,i?10:80,fine?10:40],at=(n,k)=>Math.ceil(n/period[k])*period[k],
+ move=41,frame=ms(at(move,0)),recv=ms(frame+10),agent=at(recv,1),ready=agent+12,consume=at(ready,2),halt=at(agent+4,3),ack=halt+6,gen=consume+24,arr=gen+8,act=at(Math.max(halt,arr),3),end=220;
+
+ return {ms,cam,period,move,frame,recv,agent,ready,consume,halt,ack,gen,arr,act,end}
+}
+const timings=[0,1,2].map(timing), totals=timings.map(t=>t.act-t.move)
+document.getElementById('rmMin').textContent='min('+totals.join(', ')+') = '+Math.min(...totals)+' ms'
+const comparisons=document.getElementById('rmCompare');
+const modesB=[...document.querySelectorAll('#interrupts [data-mode]')];
+modesB.forEach((mode,index)=>{
+ const btn=document.createElement('button');btn.textContent=mode.textContent;
+ const value=document.createElement('b');value.textContent=totals[index]+' ms';btn.append(value);
+ btn.onclick=()=>mode.click();comparisons.append(btn)
+});
+player('interrupts',(q,i)=>{
+ [...comparisons.children].forEach((button,j)=>button.setAttribute('aria-pressed',i===j));
+
+ const {ms,cam,period,move,frame,recv,agent,ready,consume,halt,ack,gen,arr,act,end}=timings[i];
+ const common=agent-move,old=halt-agent,fresh=arr-agent,align=act-Math.max(halt,arr);
+ for(const [name,v] of Object.entries({Discover:common,Old:old,New:fresh,Wait:align})){
+  const cell=q('#rm'+name);cell.textContent=v+' ms';
+  if(name==='Old'||name==='New')cell.parentNode.classList.toggle('longer',v===Math.max(old,fresh))
+ }
+ q('#rmA').textContent='等采集 '+ms(frame-move)+' + 上传 10 + 等 Agent 检查点 '+ms(agent-recv)+' = '+common+' ms';
+ q('#rmB').textContent='停旧动作需 '+old+' ms（撤销 4 + 等安全边界 '+(old-4)+'）。新动作需 '+fresh+' ms（编码 12 + 等模型 '+(consume-ready)+' + 预填与生成 24 + 下发 8）。两路并行，共等 '+Math.max(old,fresh)+' ms。';
+ q('#rmC').textContent='第 '+Math.max(halt,arr)+' ms 两个条件都已满足，再等 '+align+' ms，到第 '+act+' ms 开始执行 B。';
+ q('#rmTotal').textContent=['粗粒度','只细分模型更新','各流细分'][i]+'　'+common+' + max('+old+', '+fresh+') + '+align+' = '+(act-move)+' ms';
+ const rows=[['Env','相机 · 15 Hz',0],['Env → Agent','观测上传',0],['Agent','事件检查',period[1]],['Agent → Env','撤销旧版本',0],['推理','视觉编码',0],['推理','模型更新',period[2]],['推理 → Env','经 Agent 下发',0],['Env','动作切换',period[3]],['Env → Agent','停止回执',0]]
+ const steps=[...new Set([0,move,frame,recv,agent,agent+4,halt,ack,ready,consume,gen,arr,act,ms(2*cam),ms(3*cam),end])].sort((a,b)=>a-b),x=t=>220+t*3.22,y=k=>48+k*40,txt=(a,b,s,c='#294653',size=14)=>'<text x="'+a+'" y="'+b+'" font-size="'+size+'" fill="'+c+'">'+s+'</text>'
+ let svg=txt(14,25,'时间 / ms')+txt(x(move)+5,15,'目标移动','#b24012',13)
+ for(let t=0;t<=220;t+=20)svg+=txt(x(t)-6,36,t,'#586d7b',12)
+ rows.forEach(([r,n,p],k)=>{
+ svg+=txt(10,y(k)+20,r,'#486473',13)+txt(109,y(k)+20,n,'#142d38',14)+'<rect x="220" y="'+y(k)+'" width="709" height="29" rx="4" fill="#ecf1f5"/>'
+ if(p)svg+=txt(191,y(k)+20,p,'#006958',13)
+ })
+ function block(k,a,b,c,label=''){svg+='<rect x="'+x(a)+'" y="'+y(k)+'" width="'+(x(b)-x(a))+'" height="29" rx="4" fill="'+c+'"/>'+txt(x(a)+6,y(k)+19,label,'white',13)}
+ const wait='#967033',blue='#2859bf',green='#00755f',violet='#7251ae'
+ block(0,move,frame,wait,'等 25.7');block(1,frame,recv,blue);block(2,recv,agent,wait);block(3,agent,agent+4,'#cf4711');block(4,agent,ready,blue);block(5,0,ready,'#526c83','旧候选');block(5,ready,consume,wait,consume-ready>18?'待边界':'');block(5,consume,gen,violet,'P + D');block(6,gen,arr,violet);block(7,0,halt,'#526c83','执行 A');block(7,halt,act,'#748795','保持');block(7,act,end,green,'B');block(8,halt,ack,green)
+ rows.forEach(([r,n,p],k)=>{if(p)for(let t=p;t<=end;t+=p)svg+='<path d="M'+x(t)+' '+(y(k)-2)+'v33" stroke="#183547" opacity=".46" stroke-width="1.5"/>'})
+ for(let j=0;j<=3;j++){
+  const t=ms(j*cam),xx=x(t),color=j===1?'#075dbb':'#33617d';
+  svg+='<path d="M'+xx+' 45v35" stroke="'+color+'" stroke-width="3"/>'+txt(xx+(j===3?-73:6),68,'F'+j+' · '+t,color,13)
+ }
+ svg+='<path d="M'+x(move)+' 20V406" stroke="#dc5318" stroke-width="2" stroke-dasharray="4 3"/>'+txt(10,433,'F1 为移动后的首帧　·　行末数字为检查周期（ms）　·　P + D = 增量预填充 + 生成','#405f6d',14)+'<path id="opNow" d="M0 39V406" stroke="#101d26" stroke-width="2"/>'
+ q('svg').innerHTML=svg
+ q('.opMetrics').innerHTML=[['停下 A',halt],['模型用新帧',consume],['开始 B',act]].map(([n,v])=>'<span>目标移动 → '+n+'<b>'+(v-move)+' ms</b></span>').join('')
+ return {steps,end,draw(t){q('#opNow').setAttribute('transform','translate('+x(t)+' 0)')}}
+},100)
+})();
+</script></html>

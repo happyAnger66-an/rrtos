@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skydive 在 Mac 上如何工作 · 单会话观察</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173345;background:#f5f8fa;font:16px/1.75 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:38px 30px}nav{display:flex;gap:24px;overflow:auto;white-space:nowrap;border-block:1px solid #cddde4;padding:12px 0}h1{font-size:clamp(27px,4vw,44px);line-height:1.3;margin:10px 0}h2{margin:38px 0 14px;line-height:1.45}h3{margin:20px 0 6px}a{color:#205caa}p{margin:8px 0 15px}small,.note{color:#526a7c;font-size:14px}b{color:#006c5a}code{font:14px ui-monospace,monospace;overflow-wrap:anywhere}article,figure{margin:15px 0;border:1px solid #ccdae2;background:white;padding:18px;border-radius:14px}figure{display:grid;gap:10px}.box{background:#e7f6f1;border-radius:10px;padding:15px}.cloud{background:#eaf0ff;color:#1e3b85}.pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pipe div{border-left:3px solid #3a6ecc;padding:5px 14px;color:#254984}.pipe div:nth-child(2){border-color:#00866a;color:#075e50}.pipe div:last-child{border-color:#9761af;color:#714381}table{border-collapse:collapse;width:100%;font-size:14px;table-layout:fixed}td,th{padding:11px 9px;text-align:left;border-bottom:1px solid #dbe5eb;vertical-align:top;overflow-wrap:anywhere}th{color:#436377;background:#e9f0f5}th:first-child{width:21%}.warn{border-left:4px solid #c47732;padding:10px 16px;background:#fff6e9}.tag{font-size:13px;font-weight:700;color:#166b60;letter-spacing:.05em}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.numbers div{background:#ebf4fa;padding:12px;border-radius:8px}.numbers b{display:block;font-size:24px}li{margin:5px 0}@media(max-width:690px){main{padding:20px 13px}.pipe,.numbers{grid-template-columns:1fr}td,th{padding:7px 4px;font-size:13px}}@media print{body{background:white;font-size:12px}main{padding:0}nav{display:none}article,figure,tr{break-inside:avoid}h2,h3{break-after:avoid}td,th{font-size:11px}}
+</style><main><div class="tag">单会话研究　/　macOS 26.5.1 · Apple Silicon　/　2026-12-24</div>
+<h1>Skydive 从看见到点击</h1>
+<p>观察对象为本机实际运行的 Skydive 26.1217.1002610，构建号 1002610，提交标识 312d59d。区分系统运行记录、客户端静态线索、官方披露与待验证假设。</p>
+<nav><a href="#run">本机实测</a><a href="#pipeline">端云架构</a><a href="#local">客户端证据</a><a href="#model">推理边界</a><a href="#plan">私有实现</a></nav>
+<h2 id="run">01　两次必须等待新画面的操作</h2>
+<p>点击“开始”后，页面等 450 ms 才随机选择第一个目标。第一次选对后，再等 1,200 ms 随机选择第二个目标。每次有三个选项。Skydive 事先不知道正确答案。<a href="probe.html">打开离线测试页</a></p>
+<p class="warn"><b>本次确认了端云会话运行，未验证随机点击任务成功。</b>本地页面先完成，随后才记录到测试指令。两次点击缺少执行者标识，不能拿来计算 Skydive 的响应速度。本次只核对一次测试指令，未再提交。</p>
+<div class="numbers"><div><b>2.111 秒</b>文本记录至下一条命令记录</div><div><b>10 / 18</b>文本记录后命令 / 结果条数</div><div><b>20 秒</b>下图选取的并发观察窗口</div></div>
+<figure><figcaption><b>同一段时间，采集、进程通信与命令记录同时存在</b>　12:57:21 至 12:57:41，按本机时间对齐</figcaption>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;font-size:14px"><span>12:57:21</span><span style="text-align:center">+10 s</span><span style="text-align:right">+20 s</span>
+<div class="box" style="grid-column:1/-1">屏幕采集开启中　━━━━━━━━━━━━━━</div>
+<div class="box cloud" style="grid-column:1/-1">进程出站字节计数（约每秒抽样）</div>
+<span>1.34 MB</span><span style="text-align:center">1.85 MB</span><span style="text-align:right">2.40 MB</span>
+<div style="grid-column:1/-1;background:#efe7ff;padding:12px;border-radius:10px">历史记录累计值　命令 / 结果</div>
+<span>23 / 35</span><span style="text-align:center">26 / 44</span><span style="text-align:right">26 / 44</span></div>
+<small>后十秒没有新增命令和结果，出站计数仍增加约 0.55 MB。这与持续上传相符。nettop 统计整个进程，连接切换会改变口径，无法拆出视频净流量或判断模型消费了哪一帧。</small></figure>
+<table><tr><th>本机时间</th><th>直接观测</th><th>解释</th></tr>
+<tr><td>12:56:25–32</td><td>页面开始至完成 6.550 秒，两次目标插入 DOM 至点击分别为 3.416、1.482 秒。</td><td>页面事件早于首条命令记录，排除出模型延迟统计。</td></tr>
+<tr><td>12:56:51–54</td><td>H.264 编码器日志先后出现 1056 × 532、1696 × 852、1056 × 532。52.971 出现命令。</td><td>会话已有活动，无法确定分辨率变化的触发原因。文本记录前已有 5 条命令。</td></tr>
+<tr><td>12:57:19.364</td><td>user_text 匹配测试指令前缀。21.475 有命令，21.773 有结果。</td><td>相邻记录未按命令 ID 配对。时间差包含客户端、传输、调度和记录等可能因素。</td></tr>
+<tr><td>12:58:06</td><td>最后一条命令时间为 06.482，采集停止日志为 06.659。</td><td>本次观察结束，未取得可归因于该指令的新页面事件。</td></tr></table>
+<p class="note">复测设计应给每次指令分配唯一启动码，只在输入匹配后生成随机目标。将页面事件与执行端命令 ID 对齐，分开记录提交至首动作、目标出现至正确点击、误点次数。</p>
+<h2 id="pipeline">02　端云之间怎样形成闭环</h2>
+<figure><div class="box"><b>Mac　观察与执行</b><br>屏幕采集 → 像素缓冲 → 实时视频编码　｜　用户输入监控 → 权限与冲突检查 → 键鼠执行 → 界面变化</div>
+<div class="pipe"><div>↑ 观测<br><small>连续桌面视频、可选音频、帧时间</small></div><div>↓ 模型输出<br><small>点击、按键、文字、标注等候选</small></div><div>↕ 反馈与控制<br><small>命令结果、用户干预、状态同步</small></div></div>
+<div class="box cloud"><strong>远端　按公开行为还原的逻辑职责</strong><br>接入实时媒体与指令 → 结合任务和画面生成下一步 → 返回动作或回复 → 结合新画面继续决策</div>
+<small>三列表示信息方向。无法从客户端确认它们分别占用几条物理连接，也无法确定云端进程、模型副本或 GPU 的数量。</small></figure>
+<p>关键是设备执行点击时仍能采集下一帧。第一步的结果回执只能说明动作执行情况，第二个按钮是否真的出现，要看后续的界面证据。两条信息可能先后到达。</p>
+<h2 id="local">03　客户端的八项工作与证据</h2>
+<table><tr><th>职责</th><th>本机证据</th><th>实现含义与边界</th></tr>
+<tr><td>01　启动与会话</td><td>运行路径为 <code>~/.codex/skydive/Skydive.app</code>，包标识 <code>com.openai.sky.dive</code>。ChatGPT 内也有同名应用包。</td><td>独立进程负责本机交互。存在快捷键 Helper 和 Mach 服务声明，不能据此认定模型运行在 Helper 中。</td></tr>
+<tr><td>02　屏幕采集</td><td>系统日志出现 <code>SCStream</code> 启停。二进制引用 ScreenCaptureKit、CVPixelBuffer、帧显示时间。</td><td>捕获桌面变化，维护采集时钟。打开浮窗就可能启动采集，单凭启动日志不能证明帧已发给模型。</td></tr>
+<tr><td>03　视频编码</td><td>此前会话系统日志出现 1024 × 664、H264_Baseline_AutoLevel、ExpectedFrameRate 30。客户端引用 VideoToolbox 实时编码接口。</td><td>这是观察到的编码配置。目标 30 fps 无法直接换算成网络实际帧率、视觉编码频率或每秒模型决策次数。</td></tr>
+<tr><td>04　媒体与消息</td><td>LiveKitWebRTC、PeerConnection、RTCDataChannel、TransceiverPeer、<code>offer_to_data_channel_open_ms</code>。</td><td>强证据支持 WebRTC 媒体和数据通道实现。具体媒体协商、路由、通道可靠性与每条消息映射未确认。</td></tr>
+<tr><td>05　输入溯源</td><td><code>frame_id</code>、<code>source_capture_time_us</code>、<code>submission_id</code>、<code>input_video_capture_ntp_ms</code>、输入回执校验字符串。</td><td>客户端具备关联画面、提交和响应的能力。不能把传输确认解释为模型已完成视觉 Prefill。</td></tr>
+<tr><td>06　动作执行</td><td><code>computer.commands</code>、<code>computer.command.results</code>、<code>command_id</code>。导入 CGEventPost、AXUIElementPerformAction 等接口。</td><td>支持以命令和结果组织交互。具体一次点击用了哪种接口、是否上传了辅助功能树，尚无直接证据。</td></tr>
+<tr><td>07　人工干预</td><td>PhysicalInputMonitor、ClickPacing、SecureInputFocus、<code>computer.input.nack</code>、<code>computer.safety.started</code>。</td><td>本机有物理输入监控、交互节奏和拒绝反馈相关代码。安全评估在端云之间如何分配仍未知。</td></tr>
+<tr><td>08　任务与历史</td><td>本机 SQLite 存在 tasks、pending、history_items、history_session、rtc_reservation 等表。能观察到 command 与 command_result 类别。</td><td>具备本地任务和历史管理。条数不能直接等于鼠标次数。仅统计结构、时间、类别和已知关键词匹配，未导出任务正文。</td></tr></table>
+<h2 id="model">04　云端做了什么，哪些还无法确认？</h2>
+<p><a href="https://openai.com/index/meet-skydive/">OpenAI 发布说明</a>明确提到桌面视频持续送入模型，动作执行期间也能观察，语音以音频 Token 流送入模型。<a href="https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows">官方操作说明</a>描述了屏幕录制、控制权限、打断和人工操作。公开信息支持实时多模态决策，但没有披露服务端推理调度源码。</p>
+<article><b>能从客户端看到的三个计时边界</b>
+<ol><li><code>offer_to_data_channel_open_ms</code> 与 <code>data_channel_open_to_session_created_ms</code> 分开衡量实时连接准备和逻辑会话创建。</li>
+<li><code>capture_to_first_accepted_token_ms</code> 与 <code>frame_submission_to_reply_ms_sum</code> 提示系统关注画面采集、提交和模型响应之间的延迟。</li>
+<li><code>first_action_dispatch_ms</code>、<code>execution_ms</code> 和 <code>submit_to_first_action_ms</code> 对应动作派发、执行及从提交到首动作的不同口径。</li></ol><small>这些是二进制中的字段名，定义与起止时间仍需服务端核对。没有取得这些指标的实际数值。“接受 Token”也不能单独证明采用了推测解码。</small></article>
+<p class="warn"><strong>持续收到视频 ≠ 每帧都进模型 ≠ 在任意 Token 边界写入 KV。</strong>短段 Decode 后追加输入、按完整动作重算、独立视觉状态更新，都可能产生相似的桌面行为。仅用点击间隔也推不出 P/D 是否物理分离、KV 缓存布局、模型是否使用 chunk_eos，或实际模型的参数规模。</p>
+<h2 id="plan">05　我们先复用哪些设计？</h2>
+<figure><figcaption class="tag">一个活跃会话，三条并行路径</figcaption>
+<p><b>观测</b>　采集帧号与单调时间 → 编码 → 待消费队列 → 推理端确认依据帧</p>
+<p><b>决策</b>　当前生成段 → 检查可追加边界 → 消费已就绪的新特征 → 输出完整候选动作</p>
+<p><b>执行</b>　命令 ID 与控制版本 → 本地授权与执行约束 → 回执 → 结合后续画面确认效果</p></figure>
+<table><tr><th>优先级</th><th>需要实现的接口</th><th>单会话验证</th></tr>
+<tr><td>P0　溯源</td><td>frame_id、captured_at、received_at、consumed_at、command_id、based_on_frame、executed_at。</td><td>把传输、模型使用、动作提交和实际执行分开计时。跨机要校准时钟；端到端优先在同一设备计时。</td></tr>
+<tr><td>P0　打断</td><td>独立控制事件、设备本地撤权、版本核对和明确的拒绝原因。</td><td>仿真中插入旧版本迟到动作，核对已执行部分与剩余队列，不依赖模型先停止。</td></tr>
+<tr><td>P1　提前编码</td><td>保持输入与输出预算一致，分别关闭和开启视觉预编码。</td><td>在 Decode 初、中、末段移动目标，分别看等待边界与等待编码的耗时，统计首次正确修正 P50、P95 和误执行率。</td></tr>
+<tr><td>研究项　提前收尾</td><td>仅针对已支持分块的模型，比较自然边界与提前结束 Unit。</td><td>只在边界等待占主要延迟时实验。检查截断后动作完整性、修正成功率与生成连贯性。</td></tr></table>
+<p class="note">本报告按本机已安装版本整理。观察范围包括测试页事件、进程与连接统计、系统日志技术字段、应用包元数据、导入符号与静态字符串。未解密网络通信、读取凭证或修改应用程序。静态线索代表客户端具备相关代码，不能保证每次会话都会触发。</p></main></html>

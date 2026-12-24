@@ -1,7 +1,8 @@
 #!/bin/bash
 set -eu
-cd /home/ubuntu/zhangxiaoan/cua-speedrun
-source env.sh
+umask 077
+source "$(dirname "$0")/../deploy/env.sh"
+cd "$BASE"
 source .infer/bin/activate
 export HF_HUB_OFFLINE=1
 export CUDA_VISIBLE_DEVICES=0

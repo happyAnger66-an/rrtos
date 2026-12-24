@@ -1,0 +1,11 @@
+name: osworld-smoke
+version: 0.1.1
+description: One offline UTC timezone task from OSWorld-50
+source_benchmark: osworld@0.1
+source_commit: 315a7603173feadf1b8a85cbc006c93ffe1dc1a1
+selection:
+  method: manual
+  selected_task_count: 1
+  task_ids_sha256: a8210df9928840ff47cd036f57e5371097fb5fde66063bc3fcd23ed54b412c66
+tasks:
+- tasks/os__b6781586-6346-41cd-935a-a6b1487918fc
