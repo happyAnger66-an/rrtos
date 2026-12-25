@@ -1,0 +1,248 @@
+{
+  "joint": {
+    "success": 1,
+    "valid": 5,
+    "mean_score": 20,
+    "stages": {
+      "target_intercepted": 1,
+      "inside_supported": 1,
+      "released_stable": 1,
+      "other_parcels_retained": 1,
+      "finish": 1
+    },
+    "submissions": 1,
+    "requests": 524,
+    "p50_ms": 50.99,
+    "p95_ms": 58.17,
+    "runs": [
+      {
+        "seed": 1,
+        "instruction": "Locate parcel 1, set it in the basket, and return other examined parcels to the moving belt.",
+        "target": "carton_1_back",
+        "success": false,
+        "score": 0,
+        "reason": "task_step_budget_exhausted",
+        "seconds": 160.0,
+        "stages": {
+          "target_intercepted": false,
+          "inside_supported": false,
+          "released_stable": false,
+          "other_parcels_retained": false,
+          "finish": false
+        },
+        "pick_s": null,
+        "requests": 26,
+        "correct": 0,
+        "target_calls": 16,
+        "target_correct": 0
+      },
+      {
+        "seed": 2,
+        "instruction": "Pick out parcel 4, place it in the basket, and return other inspected parcels to the conveyor.",
+        "target": "carton_4_front",
+        "success": true,
+        "score": 100,
+        "reason": "delivered",
+        "seconds": 9.950000000000001,
+        "stages": {
+          "target_intercepted": true,
+          "inside_supported": true,
+          "released_stable": true,
+          "other_parcels_retained": true,
+          "finish": true
+        },
+        "pick_s": 0.05,
+        "requests": 1,
+        "correct": 1,
+        "target_calls": 1,
+        "target_correct": 1
+      },
+      {
+        "seed": 3,
+        "instruction": "Find package 2, move it into the basket, and put other inspected packages back on the conveyor.",
+        "target": "carton_2_back",
+        "success": false,
+        "score": 0,
+        "reason": "task_step_budget_exhausted",
+        "seconds": 160.0,
+        "stages": {
+          "target_intercepted": false,
+          "inside_supported": false,
+          "released_stable": false,
+          "other_parcels_retained": false,
+          "finish": false
+        },
+        "pick_s": null,
+        "requests": 145,
+        "correct": 7,
+        "target_calls": 44,
+        "target_correct": 0
+      },
+      {
+        "seed": 4,
+        "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.",
+        "target": "tube_3_back",
+        "success": false,
+        "score": 0,
+        "reason": "task_step_budget_exhausted",
+        "seconds": 160.0,
+        "stages": {
+          "target_intercepted": false,
+          "inside_supported": false,
+          "released_stable": false,
+          "other_parcels_retained": false,
+          "finish": false
+        },
+        "pick_s": null,
+        "requests": 144,
+        "correct": 32,
+        "target_calls": 29,
+        "target_correct": 0
+      },
+      {
+        "seed": 5,
+        "instruction": "Find parcel 4, put it in the basket, and take other inspected parcels back to the conveyor.",
+        "target": "tube_4_front",
+        "success": false,
+        "score": 0,
+        "reason": "task_step_budget_exhausted",
+        "seconds": 160.0,
+        "stages": {
+          "target_intercepted": false,
+          "inside_supported": false,
+          "released_stable": false,
+          "other_parcels_retained": false,
+          "finish": false
+        },
+        "pick_s": null,
+        "requests": 208,
+        "correct": 10,
+        "target_calls": 43,
+        "target_correct": 0
+      }
+    ]
+  },
+  "ocr": {
+    "success": 1,
+    "valid": 5,
+    "mean_score": 20,
+    "stages": {
+      "target_intercepted": 1,
+      "inside_supported": 1,
+      "released_stable": 1,
+      "other_parcels_retained": 1,
+      "finish": 1
+    },
+    "submissions": 2,
+    "requests": 337,
+    "p50_ms": 40.71,
+    "p95_ms": 42.77,
+    "runs": [
+      {
+        "seed": 1,
+        "instruction": "Locate parcel 1, set it in the basket, and return other examined parcels to the moving belt.",
+        "target": "carton_1_back",
+        "success": false,
+        "score": 0,
+        "reason": "task_step_budget_exhausted",
+        "seconds": 160.0,
+        "stages": {
+          "target_intercepted": false,
+          "inside_supported": false,
+          "released_stable": false,
+          "other_parcels_retained": false,
+          "finish": false
+        },
+        "pick_s": null,
+        "requests": 29,
+        "correct": 0,
+        "target_calls": 17,
+        "target_correct": 0
+      },
+      {
+        "seed": 2,
+        "instruction": "Pick out parcel 4, place it in the basket, and return other inspected parcels to the conveyor.",
+        "target": "carton_4_front",
+        "success": true,
+        "score": 100,
+        "reason": "delivered",
+        "seconds": 9.9,
+        "stages": {
+          "target_intercepted": true,
+          "inside_supported": true,
+          "released_stable": true,
+          "other_parcels_retained": true,
+          "finish": true
+        },
+        "pick_s": 0.0,
+        "requests": 1,
+        "correct": 1,
+        "target_calls": 1,
+        "target_correct": 1
+      },
+      {
+        "seed": 3,
+        "instruction": "Find package 2, move it into the basket, and put other inspected packages back on the conveyor.",
+        "target": "carton_2_back",
+        "success": false,
+        "score": 0,
+        "reason": "task_step_budget_exhausted",
+        "seconds": 160.0,
+        "stages": {
+          "target_intercepted": false,
+          "inside_supported": false,
+          "released_stable": false,
+          "other_parcels_retained": false,
+          "finish": false
+        },
+        "pick_s": null,
+        "requests": 145,
+        "correct": 19,
+        "target_calls": 44,
+        "target_correct": 0
+      },
+      {
+        "seed": 4,
+        "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.",
+        "target": "tube_3_back",
+        "success": false,
+        "score": 0,
+        "reason": "task_step_budget_exhausted",
+        "seconds": 160.0,
+        "stages": {
+          "target_intercepted": false,
+          "inside_supported": false,
+          "released_stable": false,
+          "other_parcels_retained": false,
+          "finish": false
+        },
+        "pick_s": null,
+        "requests": 149,
+        "correct": 89,
+        "target_calls": 27,
+        "target_correct": 0
+      },
+      {
+        "seed": 5,
+        "instruction": "Find parcel 4, put it in the basket, and take other inspected parcels back to the conveyor.",
+        "target": "tube_4_front",
+        "success": false,
+        "score": 0,
+        "reason": "task_step_budget_exhausted",
+        "seconds": 160.0,
+        "stages": {
+          "target_intercepted": false,
+          "inside_supported": false,
+          "released_stable": false,
+          "other_parcels_retained": false,
+          "finish": false
+        },
+        "pick_s": 2.75,
+        "requests": 13,
+        "correct": 7,
+        "target_calls": 0,
+        "target_correct": 0
+      }
+    ]
+  }
+}

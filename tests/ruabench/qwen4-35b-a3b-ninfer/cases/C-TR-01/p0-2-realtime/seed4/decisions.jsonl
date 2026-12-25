@@ -1,0 +1,443 @@
+{"time": 0.0, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000000-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.04172308696433902, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 0.0, "y": -0.003143284333952937, "box": [303, 321, 334, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 0.4, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000040-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.04049069294705987, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 0.4, "y": -0.010386379605366428, "box": [299, 321, 330, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 0.75, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000075-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.04003137582913041, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 0.75, "y": -0.022370367050374283, "box": [294, 321, 325, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 1.1, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000110-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.04054914880543947, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 1.1, "y": -0.02787347803974877, "box": [291, 321, 322, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 1.45, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000145-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.04076746990904212, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 1.45, "y": -0.03817235997894906, "box": [286, 321, 318, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 1.8, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000180-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.040872863959521055, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 1.8, "y": -0.05015344017619492, "box": [280, 321, 312, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 2.15, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000215-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.04078829288482666, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 2.15, "y": -0.058957361271525476, "box": [276, 321, 309, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 2.5, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000250-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.039951077196747065, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 2.5, "y": -0.06105518589682013, "box": [275, 321, 308, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 2.85, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000285-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.039800198283046484, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 167, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 169}}
+{"t": 2.85, "y": -0.26041283805713694, "box": [179, 320, 222, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t000285-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.036923317704349756, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 2.85, "y": -0.051494715240395755, "box": [280, 321, 312, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 3.3, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000330-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.04279147507622838, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 167, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 169}}
+{"t": 3.3, "y": -0.21744784617992902, "box": [200, 320, 240, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t000330-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.03751690499484539, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 3.3, "y": -0.03571306060511172, "box": [287, 321, 319, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 3.75, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000375-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.0394761492498219, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 155, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 157}}
+{"t": 3.75, "y": -0.17456603063688153, "box": [221, 320, 258, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t000375-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.036822982132434845, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 3.75, "y": -0.04508461635620188, "box": [283, 321, 315, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 4.15, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000415-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.038758823182433844, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 155, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 157}}
+{"t": 4.15, "y": -0.1315987571390841, "box": [242, 320, 277, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t000415-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.03642677469179034, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 4.15, "y": -0.056670069377645196, "box": [277, 321, 310, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 4.55, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000455-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.03890160517767072, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 4.55, "y": -0.10048469370017425, "box": [257, 320, 290, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t000455-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.03769251378253102, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 4.55, "y": -0.047396472875382026, "box": [282, 321, 314, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 4.95, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000495-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.039761203806847334, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 4.95, "y": -0.08957206187608073, "box": [262, 320, 295, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t000495-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.03675916371867061, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 4.95, "y": -0.030401774390509204, "box": [290, 321, 321, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 5.35, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000535-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": " 0", "elapsed": 0.04019361501559615, "usage": {"completion_tokens": 3, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 146}}
+{"t": 5.35, "y": -0.09340527064810723, "box": [260, 320, 293, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t000535-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.036859292071312666, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 5.35, "y": -0.03429547094257758, "box": [288, 321, 319, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 5.75, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000575-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.04192653298377991, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 5.75, "y": -0.08491861893915101, "box": [264, 320, 297, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t000575-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.036734157241880894, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 5.75, "y": -0.03468238891147101, "box": [288, 321, 319, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 6.15, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000615-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.04047927027568221, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 6.15, "y": -0.0764287177822445, "box": [268, 320, 301, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t000615-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.0370823317207396, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 6.15, "y": -0.0262560747843684, "box": [292, 321, 323, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 6.55, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000655-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.04001586930826306, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 6.55, "y": -0.06777621471704148, "box": [272, 320, 305, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t000655-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.03741049487143755, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 6.55, "y": -0.017871605557904194, "box": [296, 321, 327, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 6.95, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000695-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.03967275284230709, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 6.95, "y": -0.05916157084263659, "box": [277, 320, 308, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t000695-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.03982453187927604, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 6.95, "y": -0.009534379214822697, "box": [300, 321, 331, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 7.35, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000735-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.04098590603098273, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 7.35, "y": -0.05033001881002516, "box": [281, 320, 312, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t000735-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.03662462392821908, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 7.35, "y": -0.0010691924047359596, "box": [304, 321, 335, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 7.75, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000775-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.04283260786905885, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 203, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 205}}
+{"t": 7.75, "y": -0.018286403666277175, "box": [285, 320, 339, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 8.1, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000810-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.040102405939251184, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 8.1, "y": -0.03455873886076689, "box": [289, 320, 319, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t000810-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.03773294575512409, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 8.1, "y": 0.015188578475179638, "box": [312, 321, 343, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 8.5, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000850-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.03938015503808856, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 8.5, "y": -0.026056826806152924, "box": [293, 320, 323, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t000850-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.037099899258464575, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 8.5, "y": 0.02396958679161298, "box": [316, 321, 347, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 8.9, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000890-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.042852441780269146, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 203, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 205}}
+{"t": 8.9, "y": 0.009638951330945979, "box": [297, 320, 351, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 9.3, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000930-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.040237502194941044, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 9.3, "y": -0.008174068258187003, "box": [301, 320, 332, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t000930-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.03952884068712592, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 9.3, "y": 0.04103561926285742, "box": [324, 321, 355, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 9.7, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000970-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.040026452858000994, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 9.7, "y": -0.0010511222899880722, "box": [305, 320, 336, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t000970-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.03840485913679004, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 9.7, "y": 0.04980336123255714, "box": [327, 321, 360, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 10.1, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t001010-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.040297563187777996, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 10.1, "y": 0.008065761016760285, "box": [309, 320, 340, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t001010-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.03682040981948376, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 10.1, "y": 0.05828699520203437, "box": [331, 321, 364, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 10.5, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t001050-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.041345275938510895, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 10.5, "y": 0.017198635401703813, "box": [313, 320, 344, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t001050-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.0372434570454061, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 10.5, "y": 0.06690678976365819, "box": [335, 321, 368, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 10.9, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t001090-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.040039513260126114, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 10.9, "y": 0.026236787306393262, "box": [317, 320, 348, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t001090-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.03683236427605152, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 10.9, "y": 0.07569262673019218, "box": [338, 321, 372, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 11.3, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t001130-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.04270022688433528, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 203, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 205}}
+{"t": 11.3, "y": 0.06224073075091954, "box": [320, 320, 376, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 11.65, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t001165-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.03978707594797015, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 11.65, "y": 0.04205478828255547, "box": [324, 320, 356, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t001165-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.038210547994822264, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 155, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 157}}
+{"t": 11.65, "y": 0.09164762718708064, "box": [345, 321, 380, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 12.05, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t001205-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.04093111818656325, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 12.05, "y": 0.05065275072003459, "box": [327, 320, 360, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t001205-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.0381759237498045, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 155, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 157}}
+{"t": 12.05, "y": 0.10022599183550708, "box": [349, 321, 384, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 12.45, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t001245-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.04037482291460037, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 12.45, "y": 0.059314344612805214, "box": [331, 320, 364, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t001245-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.03769974084571004, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 155, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 157}}
+{"t": 12.45, "y": 0.10895643317434824, "box": [353, 321, 388, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 12.85, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t001285-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.041124735958874226, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 12.85, "y": 0.06799460021337803, "box": [335, 320, 369, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"image": "t001285-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.037701454013586044, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 155, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 157}}
+{"t": 12.85, "y": 0.11756916708645417, "box": [357, 321, 392, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 13.25, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t001325-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.041840883903205395, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 155, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 157}}
+{"t": 13.25, "y": 0.07661033327489841, "box": [338, 320, 373, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 13.6, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t001360-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.0382024678401649, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 143, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 145}}
+{"t": 13.6, "y": 0.0838935877570968, "box": [342, 320, 376, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 13.95, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t001395-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "0", "elapsed": 0.041109575890004635, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 155, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 157}}
+{"t": 13.95, "y": 0.09152939232684726, "box": [345, 320, 380, 377], "decision": {"digit": 0, "skill": "WAIT"}}
+{"time": 14.3, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"time": 20.35, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"time": 26.4, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"time": 32.45, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003245-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04350275173783302, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 169, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 171}}
+{"t": 32.45, "y": -0.2189170672204181, "box": [197, 325, 244, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 32.8, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003280-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.042456541676074266, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 169, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 171}}
+{"t": 32.8, "y": -0.21143055202307015, "box": [200, 325, 247, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 33.15, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003315-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04202725971117616, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 169, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 171}}
+{"t": 33.15, "y": -0.20387851042318386, "box": [204, 325, 250, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 33.5, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003350-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.043024790938943624, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 169, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 171}}
+{"t": 33.5, "y": -0.19610989514325253, "box": [207, 325, 254, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 33.85, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003385-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04237487306818366, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 169, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 171}}
+{"t": 33.85, "y": -0.18860543590992784, "box": [211, 325, 257, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 34.2, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003420-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04174993373453617, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 169, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 171}}
+{"t": 34.2, "y": -0.1808380278401885, "box": [215, 325, 260, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 34.55, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003455-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.041841037571430206, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 169, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 171}}
+{"t": 34.55, "y": -0.17315471164145543, "box": [218, 325, 264, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 34.9, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003490-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04258932499215007, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 169, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 171}}
+{"t": 34.9, "y": -0.16567280868679, "box": [222, 325, 267, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 35.25, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003525-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04208397027105093, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 169, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 171}}
+{"t": 35.25, "y": -0.15785449139160335, "box": [226, 325, 270, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 35.6, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003560-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.0415842910297215, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 169, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 171}}
+{"t": 35.6, "y": -0.15045190137434952, "box": [229, 325, 273, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 35.95, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003595-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04169175587594509, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 169, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 171}}
+{"t": 35.95, "y": -0.1427542911796477, "box": [233, 325, 277, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 36.3, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003630-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04234130913391709, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 169, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 171}}
+{"t": 36.3, "y": -0.13494426591125483, "box": [236, 325, 280, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 36.65, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003665-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.0417929720133543, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 36.65, "y": -0.12766552380972554, "box": [240, 325, 283, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 37.0, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003700-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04187257727608085, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 37.0, "y": -0.11985268624590041, "box": [244, 325, 286, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 37.35, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003735-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04099498176947236, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 37.35, "y": -0.11236041156055282, "box": [247, 325, 290, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 37.7, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003770-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04099111817777157, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 37.7, "y": -0.10463899745552602, "box": [251, 325, 293, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 38.05, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003805-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04085529176518321, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 38.05, "y": -0.0969357879333807, "box": [255, 325, 296, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 38.4, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003840-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04085222305729985, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 38.4, "y": -0.08954212100411202, "box": [258, 325, 300, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 38.75, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003875-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04095486085861921, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 38.75, "y": -0.08161333959100897, "box": [262, 325, 303, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 39.1, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003910-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04087407607585192, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 39.1, "y": -0.07398846311920597, "box": [265, 325, 306, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 39.45, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003945-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.040970627684146166, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 39.45, "y": -0.0666244339485201, "box": [269, 325, 309, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 39.8, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t003980-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.040629724971950054, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 39.8, "y": -0.058780936553896365, "box": [273, 325, 313, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 40.15, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004015-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.040617255959659815, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 40.15, "y": -0.05144111598494075, "box": [276, 325, 316, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 40.5, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004050-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04071315610781312, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 40.5, "y": -0.04343427107743141, "box": [280, 325, 319, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 40.85, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004085-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.0396698541007936, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 147, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 149}}
+{"t": 40.85, "y": -0.03630031168765539, "box": [284, 325, 322, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 41.2, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004120-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04078837996348739, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 41.2, "y": -0.028529647115274608, "box": [287, 325, 326, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 41.55, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004155-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04038424789905548, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 41.55, "y": -0.020686802660918192, "box": [291, 325, 330, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 41.9, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004190-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.039419990964233875, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 147, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 149}}
+{"t": 41.9, "y": -0.01264432126699564, "box": [295, 325, 333, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 42.25, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004225-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04093532869592309, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 42.25, "y": -0.005435466034479574, "box": [298, 325, 337, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 42.6, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004260-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.03946674568578601, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 147, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 149}}
+{"t": 42.6, "y": 0.003170860978711942, "box": [302, 325, 340, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 42.95, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004295-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.041099672205746174, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 42.95, "y": 0.009949125414015426, "box": [305, 325, 344, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 43.3, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004330-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04083829000592232, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 43.3, "y": 0.01796819600597806, "box": [309, 325, 348, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 43.65, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004365-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.03944249032065272, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 147, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 149}}
+{"t": 43.65, "y": 0.025506029219526164, "box": [313, 325, 351, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 44.0, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004400-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.040782923344522715, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 44.0, "y": 0.032821768171192485, "box": [316, 325, 355, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 44.35, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004435-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04060690011829138, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 44.35, "y": 0.04119756846922079, "box": [320, 325, 359, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 44.7, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004470-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04088238161057234, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 44.7, "y": 0.048098557360680964, "box": [323, 325, 362, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 45.05, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004505-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04055473022162914, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 45.05, "y": 0.056044090328619914, "box": [326, 325, 366, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 45.4, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004540-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04104828927665949, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 45.4, "y": 0.06344954264381299, "box": [329, 325, 369, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 45.75, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004575-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.040835178922861814, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 45.75, "y": 0.07117926545902485, "box": [333, 325, 373, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 46.1, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004610-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04127410100772977, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 46.1, "y": 0.07902260278842609, "box": [336, 325, 377, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 46.45, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004645-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04129677778109908, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 46.45, "y": 0.08631416707714668, "box": [339, 325, 380, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 46.8, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004680-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04098719311878085, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 46.8, "y": 0.09413406848416743, "box": [342, 325, 384, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 47.15, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004715-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04146948317065835, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 47.15, "y": 0.10188948972794958, "box": [346, 325, 388, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 47.5, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004750-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04067279724404216, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 47.5, "y": 0.10915801287099386, "box": [349, 325, 391, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 47.85, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004785-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04177922895178199, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 47.85, "y": 0.11722035188587136, "box": [352, 325, 395, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 48.2, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t004820-1", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "6", "elapsed": 0.04131282400339842, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 48.2, "y": 0.12457679564288379, "box": [356, 325, 399, 375], "decision": {"digit": 6, "skill": "WAIT"}}
+{"time": 48.55, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"time": 54.6, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t005460-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.04218790400773287, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 169, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 171}}
+{"t": 54.6, "y": -0.19925754108768434, "box": [206, 325, 252, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 54.95, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t005495-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.042228113394230604, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 169, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 171}}
+{"t": 54.95, "y": -0.19133623941088776, "box": [210, 325, 256, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 55.3, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t005530-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.041866146959364414, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 169, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 171}}
+{"t": 55.3, "y": -0.1837291472435069, "box": [213, 325, 259, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 55.65, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t005565-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.041793650947511196, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 169, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 171}}
+{"t": 55.65, "y": -0.17636826532308306, "box": [217, 325, 262, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 56.0, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t005600-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.04231490194797516, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 169, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 171}}
+{"t": 56.0, "y": -0.16833646082290232, "box": [221, 325, 266, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 56.35, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t005635-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.04158526612445712, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 169, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 171}}
+{"t": 56.35, "y": -0.1609638425657245, "box": [224, 325, 269, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 56.7, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t005670-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.04226434603333473, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 169, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 171}}
+{"t": 56.7, "y": -0.15328493326096088, "box": [228, 325, 272, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 57.05, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t005705-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.0418643900193274, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 169, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 171}}
+{"t": 57.05, "y": -0.14559549082562134, "box": [231, 325, 275, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 57.4, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t005740-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.04132384294643998, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 169, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 171}}
+{"t": 57.4, "y": -0.13815106401109062, "box": [235, 325, 279, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 57.75, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t005775-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.04132118169218302, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 57.75, "y": -0.1301600807186602, "box": [239, 325, 282, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 58.1, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t005810-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.040891619864851236, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 58.1, "y": -0.12276415695555473, "box": [242, 325, 285, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 58.45, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t005845-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.040659432765096426, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 58.45, "y": -0.11529167425393415, "box": [246, 325, 288, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 58.8, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t005880-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.040903422981500626, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 58.8, "y": -0.10742297802680828, "box": [250, 325, 292, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 59.15, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t005915-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.04067345894873142, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 59.15, "y": -0.0999854545612492, "box": [253, 325, 295, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 59.5, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t005950-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.041925902012735605, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 59.5, "y": -0.09218287413704165, "box": [257, 325, 298, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 59.85, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t005985-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.041483267210423946, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 59.85, "y": -0.08446636223203759, "box": [261, 325, 302, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 60.2, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006020-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.041351012885570526, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 60.2, "y": -0.07713400056898279, "box": [264, 325, 305, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 60.55, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006055-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.041407099924981594, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 60.55, "y": -0.06918010660034386, "box": [268, 325, 308, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 60.9, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006090-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.04061309900134802, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 60.9, "y": -0.06197355234115118, "box": [271, 325, 311, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 61.25, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006125-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.04040023498237133, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 61.25, "y": -0.05401140238184359, "box": [275, 325, 315, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 61.6, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006160-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.04109396506100893, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 61.6, "y": -0.04624289111094008, "box": [279, 325, 318, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 61.95, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006195-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.04051361419260502, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 61.95, "y": -0.03912486922183986, "box": [282, 325, 321, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 62.3, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006230-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.040806344244629145, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 62.3, "y": -0.03073366929567017, "box": [286, 325, 325, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 62.65, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006265-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.039432656951248646, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 147, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 149}}
+{"t": 62.65, "y": -0.02354907624240373, "box": [290, 325, 328, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 63.0, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006300-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.04027133109048009, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 63.0, "y": -0.015935655016045373, "box": [293, 325, 332, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 63.35, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006335-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.03983406303450465, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 147, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 149}}
+{"t": 63.35, "y": -0.007953299944576192, "box": [297, 325, 335, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 63.7, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006370-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.040796652901917696, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 63.7, "y": -0.0010656070962860925, "box": [300, 325, 339, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 64.05, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006405-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.04023595806211233, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 64.05, "y": 0.007504884755135652, "box": [304, 325, 343, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 64.4, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006440-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.04037293931469321, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 147, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 149}}
+{"t": 64.4, "y": 0.014671928358462193, "box": [308, 325, 346, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 64.75, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006475-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.04071003291755915, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 64.75, "y": 0.02241187222949967, "box": [311, 325, 350, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 65.1, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006510-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.04069043789058924, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 65.1, "y": 0.03052155036709407, "box": [315, 325, 354, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 65.45, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006545-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.04055215232074261, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 65.45, "y": 0.03772058890152197, "box": [318, 325, 357, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 65.8, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006580-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.040753562934696674, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 65.8, "y": 0.04556491746269857, "box": [322, 325, 361, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 66.15, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006615-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.040709374006837606, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 66.15, "y": 0.05302075638419081, "box": [325, 325, 365, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 66.5, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006650-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.040081368293613195, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 66.5, "y": 0.06054055642478598, "box": [328, 325, 368, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 66.85, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006685-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.040539451874792576, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 66.85, "y": 0.06862695598821295, "box": [331, 325, 372, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 67.2, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006720-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.04028491396456957, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 67.2, "y": 0.07592546542971702, "box": [335, 325, 375, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 67.55, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006755-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.0411172048188746, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 67.55, "y": 0.08354466282746628, "box": [338, 325, 379, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 67.9, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006790-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.04070527898147702, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 67.9, "y": 0.09141035804617124, "box": [341, 325, 383, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 68.25, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006825-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.040893943049013615, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 68.25, "y": 0.0988010610994813, "box": [345, 325, 386, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 68.6, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006860-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.040943996980786324, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 68.6, "y": 0.10662256010804969, "box": [348, 325, 390, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 68.95, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006895-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.04077982809394598, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 68.95, "y": 0.11396775925934892, "box": [351, 325, 394, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 69.3, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t006930-0", "instruction": "Find package 3, move it into the basket, and put other inspected packages back on the conveyor.", "response": "5", "elapsed": 0.04106837511062622, "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 158, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 160}}
+{"t": 69.3, "y": 0.12164653490631505, "box": [354, 325, 397, 375], "decision": {"digit": 5, "skill": "WAIT"}}
+{"time": 69.65, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"time": 75.7, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"time": 81.75, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"time": 87.8, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"time": 93.85, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"time": 99.9, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"time": 105.95, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"time": 112.0, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"time": 118.05, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"time": 124.1, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"time": 130.15, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"time": 136.2, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"time": 142.25, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"time": 148.3, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}
+{"time": 154.35, "hand": [-0.17383135855197906, -0.0038415135350078344, 1.3098242282867432], "gap": 0.07999999821186066}

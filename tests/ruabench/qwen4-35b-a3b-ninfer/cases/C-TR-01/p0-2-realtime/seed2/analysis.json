@@ -1,0 +1,52 @@
+{
+  "seed": 2,
+  "run": "p02-ninfer-realtime-s2-20261225-183326",
+  "target": "carton_4_front",
+  "index": 2,
+  "layout": [
+    "tube_5_back",
+    "tube_2_back",
+    "carton_4_front"
+  ],
+  "valid": true,
+  "outcome": "success",
+  "score": 100,
+  "reason": "delivered",
+  "seconds": 9.9,
+  "http": {
+    "n": 1,
+    "p50": 41.542,
+    "p95": 41.542
+  },
+  "policy": {
+    "n": 1,
+    "p50": 156.342,
+    "p95": 156.342
+  },
+  "window": [
+    0.05,
+    5.1000000000000005
+  ],
+  "checks": [
+    [
+      0.0,
+      0.001
+    ]
+  ],
+  "pick": 0.0,
+  "peak_z": 1.0486,
+  "calls": [
+    {
+      "t": 0.0,
+      "image": "t000000-1",
+      "ms": 41.54,
+      "y": 0.0,
+      "match": "carton_4_front",
+      "dy": 0.0011,
+      "answer": {
+        "digit": 4,
+        "skill": "PICK"
+      }
+    }
+  ]
+}

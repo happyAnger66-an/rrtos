@@ -10,6 +10,17 @@ from ruabench.runner.vla_adapter import VLAAdapter
 
 MODEL='Qwen3-VL-8B-Instruct-FP8'
 D=Path(os.environ['OUT'])
+READ_MODE = os.getenv('RUA_READ_MODE', 'joint')
+if READ_MODE not in ('joint', 'ocr'):
+    raise ValueError('RUA_READ_MODE must be joint or ocr')
+OCR_PROMPT = ('Read the black digit printed on the white label of the central parcel. '
+              'Reply with just one digit. If the digit is hidden, unreadable or absent return 0.')
+
+def ocr_decision(answer, target):
+    value = answer.strip()
+    digit = int(value) if re.fullmatch('[0-6]', value) else 0
+    return dict(digit=digit, skill='PICK' if digit and digit == target else 'WAIT')
+
 # At 20 Hz, recheck visible candidates after 250 ms. Use 120 for baseline.
 CANDIDATE_WAIT_STEPS = int(os.getenv('RUA_CANDIDATE_WAIT_STEPS', '5'))
 if not 1 <= CANDIDATE_WAIT_STEPS <= 120:
@@ -57,7 +68,7 @@ def parcels(r):
         if abs(cy)>.56:continue
         out.append((cy,(b.start-4,a.start-5,b.stop+4,a.stop+6)))
     return out
-def read_id(crop,instruction,name):
+def read_id(crop,instruction,name,target):
     img=crop.resize((crop.width*7,crop.height*7),Image.Resampling.LANCZOS)
     img.save(D/(name+'.png'))
     buf=io.BytesIO()
@@ -68,6 +79,8 @@ def read_id(crop,instruction,name):
             'If the digit is hidden, unreadable or absent return 0 and WAIT. '
             'Return only JSON {"digit":0,"skill":"WAIT"} or {"digit":N,"skill":"PICK"}. '
             'Report the actual digit 1 to 6 even when it does not match; use WAIT on mismatch.')
+    if READ_MODE == 'ocr':
+        prompt = OCR_PROMPT
     payload=dict(model=MODEL,temperature=0,max_tokens=64,messages=[dict(role='user',content=[
         dict(type='image_url',image_url=dict(url=url)),dict(type='text',text=prompt)])])
     start=time.monotonic()
@@ -75,6 +88,8 @@ def read_id(crop,instruction,name):
     with urllib.request.urlopen(req,timeout=60) as f: reply=json.load(f)
     ans=reply['choices'][0]['message']['content']
     log(image=name,instruction=instruction,response=ans,elapsed=time.monotonic()-start,usage=reply['usage'])
+    if READ_MODE == 'ocr':
+        return ocr_decision(ans, target)
     try: return json.loads(ans[ans.index('{'):ans.rindex('}')+1])
     except (ValueError,TypeError):return {}
 
@@ -123,7 +138,7 @@ class Agent:
             if not -.265<y<.125:continue
             rows = rows[:CANDIDATE_WAIT_STEPS]
             name='t%06d-%d'%(round(now*100),idx)
-            a=read_id(im.crop(box),r['instruction'],name)
+            a=read_id(im.crop(box),r['instruction'],name,target)
             log(t=now,y=y,box=box,decision=a)
             if a.get('skill')=='PICK' and str(a.get('digit'))==str(target):
                 if y<-.155:
