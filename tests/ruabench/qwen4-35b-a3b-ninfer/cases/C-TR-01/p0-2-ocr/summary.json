@@ -1,0 +1,280 @@
+{
+  "all": {
+    "n": 524,
+    "old": {
+      "correct": 50,
+      "zero": 470,
+      "invalid": 0,
+      "tp": 1,
+      "fp": 0
+    },
+    "joint": {
+      "correct": 44,
+      "zero": 476,
+      "invalid": 1,
+      "tp": 0,
+      "fp": 0
+    },
+    "ocr": {
+      "correct": 159,
+      "zero": 330,
+      "invalid": 0,
+      "tp": 1,
+      "fp": 0
+    }
+  },
+  "target": {
+    "n": 133,
+    "old": {
+      "correct": 1,
+      "zero": 128,
+      "invalid": 0,
+      "tp": 1,
+      "fp": 0
+    },
+    "joint": {
+      "correct": 0,
+      "zero": 130,
+      "invalid": 0,
+      "tp": 0,
+      "fp": 0
+    },
+    "ocr": {
+      "correct": 1,
+      "zero": 98,
+      "invalid": 0,
+      "tp": 1,
+      "fp": 0
+    }
+  },
+  "carton": {
+    "n": 338,
+    "old": {
+      "correct": 43,
+      "zero": 295,
+      "invalid": 0,
+      "tp": 1,
+      "fp": 0
+    },
+    "joint": {
+      "correct": 36,
+      "zero": 302,
+      "invalid": 0,
+      "tp": 0,
+      "fp": 0
+    },
+    "ocr": {
+      "correct": 140,
+      "zero": 198,
+      "invalid": 0,
+      "tp": 1,
+      "fp": 0
+    }
+  },
+  "tube": {
+    "n": 186,
+    "old": {
+      "correct": 7,
+      "zero": 175,
+      "invalid": 0,
+      "tp": 0,
+      "fp": 0
+    },
+    "joint": {
+      "correct": 8,
+      "zero": 174,
+      "invalid": 1,
+      "tp": 0,
+      "fp": 0
+    },
+    "ocr": {
+      "correct": 19,
+      "zero": 132,
+      "invalid": 0,
+      "tp": 0,
+      "fp": 0
+    }
+  },
+  "back": {
+    "n": 280,
+    "old": {
+      "correct": 0,
+      "zero": 280,
+      "invalid": 0,
+      "tp": 0,
+      "fp": 0
+    },
+    "joint": {
+      "correct": 0,
+      "zero": 278,
+      "invalid": 1,
+      "tp": 0,
+      "fp": 0
+    },
+    "ocr": {
+      "correct": 0,
+      "zero": 278,
+      "invalid": 0,
+      "tp": 0,
+      "fp": 0
+    }
+  },
+  "front": {
+    "n": 244,
+    "old": {
+      "correct": 50,
+      "zero": 190,
+      "invalid": 0,
+      "tp": 1,
+      "fp": 0
+    },
+    "joint": {
+      "correct": 44,
+      "zero": 198,
+      "invalid": 0,
+      "tp": 0,
+      "fp": 0
+    },
+    "ocr": {
+      "correct": 159,
+      "zero": 52,
+      "invalid": 0,
+      "tp": 1,
+      "fp": 0
+    }
+  },
+  "1": {
+    "n": 26,
+    "old": {
+      "correct": 0,
+      "zero": 26,
+      "invalid": 0,
+      "tp": 0,
+      "fp": 0
+    },
+    "joint": {
+      "correct": 0,
+      "zero": 26,
+      "invalid": 0,
+      "tp": 0,
+      "fp": 0
+    },
+    "ocr": {
+      "correct": 0,
+      "zero": 26,
+      "invalid": 0,
+      "tp": 0,
+      "fp": 0
+    }
+  },
+  "2": {
+    "n": 1,
+    "old": {
+      "correct": 1,
+      "zero": 0,
+      "invalid": 0,
+      "tp": 1,
+      "fp": 0
+    },
+    "joint": {
+      "correct": 0,
+      "zero": 1,
+      "invalid": 0,
+      "tp": 0,
+      "fp": 0
+    },
+    "ocr": {
+      "correct": 1,
+      "zero": 0,
+      "invalid": 0,
+      "tp": 1,
+      "fp": 0
+    }
+  },
+  "3": {
+    "n": 145,
+    "old": {
+      "correct": 7,
+      "zero": 138,
+      "invalid": 0,
+      "tp": 0,
+      "fp": 0
+    },
+    "joint": {
+      "correct": 8,
+      "zero": 137,
+      "invalid": 0,
+      "tp": 0,
+      "fp": 0
+    },
+    "ocr": {
+      "correct": 19,
+      "zero": 126,
+      "invalid": 0,
+      "tp": 0,
+      "fp": 0
+    }
+  },
+  "4": {
+    "n": 144,
+    "old": {
+      "correct": 32,
+      "zero": 112,
+      "invalid": 0,
+      "tp": 0,
+      "fp": 0
+    },
+    "joint": {
+      "correct": 24,
+      "zero": 118,
+      "invalid": 1,
+      "tp": 0,
+      "fp": 0
+    },
+    "ocr": {
+      "correct": 85,
+      "zero": 58,
+      "invalid": 0,
+      "tp": 0,
+      "fp": 0
+    }
+  },
+  "5": {
+    "n": 208,
+    "old": {
+      "correct": 10,
+      "zero": 194,
+      "invalid": 0,
+      "tp": 0,
+      "fp": 0
+    },
+    "joint": {
+      "correct": 12,
+      "zero": 194,
+      "invalid": 0,
+      "tp": 0,
+      "fp": 0
+    },
+    "ocr": {
+      "correct": 54,
+      "zero": 120,
+      "invalid": 0,
+      "tp": 0,
+      "fp": 0
+    }
+  },
+  "paired": {
+    "miss_miss": 365,
+    "miss_hit": 115,
+    "hit_hit": 44
+  },
+  "unique_png": 524,
+  "joint_ms": [
+    43.4,
+    49.03
+  ],
+  "ocr_ms": [
+    34.98,
+    36.09
+  ]
+}

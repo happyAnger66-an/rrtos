@@ -1,5 +1,7 @@
 # Qwen4-35B-A3B · NInfer · Panda
 
+[P0-2 · 524 张离线读号对照，44 → 159 张正确](cases/C-TR-01/p0-2-ocr/README.md)
+
 [P0-1 短等待复测 · 1/5 成功，目标复查间隔中位数 400 ms](cases/C-TR-01/p0-1-wait5/README.md)
 
 [多 seed 实时评测 · 0/5 成功，P50 55.76 ms，P95 63.88 ms](cases/C-TR-01/realtime-seeds-1-5/README.md)
