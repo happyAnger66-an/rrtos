@@ -1,0 +1,9 @@
+{"image": "t000000-0", "ttft_ms": 35.39, "http_ms": 46.34, "answer": "{\"digit\":0,\"skill\":\"WAIT\"}"}
+{"image": "t000600-1", "ttft_ms": 34.48, "http_ms": 45.69, "answer": "{\"digit\":0,\"skill\":\"WAIT\"}"}
+{"image": "t001200-0", "ttft_ms": 46.32, "http_ms": 61.94, "answer": "{\"digit\":0,\"skill\":\"WAIT\"}"}
+{"image": "t001800-0", "ttft_ms": 33.06, "http_ms": 44.3, "answer": "{\"digit\":0,\"skill\":\"WAIT\"}"}
+{"image": "t001800-1", "ttft_ms": 37.37, "http_ms": 48.5, "answer": "{\"digit\":0,\"skill\":\"WAIT\"}"}
+{"image": "t002400-0", "ttft_ms": 40.56, "http_ms": 51.67, "answer": "{\"digit\":0,\"skill\":\"WAIT\"}"}
+{"image": "t002400-1", "ttft_ms": 40.57, "http_ms": 51.54, "answer": "{\"digit\":0,\"skill\":\"WAIT\"}"}
+{"image": "t005400-0", "ttft_ms": 41.15, "http_ms": 52.28, "answer": "{\"digit\":5,\"skill\":\"PICK\"}"}
+{"image": "t005675-0", "ttft_ms": 35.45, "http_ms": 46.52, "answer": "{\"digit\":0,\"skill\":\"WAIT\"}"}

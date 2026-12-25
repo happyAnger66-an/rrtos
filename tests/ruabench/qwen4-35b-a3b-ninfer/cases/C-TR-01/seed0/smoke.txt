@@ -1,0 +1,8 @@
+{"ms": 22.29, "answer": "42", "usage": {"completion_tokens": 3, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 35, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 38}}
+{"ms": 43.47, "answer": "5", "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 155, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 157}}
+{"ms": 12.29, "answer": "5", "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 155, "prompt_tokens_details": {"cached_tokens": 148}, "total_tokens": 157}}
+{"ms": 12.26, "answer": "5", "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 155, "prompt_tokens_details": {"cached_tokens": 148}, "total_tokens": 157}}
+{"ms": 12.16, "answer": "5", "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 155, "prompt_tokens_details": {"cached_tokens": 148}, "total_tokens": 157}}
+{"ms": 12.64, "answer": "5", "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 155, "prompt_tokens_details": {"cached_tokens": 148}, "total_tokens": 157}}
+{"ms": 12.2, "answer": "5", "usage": {"completion_tokens": 2, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 155, "prompt_tokens_details": {"cached_tokens": 148}, "total_tokens": 157}}
+Repeated image warm HTTP median ms 12.26

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Qwen4 · NInfer on RTX 5090"
+  short_description: "部署和验证 Qwen4 多模态推理，复测 RUABench 抓取任务"
+  default_prompt: "使用 $deploy-ninfer-qwen4-5090 检查 5090 的 NInfer 服务，验证视觉推理并复测 5 号包裹入篮。"
