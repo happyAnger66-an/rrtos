@@ -1,0 +1,132 @@
+{
+  "wait120": {
+    "seeds": [
+      {
+        "seed": 1,
+        "target": "carton_1_back",
+        "frames": 1,
+        "correct": 0,
+        "first_correct": null,
+        "pick_s": null,
+        "requests": 2,
+        "score": 0,
+        "outcome": "failure"
+      },
+      {
+        "seed": 2,
+        "target": "carton_4_front",
+        "frames": 1,
+        "correct": 0,
+        "first_correct": null,
+        "pick_s": null,
+        "requests": 2,
+        "score": 0,
+        "outcome": "failure"
+      },
+      {
+        "seed": 3,
+        "target": "carton_2_back",
+        "frames": 3,
+        "correct": 0,
+        "first_correct": null,
+        "pick_s": null,
+        "requests": 10,
+        "score": 0,
+        "outcome": "failure"
+      },
+      {
+        "seed": 4,
+        "target": "tube_3_back",
+        "frames": 2,
+        "correct": 0,
+        "first_correct": null,
+        "pick_s": null,
+        "requests": 10,
+        "score": 0,
+        "outcome": "failure"
+      },
+      {
+        "seed": 5,
+        "target": "tube_4_front",
+        "frames": 3,
+        "correct": 0,
+        "first_correct": null,
+        "pick_s": null,
+        "requests": 14,
+        "score": 0,
+        "outcome": "failure"
+      }
+    ],
+    "requests": 38,
+    "p50_ms": 55.76,
+    "p95_ms": 63.88,
+    "target_frames": 10,
+    "target_gap_median_ms": 6150.0,
+    "success": 0
+  },
+  "wait5": {
+    "seeds": [
+      {
+        "seed": 1,
+        "target": "carton_1_back",
+        "frames": 16,
+        "correct": 0,
+        "first_correct": null,
+        "pick_s": null,
+        "requests": 26,
+        "score": 0,
+        "outcome": "failure"
+      },
+      {
+        "seed": 2,
+        "target": "carton_4_front",
+        "frames": 1,
+        "correct": 1,
+        "first_correct": 0.05,
+        "pick_s": 0.05,
+        "requests": 1,
+        "score": 100,
+        "outcome": "success"
+      },
+      {
+        "seed": 3,
+        "target": "carton_2_back",
+        "frames": 44,
+        "correct": 0,
+        "first_correct": null,
+        "pick_s": null,
+        "requests": 145,
+        "score": 0,
+        "outcome": "failure"
+      },
+      {
+        "seed": 4,
+        "target": "tube_3_back",
+        "frames": 29,
+        "correct": 0,
+        "first_correct": null,
+        "pick_s": null,
+        "requests": 144,
+        "score": 0,
+        "outcome": "failure"
+      },
+      {
+        "seed": 5,
+        "target": "tube_4_front",
+        "frames": 43,
+        "correct": 0,
+        "first_correct": null,
+        "pick_s": null,
+        "requests": 208,
+        "score": 0,
+        "outcome": "failure"
+      }
+    ],
+    "requests": 524,
+    "p50_ms": 50.99,
+    "p95_ms": 58.17,
+    "target_frames": 133,
+    "target_gap_median_ms": 400.0,
+    "success": 1
+  }
+}

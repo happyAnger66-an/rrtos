@@ -1,5 +1,7 @@
 # Qwen4-35B-A3B · NInfer · Panda
 
+[P0-1 短等待复测 · 1/5 成功，目标复查间隔中位数 400 ms](cases/C-TR-01/p0-1-wait5/README.md)
+
 [多 seed 实时评测 · 0/5 成功，P50 55.76 ms，P95 63.88 ms](cases/C-TR-01/realtime-seeds-1-5/README.md)
 
 [5 号包裹入篮](cases/C-TR-01/seed0/README.md) · [同步录像](cases/C-TR-01/seed0/compare.mp4) · [部署 Skill](../../../.agents/skills/deploy-ninfer-qwen4-5090/SKILL.md)

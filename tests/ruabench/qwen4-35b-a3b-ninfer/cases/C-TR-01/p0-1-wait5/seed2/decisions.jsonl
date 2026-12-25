@@ -1,0 +1,4 @@
+{"time": 0.05, "hand": [-0.17319948971271515, 0.0024716465268284082, 1.3098242282867432], "gap": 0.07999999821186066}
+{"image": "t000005-1", "instruction": "Pick out parcel 4, place it in the basket, and return other inspected parcels to the conveyor.", "response": "{\"digit\":4,\"skill\":\"PICK\"}", "elapsed": 0.05110913887619972, "usage": {"completion_tokens": 11, "completion_tokens_details": {"reasoning_tokens": 0}, "prompt_tokens": 229, "prompt_tokens_details": {"cached_tokens": 0}, "total_tokens": 240}}
+{"t": 0.05, "y": 0.0010985255245942675, "box": [301, 325, 340, 375], "decision": {"digit": 4, "skill": "PICK"}}
+{"pick": 0.05, "y": 0.0010985255245942675, "steps": 212}
