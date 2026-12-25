@@ -1,0 +1,165 @@
+{
+  "seed": 4,
+  "run": "ninfer-realtime-s4-20261225-165742",
+  "target": "tube_3_back",
+  "index": 2,
+  "layout": [
+    "carton_5_front",
+    "carton_6_front",
+    "tube_3_back",
+    "tube_2_back"
+  ],
+  "valid": true,
+  "outcome": "failure",
+  "score": 0,
+  "reason": "task_step_budget_exhausted",
+  "seconds": 160.0,
+  "http": {
+    "n": 10,
+    "p50": 57.138,
+    "p95": 63.028
+  },
+  "policy": {
+    "n": 27,
+    "p50": 15.421,
+    "p95": 112.486
+  },
+  "window": [
+    2.85,
+    15.3
+  ],
+  "checks": [
+    [
+      6.2,
+      -0.076
+    ],
+    [
+      12.35,
+      0.06
+    ]
+  ],
+  "pick": null,
+  "peak_z": 0.8651,
+  "calls": [
+    {
+      "t": 0.0,
+      "image": "t000000-1",
+      "ms": 62.36,
+      "y": -0.0031,
+      "match": "tube_2_back",
+      "dy": 0.0013,
+      "answer": {
+        "digit": 0,
+        "skill": "WAIT"
+      }
+    },
+    {
+      "t": 6.2,
+      "image": "t000620-0",
+      "ms": 60.47,
+      "y": -0.0521,
+      "match": "tube_3_back",
+      "dy": 0.0237,
+      "answer": {
+        "digit": 0,
+        "skill": "WAIT"
+      }
+    },
+    {
+      "t": 12.35,
+      "image": "t001235-0",
+      "ms": 55.45,
+      "y": 0.0571,
+      "match": "tube_3_back",
+      "dy": 0.0025,
+      "answer": {
+        "digit": 0,
+        "skill": "WAIT"
+      }
+    },
+    {
+      "t": 12.35,
+      "image": "t001235-1",
+      "ms": 58.49,
+      "y": 0.1067,
+      "match": "tube_2_back",
+      "dy": 0.0037,
+      "answer": {
+        "digit": 0,
+        "skill": "WAIT"
+      }
+    },
+    {
+      "t": 30.65,
+      "image": "t003065-1",
+      "ms": 59.3,
+      "y": -0.2584,
+      "match": "carton_6_front",
+      "dy": 0.001,
+      "answer": {
+        "digit": 0,
+        "skill": "WAIT"
+      }
+    },
+    {
+      "t": 36.8,
+      "image": "t003680-0",
+      "ms": 55.48,
+      "y": -0.1241,
+      "match": "carton_6_front",
+      "dy": 0.0001,
+      "answer": {
+        "digit": 0,
+        "skill": "WAIT"
+      }
+    },
+    {
+      "t": 42.9,
+      "image": "t004290-1",
+      "ms": 55.26,
+      "y": 0.0095,
+      "match": "carton_6_front",
+      "dy": 0.0006,
+      "answer": {
+        "digit": 0,
+        "skill": "WAIT"
+      }
+    },
+    {
+      "t": 55.05,
+      "image": "t005505-0",
+      "ms": 55.79,
+      "y": -0.1892,
+      "match": "carton_5_front",
+      "dy": 0.0005,
+      "answer": {
+        "digit": 0,
+        "skill": "WAIT"
+      }
+    },
+    {
+      "t": 61.2,
+      "image": "t006120-0",
+      "ms": 63.58,
+      "y": -0.0551,
+      "match": "carton_5_front",
+      "dy": 0.0007,
+      "answer": {
+        "digit": 5,
+        "skill": "WAIT"
+      }
+    },
+    {
+      "t": 67.35,
+      "image": "t006735-0",
+      "ms": 54.75,
+      "y": 0.0793,
+      "match": "carton_5_front",
+      "dy": 0.0016,
+      "answer": {
+        "digit": 5,
+        "skill": "WAIT"
+      }
+    }
+  ]
+}

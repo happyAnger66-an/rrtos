@@ -1,0 +1,100 @@
+[
+  {
+    "image": "t000000-2",
+    "original": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "replay": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "no_task_prefix": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "ocr": "6"
+  },
+  {
+    "image": "t000615-0",
+    "original": "```json\n{\"digit\":0,\"skill\":\"WAIT\"}\n```",
+    "replay": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "no_task_prefix": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "ocr": "0"
+  },
+  {
+    "image": "t001835-2",
+    "original": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "replay": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "no_task_prefix": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "ocr": "0"
+  },
+  {
+    "image": "t002445-2",
+    "original": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "replay": "```json\n{\"digit\":0,\"skill\":\"WAIT\"}\n```",
+    "no_task_prefix": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "ocr": "0"
+  },
+  {
+    "image": "t003055-1",
+    "original": "{\"skill\": \"WAIT\", \"digit\": 0}",
+    "replay": "{\"skill\": \"WAIT\", \"digit\": 0}",
+    "no_task_prefix": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "ocr": "1"
+  },
+  {
+    "image": "t003055-2",
+    "original": "```json\n{\"digit\":0,\"skill\":\"WAIT\"}\n```",
+    "replay": "```json\n{\"digit\":0,\"skill\":\"WAIT\"}\n```",
+    "no_task_prefix": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "ocr": "0"
+  },
+  {
+    "image": "t003675-1",
+    "original": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "replay": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "no_task_prefix": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "ocr": "1"
+  },
+  {
+    "image": "t004285-0",
+    "original": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "replay": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "no_task_prefix": "{\"digit\": 0, \"skill\": \"WAIT\"}",
+    "ocr": "3"
+  },
+  {
+    "image": "t004285-2",
+    "original": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "replay": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "no_task_prefix": "{\"digit\":1,\"skill\":\"PICK\"}",
+    "ocr": "1"
+  },
+  {
+    "image": "t004905-0",
+    "original": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "replay": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "no_task_prefix": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "ocr": "1"
+  },
+  {
+    "image": "t005520-0",
+    "original": "```json\n{\"digit\":0,\"skill\":\"WAIT\"}\n```",
+    "replay": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "no_task_prefix": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "ocr": "3"
+  },
+  {
+    "image": "t005520-1",
+    "original": "```json\n{\"digit\":0,\"skill\":\"WAIT\"}\n```",
+    "replay": "```json\n{\"digit\":0,\"skill\":\"WAIT\"}\n```",
+    "no_task_prefix": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "ocr": "0"
+  },
+  {
+    "image": "t006140-1",
+    "original": "```json\n{\"digit\":0,\"skill\":\"WAIT\"}\n```",
+    "replay": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "no_task_prefix": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "ocr": "0"
+  },
+  {
+    "image": "t006750-1",
+    "original": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "replay": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "no_task_prefix": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "ocr": "0"
+  }
+]

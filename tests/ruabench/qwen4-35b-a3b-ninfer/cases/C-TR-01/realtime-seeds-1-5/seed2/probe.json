@@ -1,0 +1,16 @@
+[
+  {
+    "image": "t000000-1",
+    "original": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "replay": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "no_task_prefix": "{\"digit\":4,\"skill\":\"PICK\"}",
+    "ocr": "4"
+  },
+  {
+    "image": "t000620-0",
+    "original": "```json\n{\"digit\":0,\"skill\":\"WAIT\"}\n```",
+    "replay": "```json\n{\"digit\":0,\"skill\":\"WAIT\"}\n```",
+    "no_task_prefix": "```json\n{\"digit\":0,\"skill\":\"WAIT\"}\n```",
+    "ocr": "0"
+  }
+]

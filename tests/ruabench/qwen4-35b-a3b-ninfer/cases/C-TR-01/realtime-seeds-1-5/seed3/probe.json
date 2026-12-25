@@ -1,0 +1,72 @@
+[
+  {
+    "image": "t000000-1",
+    "original": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "replay": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "no_task_prefix": "```json\n{\"digit\":6,\"skill\":\"PICK\"}\n```",
+    "ocr": "6"
+  },
+  {
+    "image": "t000620-0",
+    "original": "{\"digit\":6,\"skill\":\"PICK\"}",
+    "replay": "{\"digit\":6,\"skill\":\"PICK\"}",
+    "no_task_prefix": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "ocr": "6"
+  },
+  {
+    "image": "t001235-0",
+    "original": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "replay": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "no_task_prefix": "```json\n{\"digit\":0,\"skill\":\"WAIT\"}\n```",
+    "ocr": "0"
+  },
+  {
+    "image": "t001235-1",
+    "original": "```json\n{\"digit\":0,\"skill\":\"WAIT\"}\n```",
+    "replay": "```json\n{\"digit\":0,\"skill\":\"WAIT\"}\n```",
+    "no_task_prefix": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "ocr": "6"
+  },
+  {
+    "image": "t003065-1",
+    "original": "{\"skill\":\"WAIT\",\"digit\":0}",
+    "replay": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "no_task_prefix": "{\"skill\":\"WAIT\"}",
+    "ocr": "0"
+  },
+  {
+    "image": "t003680-0",
+    "original": "```json\n{\"digit\":0,\"skill\":\"WAIT\"}\n```",
+    "replay": "```json\n{\"digit\":0,\"skill\":\"WAIT\"}\n```",
+    "no_task_prefix": "{\"skill\": \"WAIT\"}",
+    "ocr": "0"
+  },
+  {
+    "image": "t004295-1",
+    "original": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "replay": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "no_task_prefix": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "ocr": "0"
+  },
+  {
+    "image": "t005510-0",
+    "original": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "replay": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "no_task_prefix": "```json\n{\"digit\":0,\"skill\":\"WAIT\"}\n```",
+    "ocr": "0"
+  },
+  {
+    "image": "t006120-0",
+    "original": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "replay": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "no_task_prefix": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "ocr": "0"
+  },
+  {
+    "image": "t006730-0",
+    "original": "```json\n{\"digit\":0,\"skill\":\"WAIT\"}\n```",
+    "replay": "```json\n{\"digit\":0,\"skill\":\"WAIT\"}\n```",
+    "no_task_prefix": "{\"digit\":0,\"skill\":\"WAIT\"}",
+    "ocr": "0"
+  }
+]

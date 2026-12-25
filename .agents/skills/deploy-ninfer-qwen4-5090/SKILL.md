@@ -53,3 +53,11 @@ bash case.sh realtime
 按输出路径查看 env_0/result.json、decisions.jsonl、review.mp4。分别报告 valid、得分、拦截和入篮状态、HTTP 调用数与中位数。该策略由模型读图选择 WAIT 或 PICK，轨迹由本地 IK 生成。单个 seed 无法衡量成功率。
 
 服务默认只监听回环地址。用户要求保留部署时维持在线。仅在需要停止本部署时运行 `bash serve.sh stop`，保留宿主机上的权重和编译缓存。
+
+## 多 seed 实时评测
+
+用 `bash case.sh realtime 3` 跑指定 seed，或用 `bash series.sh 1 2 3 4 5` 串行评测多个 seed。远端 case.sh 需支持第二个参数。多 seed 会改变目标编号、包裹外形和标签朝向，报告任务成功率时保留每轮实际指令。统计以有效回合为分母，延迟对所有实际模型 HTTP 请求合并取线性插值分位数。策略检查可能不触发模型或触发多次。
+
+analyze.py 仅用于回合结束后的复盘，在相同版本的 RUABench src 下用 .venv-isaac 和 PYTHONPATH=$PWD 执行，参数为绝对路径的回合目录。先匹配目标编号、接收篮位置和包裹数量。观察时刻按 Y 坐标近邻推定候选身份，多个包裹贴近时须核对视频。clip.py 使用结果与视频帧时间戳生成 clip.mp4，侧边栏按采样时刻展示，同一时刻优先显示目标候选，完整请求见 decisions.jsonl。目标位置仅来自离线分析，不加入策略输入。
+
+合成视频用 `python concat.py <汇总目录> <回合目录...>`，汇总目录须已存在。全部测试结束后，可执行 `python probe.py <回合目录...>` 在同一服务重放原图，对照完整提示和只读数字提示。重放请求不能混入正式延迟统计。
