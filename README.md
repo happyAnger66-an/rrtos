@@ -10,7 +10,7 @@
 | [agent](agent/agent.py) | 基于 CUA-Speedrun 内置 qwen3vl 的观测、历史、动作解析与执行循环 |
 | [inference](inference/) | ModelScope 权重清单与校验、vLLM 0.11.2 安装、服务启停 |
 | [deploy](deploy/) | 共享路径、安装入口和本机检查 |
-| [tests](tests/) | 通过真实推理端点测试截图定位 |
+| [tests](tests/README.md) | 按数据集、模型和任务查看配置、结果与视频 |
 
 [CUA-Speedrun](https://github.com/cua-speedrun/cua-speedrun) 内置 Gym-Anything 和 OSWorld 导入脚本。[vLLM](https://github.com/vllm-project/vllm) 负责模型执行。两者通过锁定版本安装，上游库源码保留在各自 Python 环境中。
 
@@ -52,4 +52,4 @@ QWEN_TEMPERATURE=0 python -m tests.test_model
 
 - Git 标签 `baseline-5090` 保留迁移前的脚本，包括一次性下载工具和安装重试脚本。[原部署说明](docs/baseline/server-original.md) 中的路径仅适用于原目录。
 - 本地任务集版本 0.1.1 修正了启动钩子中的服务名，镜像使用 osworld.service。任务与评分逻辑沿用上游。env/manifests 保存当时的任务顺序。
-- 运行 `svc_2_096998` 完成了截图、推理、操作、评分闭环。Agent 重复点击，未完成 UTC 时区设置。[评分记录](docs/baseline/svc_2_096998.json) 为 0。没有全量 50 题成绩。
+- 运行 `svc_2_096998` 完成了截图、推理、操作、评分闭环。Agent 重复点击，未完成 UTC 时区设置。[评分记录](tests/osworld-50/qwen3-vl-8b-instruct-fp8/cases/utc-timezone/svc_2_096998/summary.json) 为 0。没有全量 50 题成绩。
