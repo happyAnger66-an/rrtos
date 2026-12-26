@@ -1,0 +1,433 @@
+{
+  "baseline": {
+    "success": 0,
+    "mean_score": 42.4,
+    "extracted": 11,
+    "sorted": 9,
+    "http": {
+      "n": 20,
+      "p50_ms": 42.17,
+      "p95_ms": 51.55
+    },
+    "before": {
+      "n": 20,
+      "p50_ms": 42.17,
+      "p95_ms": 51.55
+    },
+    "after": null,
+    "per_pick": {
+      "n": 20,
+      "p50_ms": 42.17,
+      "p95_ms": 51.55
+    },
+    "runs": [
+      {
+        "seed": 1,
+        "outcome": "timeout",
+        "score": 72,
+        "extracted": 4,
+        "sorted": 3,
+        "sim_s": 160.0,
+        "http": {
+          "n": 4,
+          "p50_ms": 43.36,
+          "p95_ms": 44.07
+        },
+        "checks": [],
+        "subtasks": {
+          "score_grasp_parcel_first": 5,
+          "score_grasp_parcel_second": 4,
+          "score_grasp_tube_first": 5,
+          "score_grasp_tube_second": 4,
+          "score_place_red": 18,
+          "score_place_blue": 0,
+          "score_place_red2": 18,
+          "score_place_blue2": 18,
+          "score_native": 0,
+          "score_completion_adjustment": 0
+        }
+      },
+      {
+        "seed": 2,
+        "outcome": "failure",
+        "score": 68,
+        "extracted": 3,
+        "sorted": 3,
+        "sim_s": 140.3,
+        "http": {
+          "n": 4,
+          "p50_ms": 42.72,
+          "p95_ms": 44.92
+        },
+        "checks": [],
+        "subtasks": {
+          "score_grasp_parcel_first": 5,
+          "score_grasp_parcel_second": 4,
+          "score_grasp_tube_first": 5,
+          "score_grasp_tube_second": 0,
+          "score_place_red": 18,
+          "score_place_blue": 0,
+          "score_place_red2": 18,
+          "score_place_blue2": 18,
+          "score_native": 0,
+          "score_completion_adjustment": 0
+        }
+      },
+      {
+        "seed": 3,
+        "outcome": "failure",
+        "score": 45,
+        "extracted": 2,
+        "sorted": 2,
+        "sim_s": 120.4,
+        "http": {
+          "n": 3,
+          "p50_ms": 41.56,
+          "p95_ms": 43.05
+        },
+        "checks": [],
+        "subtasks": {
+          "score_grasp_parcel_first": 0,
+          "score_grasp_parcel_second": 0,
+          "score_grasp_tube_first": 5,
+          "score_grasp_tube_second": 4,
+          "score_place_red": 0,
+          "score_place_blue": 18,
+          "score_place_red2": 0,
+          "score_place_blue2": 18,
+          "score_native": 0,
+          "score_completion_adjustment": 0
+        }
+      },
+      {
+        "seed": 4,
+        "outcome": "failure",
+        "score": 0,
+        "extracted": 0,
+        "sorted": 0,
+        "sim_s": 101.0,
+        "http": {
+          "n": 5,
+          "p50_ms": 40.67,
+          "p95_ms": 43.76
+        },
+        "checks": [],
+        "subtasks": {
+          "score_grasp_parcel_first": 0,
+          "score_grasp_parcel_second": 0,
+          "score_grasp_tube_first": 0,
+          "score_grasp_tube_second": 0,
+          "score_place_red": 0,
+          "score_place_blue": 0,
+          "score_place_red2": 0,
+          "score_place_blue2": 0,
+          "score_native": 0,
+          "score_completion_adjustment": 0
+        }
+      },
+      {
+        "seed": 5,
+        "outcome": "timeout",
+        "score": 27,
+        "extracted": 2,
+        "sorted": 1,
+        "sim_s": 160.0,
+        "http": {
+          "n": 4,
+          "p50_ms": 46.2,
+          "p95_ms": 53.44
+        },
+        "checks": [],
+        "subtasks": {
+          "score_grasp_parcel_first": 0,
+          "score_grasp_parcel_second": 0,
+          "score_grasp_tube_first": 5,
+          "score_grasp_tube_second": 4,
+          "score_place_red": 0,
+          "score_place_blue": 0,
+          "score_place_red2": 0,
+          "score_place_blue2": 18,
+          "score_native": 0,
+          "score_completion_adjustment": 0
+        }
+      }
+    ]
+  },
+  "fusion": {
+    "success": 1,
+    "mean_score": 48,
+    "extracted": 11,
+    "sorted": 10,
+    "http": {
+      "n": 36,
+      "p50_ms": 48.18,
+      "p95_ms": 54.18
+    },
+    "before": {
+      "n": 18,
+      "p50_ms": 42.34,
+      "p95_ms": 44.89
+    },
+    "after": {
+      "n": 18,
+      "p50_ms": 53.29,
+      "p95_ms": 54.22
+    },
+    "per_pick": {
+      "n": 18,
+      "p50_ms": 95.22,
+      "p95_ms": 97.85
+    },
+    "runs": [
+      {
+        "seed": 1,
+        "outcome": "success",
+        "score": 100,
+        "extracted": 4,
+        "sorted": 4,
+        "sim_s": 95.15,
+        "http": {
+          "n": 8,
+          "p50_ms": 47.58,
+          "p95_ms": 54.01
+        },
+        "checks": [
+          [
+            5.95,
+            49.04,
+            "TUBE",
+            "TUBE"
+          ],
+          [
+            64.6,
+            64.19,
+            "BOX",
+            "BOX"
+          ],
+          [
+            77.65,
+            64.08,
+            "BOX",
+            "BOX"
+          ],
+          [
+            90.7,
+            48.68,
+            "TUBE",
+            "TUBE"
+          ]
+        ],
+        "subtasks": {
+          "score_grasp_parcel_first": 5,
+          "score_grasp_parcel_second": 4,
+          "score_grasp_tube_first": 5,
+          "score_grasp_tube_second": 4,
+          "score_place_red": 18,
+          "score_place_blue": 18,
+          "score_place_red2": 18,
+          "score_place_blue2": 18,
+          "score_native": 10,
+          "score_completion_adjustment": 0
+        }
+      },
+      {
+        "seed": 2,
+        "outcome": "failure",
+        "score": 68,
+        "extracted": 3,
+        "sorted": 3,
+        "sim_s": 140.15,
+        "http": {
+          "n": 8,
+          "p50_ms": 47.45,
+          "p95_ms": 53.98
+        },
+        "checks": [
+          [
+            37.15,
+            64.13,
+            "BOX",
+            "BOX"
+          ],
+          [
+            50.2,
+            48.71,
+            "BOX",
+            "TUBE"
+          ],
+          [
+            63.25,
+            0.36,
+            "BOX",
+            "EMPTY"
+          ],
+          [
+            80.0,
+            64.19,
+            "BOX",
+            "BOX"
+          ]
+        ],
+        "subtasks": {
+          "score_grasp_parcel_first": 5,
+          "score_grasp_parcel_second": 4,
+          "score_grasp_tube_first": 5,
+          "score_grasp_tube_second": 0,
+          "score_place_red": 18,
+          "score_place_blue": 0,
+          "score_place_red2": 18,
+          "score_place_blue2": 18,
+          "score_native": 0,
+          "score_completion_adjustment": 0
+        }
+      },
+      {
+        "seed": 3,
+        "outcome": "failure",
+        "score": 27,
+        "extracted": 2,
+        "sorted": 1,
+        "sim_s": 120.4,
+        "http": {
+          "n": 6,
+          "p50_ms": 48.67,
+          "p95_ms": 54.05
+        },
+        "checks": [
+          [
+            5.95,
+            48.97,
+            "TUBE",
+            "BOX"
+          ],
+          [
+            21.4,
+            0.36,
+            "BOX",
+            "BOX"
+          ],
+          [
+            80.05,
+            48.55,
+            "TUBE",
+            "TUBE"
+          ]
+        ],
+        "subtasks": {
+          "score_grasp_parcel_first": 0,
+          "score_grasp_parcel_second": 0,
+          "score_grasp_tube_first": 5,
+          "score_grasp_tube_second": 4,
+          "score_place_red": 0,
+          "score_place_blue": 0,
+          "score_place_red2": 0,
+          "score_place_blue2": 18,
+          "score_native": 0,
+          "score_completion_adjustment": 0
+        }
+      },
+      {
+        "seed": 4,
+        "outcome": "failure",
+        "score": 0,
+        "extracted": 0,
+        "sorted": 0,
+        "sim_s": 101.0,
+        "http": {
+          "n": 8,
+          "p50_ms": 48.01,
+          "p95_ms": 53.87
+        },
+        "checks": [
+          [
+            5.95,
+            0.36,
+            "TUBE",
+            "EMPTY"
+          ],
+          [
+            13.9,
+            0.36,
+            "BOX",
+            "EMPTY"
+          ],
+          [
+            21.8,
+            0.36,
+            "BOX",
+            "TUBE"
+          ],
+          [
+            34.85,
+            0.36,
+            "TUBE",
+            "BOX"
+          ]
+        ],
+        "subtasks": {
+          "score_grasp_parcel_first": 0,
+          "score_grasp_parcel_second": 0,
+          "score_grasp_tube_first": 0,
+          "score_grasp_tube_second": 0,
+          "score_place_red": 0,
+          "score_place_blue": 0,
+          "score_place_red2": 0,
+          "score_place_blue2": 0,
+          "score_native": 0,
+          "score_completion_adjustment": 0
+        }
+      },
+      {
+        "seed": 5,
+        "outcome": "timeout",
+        "score": 45,
+        "extracted": 2,
+        "sorted": 2,
+        "sim_s": 160.0,
+        "http": {
+          "n": 6,
+          "p50_ms": 47.9,
+          "p95_ms": 53.89
+        },
+        "checks": [
+          [
+            45.15,
+            48.63,
+            "TUBE",
+            "TUBE"
+          ],
+          [
+            75.8,
+            48.9,
+            "TUBE",
+            "TUBE"
+          ],
+          [
+            88.85,
+            0.36,
+            "BOX",
+            "BOX"
+          ]
+        ],
+        "subtasks": {
+          "score_grasp_parcel_first": 0,
+          "score_grasp_parcel_second": 0,
+          "score_grasp_tube_first": 5,
+          "score_grasp_tube_second": 4,
+          "score_place_red": 0,
+          "score_place_blue": 18,
+          "score_place_red2": 0,
+          "score_place_blue2": 18,
+          "score_native": 0,
+          "score_completion_adjustment": 0
+        }
+      }
+    ]
+  },
+  "correct": {
+    "online": 13,
+    "hidden": 13,
+    "shown": 10
+  },
+  "changed_on_repeat": 8
+}

@@ -1,0 +1,7 @@
+        "Left: target before grasp. Right: wrist view after closing and lifting. "
+        f"Panda commanded closed. Actual distance between inner fingers: {gap*1000:.2f} mm. "
+        "Use the gap to judge whether an object blocks closure. A nearly closed hand "
+        "suggests an empty grasp. Do not confuse objects below with held items. "
+        "If holding, use the target shape: a cylindrical mailing tube with rounded ends "
+        "is TUBE, a rectangular parcel with flat faces and corners is BOX. "
+        "Reply only EMPTY, TUBE or BOX."

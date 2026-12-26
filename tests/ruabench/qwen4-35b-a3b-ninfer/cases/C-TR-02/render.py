@@ -18,7 +18,14 @@ class Track:
         self.video = ff.read_frames(str(d/'video/review.mp4'))
         self.size = next(self.video)['size']
         self.index = -1
-        self.actions = [(x['pick'], x['label']) for x in map(json.loads, (folder/'decisions.jsonl').read_text().splitlines()) if 'pick' in x]
+        self.actions = []
+        for entry in map(json.loads, (folder/'decisions.jsonl').read_text().splitlines()):
+            if 'pick' in entry:
+                self.actions.append((entry['pick'], '抓前识别  ' + entry['label']))
+            elif 'held' in entry:
+                decision = entry.get('verified', entry.get('label') if entry['held'] else 'EMPTY')
+                method = '模型复核' if 'verified' in entry else '本地检查'
+                self.actions.append((entry['t'], f"{method}  {entry['gap']*1000:.2f} mm   {decision}"))
 
     def frame(self, t):
         index = max(0, bisect.bisect_right(self.times, t+1e-6)-1)
@@ -31,7 +38,7 @@ class Track:
         return Image.frombytes('RGB', self.size, self.last)
 
 
-def render(left, right, dest, before=False):
+def render(left, right, dest, before=False, fusion=False):
     tracks = [Track(left), Track(right)]
     seed = tracks[0].result['seed']
     assert seed == tracks[1].result['seed']
@@ -41,6 +48,8 @@ def render(left, right, dest, before=False):
                           macro_block_size=1, output_params=['-crf','18','-preset','veryfast','-movflags','+faststart'])
     out.send(None)
     labels = ['首版 · 外部相机', '改版 · 腕部相机'] if before else ['离线　Offline','实时　Realtime 1×']
+    if fusion:
+        labels = ['实时 · 原策略', '实时 · Qwen4 视觉与开度复核']
     for i in range(int(max(v.end for v in tracks)*5)+2):
         t = i/5
         img = Image.new('RGB',(1344,704),'#0c2030')
@@ -61,7 +70,7 @@ def render(left, right, dest, before=False):
             status = '等待目标'
             if calls:
                 when, label = calls[-1]
-                status = f'最近抓取指令   {when:.2f} 秒   ' + {'BOX':'纸箱','TUBE':'圆筒'}[label]
+                status = f'{when:.2f} 秒    {label}'
             if t >= v.end:
                 status = f'回合结束 · 定格    {v.end:.2f} 秒'
             text(x,623,status)
@@ -76,4 +85,4 @@ def render(left, right, dest, before=False):
 
 
 if __name__ == '__main__':
-    render(*map(Path,sys.argv[1:4]),before='--before' in sys.argv)
+    render(*map(Path,sys.argv[1:4]),before='--before' in sys.argv, fusion='--fusion' in sys.argv)

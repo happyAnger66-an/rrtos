@@ -1,5 +1,7 @@
 # C-TR-02 · 传送带连续分拣
 
+新增 [Qwen4 视觉与夹爪状态联合复核 · 实时五轮对照](fusion/README.md)。以下为历史策略。
+
 **相同的 5 个 seed，离线 2/5，实时 0/5。** 10 轮均有效，均未报告关节越界。成功要求两箱两筒全部进入正确篮筐并同时稳定。离线成功回合平均用时 89.28 仿真秒，实时无成功耗时样本。五个 seed 是本地回归，不能外推到官方完整榜单。
 
 ## 逐轮回放
@@ -35,7 +37,7 @@
 
 [首版与腕部版离线对照](before.mp4) · 首版 Seed 1 [离线](pilot/offline.json)和[实时](pilot/realtime.json)均 46 分。外箱盖遮挡外部视角。改为腕部视角后也调整了拦截区间、路径和回位动作，不能把变化单独归因于相机。
 
-RTX 5090，RUABench e1cbd51，warehouse，Isaac Sim 5.1，Qwen4-35B-A3B + NInfer，温度 0，关闭思考，最长 12 tokens。使用已安装的 RUABench 与 18784 端口的模型服务。在 5090 的 /home/ubuntu/zhangxiaoan/ruabench/sort 放置 grasp.py、sort_parcels.py 和 [run-sort.sh](../../../../../env/ruabench/run-sort.sh)。每次使用新的运行前缀。
+RTX 5090，RUABench e1cbd51，warehouse，Isaac Sim 5.1，Qwen4-35B-A3B + NInfer，温度 0，关闭思考，最长 12 tokens。使用已安装的 RUABench 与 18784 端口的模型服务。以下命令使用历史提交 7cbc63d 的策略和脚本。在 5090 的 /home/ubuntu/zhangxiaoan/ruabench/sort 放置 grasp.py、sort_parcels.py 和 [run-sort.sh](../../../../../env/ruabench/run-sort.sh)。每次使用新的运行前缀。
 
 ```bash
 bash sort/run-sort.sh sort-repeat 1 2 3 4 5

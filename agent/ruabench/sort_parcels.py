@@ -15,7 +15,6 @@ from grasp import D, ik, log
 
 HZ = 20
 SPEED = .022
-VERIFY_GAP = os.getenv("SORT_VERIFY_GAP", "0") == "1"
 URL = os.getenv("SORT_SERVER", "http://127.0.0.1:18784") + "/v1/chat/completions"
 
 
@@ -46,13 +45,40 @@ def candidates(r):
 def identify(r, box, name):
     pic = Image.fromarray(r["frames"]["wrist"][..., :3]).crop(box)
     pic = pic.resize((pic.width*8, pic.height*8), Image.Resampling.LANCZOS)
+    prompt = ("Classify the central item inside the open shipping carton. "
+              "A round brown cylindrical mailing tube with a rounded end is TUBE. "
+              "A pale rectangular package with flat faces is BOX. Reply only TUBE or BOX.")
+    return query(pic, prompt, name, r, box=box), pic
+
+
+def verify(r, crop, gap):
+    wrist = Image.fromarray(r["frames"]["wrist"][..., :3])
+    wrist.thumbnail((416, 320))
+    pair = Image.new("RGB", (256 + wrist.width, 320), "black")
+    crop = crop.copy()
+    crop.thumbnail((248, 320))
+    pair.paste(crop, ((248-crop.width)//2, (320-crop.height)//2))
+    pair.paste(wrist, (256, (320-wrist.height)//2))
+    return query(pair, inspection_prompt(gap), "check%06d" % round(r["sim_time_s"]*100), r, gap=gap)
+
+
+def inspection_prompt(gap):
+    return (
+        "Robot grasp inspection. The gripper was commanded to close completely (0 mm). "
+        f"Measured opening after lift: {gap*1000:.2f} mm (maximum opening 80 mm). "
+        "If the fingers are separated by the thickness of an object, the object is held. "
+        "Only report EMPTY if the fingers closed together with nothing between them. "
+        "Image left: target before pickup. Right: look between the black fingers at bottom center "
+        "after pickup. Classify the held object: curved surface and round cap = TUBE, "
+        "flat cuboid with straight edges = BOX. Answer TUBE, BOX or EMPTY only.")
+
+
+
+def query(pic, prompt, name, r, **details):
     buf = io.BytesIO()
     pic.save(buf, format="PNG")
     (D / (name+".png")).write_bytes(buf.getvalue())
     url = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
-    prompt = ("Classify the central item inside the open shipping carton. "
-              "A round brown cylindrical mailing tube with a rounded end is TUBE. "
-              "A pale rectangular package with flat faces is BOX. Reply only TUBE or BOX.")
     content = [dict(type="image_url", image_url=dict(url=url)), dict(type="text", text=prompt)]
     payload = dict(model="qwen4-35b-a3b", temperature=0, max_tokens=12,
                    reasoning_effort="none", messages=[dict(role="user", content=content)])
@@ -61,7 +87,7 @@ def identify(r, box, name):
     with urllib.request.urlopen(req, timeout=60) as f:
         reply = json.load(f)
     answer = reply["choices"][0]["message"]["content"].strip().upper()
-    log(image=name, response=answer, elapsed=time.monotonic()-start, box=box, t=r["sim_time_s"])
+    log(image=name, response=answer, elapsed=time.monotonic()-start, t=r["sim_time_s"], **details)
     return answer
 
 
@@ -124,15 +150,11 @@ class SortAgent:
         if self.home is None:
             self.home = plan.q.copy()
         if self.pending:
-            label, self.pending = self.pending, None
-            held = .024 < gap < .075
-            log(t=now, held=held, gap=gap, label=label)
+            (initial, crop), self.pending = self.pending, None
+            label = verify(r, crop, gap)
+            held = label in self.releases
+            log(t=now, held=held, gap=gap, predicted=initial, verified=label)
             if held:
-                # Optional diagnostic for this task's two nominal widths.
-                if VERIFY_GAP:
-                    measured = "TUBE" if .045 <= gap <= .053 else "BOX" if .060 <= gap <= .069 else label
-                    log(t=now, predicted=label, verified=measured, gap=gap)
-                    label = measured
                 plan.place(1 if label == "BOX" else -1, .047 if self.releases[label] % 2 else -.047)
                 self.releases[label] += 1
             plan.home(self.home)
@@ -141,10 +163,10 @@ class SortAgent:
         log(t=now, visible=visible)
         for y, box in visible:
             if -.228 < y < .173:
-                label = identify(r, box, "t%06d" % round(now*100))
+                label, crop = identify(r, box, "t%06d" % round(now*100))
                 if label in self.releases:
                     plan.pick(y)
-                    self.pending = label
+                    self.pending = (label, crop)
                     log(pick=now, y=y, label=label)
                     return np.array(plan.rows)
         return np.tile(np.r_[plan.q, .08], (15, 1))
