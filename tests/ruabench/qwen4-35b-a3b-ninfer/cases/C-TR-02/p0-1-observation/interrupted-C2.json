@@ -1,0 +1,61 @@
+{
+  "events": [
+    {
+      "type": "environment_finished",
+      "outcome": "failure",
+      "valid": true,
+      "sim_time_s": 139.85,
+      "episode_id": "936f74f082444b6cb5f66ca2cb5681e6",
+      "env_id": 0,
+      "monotonic_s": 2260670.229419451
+    },
+    {
+      "type": "task_finished",
+      "sim_time_s": 139.85,
+      "result": {
+        "status": "failure",
+        "reason": "missed_pick",
+        "metrics": {
+          "progress": 0.5,
+          "grasped_count": 2,
+          "extracted_count": 2,
+          "sorted_count": 2,
+          "current_subtask_grasp_parcel_first": true,
+          "current_subtask_grasp_parcel_second": true,
+          "current_subtask_grasp_tube_first": false,
+          "current_subtask_grasp_tube_second": false,
+          "current_subtask_place_red": true,
+          "current_subtask_place_blue": false,
+          "current_subtask_place_red2": true,
+          "current_subtask_place_blue2": false,
+          "current_subtask_native": false,
+          "subtask_grasp_parcel_first": true,
+          "subtask_grasp_parcel_second": true,
+          "subtask_grasp_tube_first": false,
+          "subtask_grasp_tube_second": false,
+          "subtask_place_red": true,
+          "subtask_place_blue": false,
+          "subtask_place_red2": true,
+          "subtask_place_blue2": false,
+          "subtask_native": false,
+          "score_grasp_parcel_first": 5,
+          "score_grasp_parcel_second": 4,
+          "score_grasp_tube_first": 0,
+          "score_grasp_tube_second": 0,
+          "score_place_red": 18,
+          "score_place_blue": 0,
+          "score_place_red2": 18,
+          "score_place_blue2": 0,
+          "score_native": 0,
+          "score_completion_adjustment": 0
+        },
+        "score": 45
+      },
+      "episode_id": "936f74f082444b6cb5f66ca2cb5681e6",
+      "env_id": 0,
+      "monotonic_s": 2260670.229546933
+    }
+  ],
+  "client_error": "env.execute: episode ended",
+  "archive_complete": false
+}

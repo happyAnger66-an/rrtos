@@ -1,0 +1,106 @@
+{
+  "seed": 5,
+  "episode": "cca921c650e740fca25d58864ba299cf",
+  "outcome": "timeout",
+  "score": 27,
+  "extracted": 2,
+  "sorted": 1,
+  "parts": {
+    "score_grasp_parcel_first": 0,
+    "score_grasp_parcel_second": 0,
+    "score_grasp_tube_first": 5,
+    "score_grasp_tube_second": 4,
+    "score_place_red": 0,
+    "score_place_blue": 18,
+    "score_place_red2": 0,
+    "score_place_blue2": 0,
+    "score_native": 0,
+    "score_completion_adjustment": 0
+  },
+  "sim_s": 160.0,
+  "wall_s": 159.95864470908418,
+  "submissions": 143,
+  "completed": 142,
+  "grabs": [
+    {
+      "id": "interactive:49",
+      "start": 39.4,
+      "end": 45.15,
+      "wall_s": 5.744349,
+      "ticks": 115,
+      "vision": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      },
+      "state": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      }
+    },
+    {
+      "id": "interactive:73",
+      "start": 70.05,
+      "end": 75.8,
+      "wall_s": 5.74453,
+      "ticks": 115,
+      "vision": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      },
+      "state": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      }
+    },
+    {
+      "id": "interactive:75",
+      "start": 83.10000000000001,
+      "end": 88.85000000000001,
+      "wall_s": 5.747983,
+      "ticks": 115,
+      "vision": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      },
+      "state": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      }
+    },
+    {
+      "id": "interactive:77",
+      "start": 96.15,
+      "end": 101.9,
+      "wall_s": 5.743199,
+      "ticks": 115,
+      "vision": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      },
+      "state": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      }
+    }
+  ],
+  "partial": [],
+  "alarms": {
+    "clock": [],
+    "image": []
+  },
+  "limit": 0,
+  "model_ms": {
+    "n": 8,
+    "p50": 48.047,
+    "p95": 54.238,
+    "maximum": 55.045
+  }
+}

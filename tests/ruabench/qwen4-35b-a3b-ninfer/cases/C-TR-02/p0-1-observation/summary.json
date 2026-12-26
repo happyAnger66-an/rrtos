@@ -1,0 +1,74 @@
+{
+  "checks": {
+    "TC02": true,
+    "TC03": true,
+    "TC04": true
+  },
+  "groups": {
+    "A": {
+      "scores": [
+        100,
+        68,
+        45,
+        5,
+        27
+      ],
+      "successes": 1,
+      "mean_score": 49,
+      "extracted": 12,
+      "sorted": 10,
+      "model_calls": 38,
+      "median_run_p50_ms": 43.45,
+      "median_run_p95_ms": 49.327
+    },
+    "B": {
+      "scores": [
+        100,
+        68,
+        27,
+        5,
+        45
+      ],
+      "successes": 1,
+      "mean_score": 49,
+      "extracted": 12,
+      "sorted": 10,
+      "model_calls": 40,
+      "median_run_p50_ms": 44.074,
+      "median_run_p95_ms": 48.737
+    },
+    "C": {
+      "scores": [
+        100,
+        68,
+        45,
+        0,
+        45
+      ],
+      "successes": 1,
+      "mean_score": 51.6,
+      "extracted": 11,
+      "sorted": 11,
+      "model_calls": 36,
+      "median_run_p50_ms": 44.824,
+      "median_run_p95_ms": 49.01
+    }
+  },
+  "grabs": 18,
+  "vision_hz": 14.783,
+  "state_hz": 19.826,
+  "worst_grab_p95_ms": 77.474,
+  "worst_upper_p95_ms": 100.0,
+  "longest_vision_gap_ms": 150.0,
+  "longest_state_gap_ms": 100.0,
+  "vision_count": 1525,
+  "state_count": 2048,
+  "paired_pct": [
+    0.233,
+    0.358,
+    0.664,
+    -0.361,
+    0.21
+  ],
+  "median_pct": 0.233
+}

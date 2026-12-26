@@ -1,0 +1,3 @@
+TC06 terminal race passed: no retry and archived verdict acknowledged
+TC06 passed: 500 ms stall, 26 drops, enqueue ms 0.023
+TC01 passed: 115 identical joint rows, width in meters, 50 ms

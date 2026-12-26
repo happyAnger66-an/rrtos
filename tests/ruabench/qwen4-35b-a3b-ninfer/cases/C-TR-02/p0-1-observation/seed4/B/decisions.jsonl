@@ -1,0 +1,16 @@
+{"image": "t000000", "response": "TUBE", "elapsed": 0.0352527629584074, "t": 0.0, "box": [376, 256, 409, 309]}
+{"pick": 0.0, "y": -0.2257862958264052, "label": "TUBE"}
+{"image": "check000595", "response": "EMPTY", "elapsed": 0.04785118391737342, "t": 5.95, "gap": 0.00036322258529253304}
+{"t": 5.95, "held": false, "gap": 0.00036322258529253304, "predicted": "TUBE", "verified": "EMPTY"}
+{"image": "t000795", "response": "BOX", "elapsed": 0.034611839801073074, "t": 7.95, "box": [327, 252, 351, 307]}
+{"pick": 7.95, "y": -0.06400392999275069, "label": "BOX"}
+{"image": "check001380", "response": "BOX", "elapsed": 0.043677398934960365, "t": 13.8, "gap": 0.0003632024017861113}
+{"t": 13.8, "held": true, "gap": 0.0003632024017861113, "predicted": "BOX", "verified": "BOX"}
+{"image": "t002090", "response": "BOX", "elapsed": 0.03592520300298929, "t": 20.9, "box": [329, 244, 353, 298]}
+{"pick": 20.9, "y": -0.019106237148143204, "label": "BOX"}
+{"image": "check002675", "response": "BOX", "elapsed": 0.04447001637890935, "t": 26.75, "gap": 0.0003632365260273218}
+{"t": 26.75, "held": true, "gap": 0.0003632365260273218, "predicted": "BOX", "verified": "BOX"}
+{"image": "t003385", "response": "BOX", "elapsed": 0.0451671089977026, "t": 33.85, "box": [284, 244, 317, 295]}
+{"pick": 33.85, "y": 0.09967257416785129, "label": "BOX"}
+{"image": "check003975", "response": "BOX", "elapsed": 0.05680345976725221, "t": 39.75, "gap": 0.06421744078397751}
+{"t": 39.75, "held": true, "gap": 0.06421744078397751, "predicted": "BOX", "verified": "BOX"}

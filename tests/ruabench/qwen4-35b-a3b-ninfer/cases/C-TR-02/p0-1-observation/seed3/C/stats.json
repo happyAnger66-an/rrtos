@@ -1,0 +1,167 @@
+{
+  "seed": 3,
+  "episode": "d04988e1ebbd4d7587bdbda56a3bcb7e",
+  "outcome": "failure",
+  "score": 45,
+  "extracted": 2,
+  "sorted": 2,
+  "parts": {
+    "score_grasp_parcel_first": 0,
+    "score_grasp_parcel_second": 0,
+    "score_grasp_tube_first": 5,
+    "score_grasp_tube_second": 4,
+    "score_place_red": 0,
+    "score_place_blue": 18,
+    "score_place_red2": 0,
+    "score_place_blue2": 18,
+    "score_native": 0,
+    "score_completion_adjustment": 0
+  },
+  "sim_s": 120.4,
+  "wall_s": 120.36096707684919,
+  "submissions": 108,
+  "completed": 108,
+  "grabs": [
+    {
+      "id": "interactive:0",
+      "start": 0.2,
+      "end": 5.95,
+      "wall_s": 5.742222,
+      "ticks": 115,
+      "vision": {
+        "n": 85,
+        "hz": 14.783,
+        "gap_max_ms": 100.0
+      },
+      "age_ms": {
+        "n": 85,
+        "p50": 52.704,
+        "p95": 77.321,
+        "maximum": 78.515
+      },
+      "age_upper_ms": {
+        "n": 85,
+        "p50": 100.0,
+        "p95": 100.0,
+        "maximum": 100.0
+      },
+      "skew_ms": {
+        "n": 85,
+        "p50": 0.0,
+        "p95": 50.0,
+        "maximum": 50.0
+      },
+      "different_rgb": 85,
+      "different_depth": 85,
+      "state": {
+        "n": 114,
+        "hz": 19.826,
+        "gap_max_ms": 50.0
+      }
+    },
+    {
+      "id": "interactive:5",
+      "start": 15.65,
+      "end": 21.400000000000002,
+      "wall_s": 5.742005,
+      "ticks": 115,
+      "vision": {
+        "n": 85,
+        "hz": 14.783,
+        "gap_max_ms": 100.0
+      },
+      "age_ms": {
+        "n": 85,
+        "p50": 52.732,
+        "p95": 75.678,
+        "maximum": 78.41
+      },
+      "age_upper_ms": {
+        "n": 85,
+        "p50": 100.0,
+        "p95": 100.0,
+        "maximum": 100.0
+      },
+      "skew_ms": {
+        "n": 85,
+        "p50": 0.0,
+        "p95": 50.0,
+        "maximum": 50.0
+      },
+      "different_rgb": 85,
+      "different_depth": 85,
+      "state": {
+        "n": 114,
+        "hz": 19.826,
+        "gap_max_ms": 50.0
+      }
+    },
+    {
+      "id": "interactive:64",
+      "start": 74.10000000000001,
+      "end": 79.85000000000001,
+      "wall_s": 5.744884,
+      "ticks": 115,
+      "vision": {
+        "n": 85,
+        "hz": 14.783,
+        "gap_max_ms": 100.0
+      },
+      "age_ms": {
+        "n": 85,
+        "p50": 53.248,
+        "p95": 75.284,
+        "maximum": 81.078
+      },
+      "age_upper_ms": {
+        "n": 85,
+        "p50": 100.0,
+        "p95": 100.0,
+        "maximum": 100.0
+      },
+      "skew_ms": {
+        "n": 85,
+        "p50": 0.0,
+        "p95": 50.0,
+        "maximum": 50.0
+      },
+      "different_rgb": 85,
+      "different_depth": 85,
+      "state": {
+        "n": 114,
+        "hz": 19.826,
+        "gap_max_ms": 50.0
+      }
+    }
+  ],
+  "partial": [],
+  "alarms": {
+    "clock": [],
+    "image": []
+  },
+  "limit": 0,
+  "model_ms": {
+    "n": 6,
+    "p50": 43.282,
+    "p95": 46.887,
+    "maximum": 46.92
+  },
+  "vision": {
+    "rpc_ms": {
+      "n": 1801,
+      "p50": 40.587,
+      "p95": 62.532,
+      "maximum": 97.353
+    },
+    "duplicate": 0
+  },
+  "state": {
+    "rpc_ms": {
+      "n": 2398,
+      "p50": 17.398,
+      "p95": 39.264,
+      "maximum": 56.415
+    },
+    "duplicate": 6
+  }
+}

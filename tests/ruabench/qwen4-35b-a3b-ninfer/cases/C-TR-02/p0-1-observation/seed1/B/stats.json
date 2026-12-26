@@ -1,0 +1,123 @@
+{
+  "seed": 1,
+  "episode": "dab9886fe9ce4842a0b3402fb74c8c29",
+  "outcome": "success",
+  "score": 100,
+  "extracted": 4,
+  "sorted": 4,
+  "parts": {
+    "score_grasp_parcel_first": 5,
+    "score_grasp_parcel_second": 4,
+    "score_grasp_tube_first": 5,
+    "score_grasp_tube_second": 4,
+    "score_place_red": 18,
+    "score_place_blue": 18,
+    "score_place_red2": 18,
+    "score_place_blue2": 18,
+    "score_native": 10,
+    "score_completion_adjustment": 0
+  },
+  "sim_s": 94.9,
+  "wall_s": 94.85950521705672,
+  "submissions": 60,
+  "completed": 59,
+  "grabs": [
+    {
+      "id": "interactive:0",
+      "start": 0.15,
+      "end": 5.9,
+      "wall_s": 5.704414,
+      "ticks": 115,
+      "vision": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      },
+      "state": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      }
+    },
+    {
+      "id": "interactive:2",
+      "start": 8.0,
+      "end": 13.75,
+      "wall_s": 5.707558,
+      "ticks": 115,
+      "vision": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      },
+      "state": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      }
+    },
+    {
+      "id": "interactive:54",
+      "start": 58.7,
+      "end": 64.45,
+      "wall_s": 5.704408,
+      "ticks": 115,
+      "vision": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      },
+      "state": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      }
+    },
+    {
+      "id": "interactive:56",
+      "start": 71.7,
+      "end": 77.45,
+      "wall_s": 5.707332,
+      "ticks": 115,
+      "vision": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      },
+      "state": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      }
+    },
+    {
+      "id": "interactive:58",
+      "start": 84.7,
+      "end": 90.45,
+      "wall_s": 5.706622,
+      "ticks": 115,
+      "vision": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      },
+      "state": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      }
+    }
+  ],
+  "partial": [],
+  "alarms": {
+    "clock": [],
+    "image": []
+  },
+  "limit": 0,
+  "model_ms": {
+    "n": 10,
+    "p50": 44.37,
+    "p95": 48.737,
+    "maximum": 48.761
+  }
+}

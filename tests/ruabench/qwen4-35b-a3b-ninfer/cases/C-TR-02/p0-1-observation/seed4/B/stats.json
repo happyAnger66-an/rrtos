@@ -1,0 +1,106 @@
+{
+  "seed": 4,
+  "episode": "21d5066cb24c443c881103aa286002a5",
+  "outcome": "failure",
+  "score": 5,
+  "extracted": 1,
+  "sorted": 0,
+  "parts": {
+    "score_grasp_parcel_first": 5,
+    "score_grasp_parcel_second": 0,
+    "score_grasp_tube_first": 0,
+    "score_grasp_tube_second": 0,
+    "score_place_red": 0,
+    "score_place_blue": 0,
+    "score_place_red2": 0,
+    "score_place_blue2": 0,
+    "score_native": 0,
+    "score_completion_adjustment": 0
+  },
+  "sim_s": 101.10000000000001,
+  "wall_s": 101.05967556592077,
+  "submissions": 80,
+  "completed": 79,
+  "grabs": [
+    {
+      "id": "interactive:0",
+      "start": 0.2,
+      "end": 5.95,
+      "wall_s": 5.745983,
+      "ticks": 115,
+      "vision": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      },
+      "state": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      }
+    },
+    {
+      "id": "interactive:2",
+      "start": 8.05,
+      "end": 13.8,
+      "wall_s": 5.705271,
+      "ticks": 115,
+      "vision": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      },
+      "state": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      }
+    },
+    {
+      "id": "interactive:4",
+      "start": 21.0,
+      "end": 26.75,
+      "wall_s": 5.706312,
+      "ticks": 115,
+      "vision": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      },
+      "state": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      }
+    },
+    {
+      "id": "interactive:6",
+      "start": 34.0,
+      "end": 39.75,
+      "wall_s": 5.746179,
+      "ticks": 115,
+      "vision": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      },
+      "state": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      }
+    }
+  ],
+  "partial": [],
+  "alarms": {
+    "clock": [],
+    "image": []
+  },
+  "limit": 0,
+  "model_ms": {
+    "n": 8,
+    "p50": 44.074,
+    "p95": 53.67,
+    "maximum": 56.803
+  }
+}

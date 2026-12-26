@@ -1,0 +1,204 @@
+{
+  "seed": 2,
+  "episode": "27a9b3fc8e2844b983d9d3f1676970f9",
+  "outcome": "failure",
+  "score": 68,
+  "extracted": 3,
+  "sorted": 3,
+  "parts": {
+    "score_grasp_parcel_first": 5,
+    "score_grasp_parcel_second": 4,
+    "score_grasp_tube_first": 5,
+    "score_grasp_tube_second": 0,
+    "score_place_red": 18,
+    "score_place_blue": 0,
+    "score_place_red2": 18,
+    "score_place_blue2": 18,
+    "score_native": 0,
+    "score_completion_adjustment": 0
+  },
+  "sim_s": 140.15,
+  "wall_s": 140.12114070309326,
+  "submissions": 125,
+  "completed": 124,
+  "grabs": [
+    {
+      "id": "interactive:39",
+      "start": 31.3,
+      "end": 37.050000000000004,
+      "wall_s": 5.725807,
+      "ticks": 115,
+      "vision": {
+        "n": 85,
+        "hz": 14.783,
+        "gap_max_ms": 100.0
+      },
+      "age_ms": {
+        "n": 85,
+        "p50": 55.229,
+        "p95": 75.389,
+        "maximum": 78.657
+      },
+      "age_upper_ms": {
+        "n": 85,
+        "p50": 100.0,
+        "p95": 100.0,
+        "maximum": 100.0
+      },
+      "skew_ms": {
+        "n": 85,
+        "p50": 0.0,
+        "p95": 50.0,
+        "maximum": 50.0
+      },
+      "different_rgb": 85,
+      "different_depth": 85,
+      "state": {
+        "n": 114,
+        "hz": 19.826,
+        "gap_max_ms": 50.0
+      }
+    },
+    {
+      "id": "interactive:41",
+      "start": 44.35,
+      "end": 50.1,
+      "wall_s": 5.729674,
+      "ticks": 115,
+      "vision": {
+        "n": 85,
+        "hz": 14.783,
+        "gap_max_ms": 100.0
+      },
+      "age_ms": {
+        "n": 85,
+        "p50": 53.482,
+        "p95": 77.474,
+        "maximum": 81.287
+      },
+      "age_upper_ms": {
+        "n": 85,
+        "p50": 100.0,
+        "p95": 100.0,
+        "maximum": 100.0
+      },
+      "skew_ms": {
+        "n": 85,
+        "p50": 0.0,
+        "p95": 50.0,
+        "maximum": 50.0
+      },
+      "different_rgb": 85,
+      "different_depth": 85,
+      "state": {
+        "n": 114,
+        "hz": 19.826,
+        "gap_max_ms": 50.0
+      }
+    },
+    {
+      "id": "interactive:43",
+      "start": 57.4,
+      "end": 63.15,
+      "wall_s": 5.746033,
+      "ticks": 115,
+      "vision": {
+        "n": 85,
+        "hz": 14.783,
+        "gap_max_ms": 100.0
+      },
+      "age_ms": {
+        "n": 85,
+        "p50": 55.231,
+        "p95": 75.638,
+        "maximum": 82.874
+      },
+      "age_upper_ms": {
+        "n": 85,
+        "p50": 100.0,
+        "p95": 100.0,
+        "maximum": 100.0
+      },
+      "skew_ms": {
+        "n": 85,
+        "p50": 0.0,
+        "p95": 50.0,
+        "maximum": 50.0
+      },
+      "different_rgb": 85,
+      "different_depth": 85,
+      "state": {
+        "n": 113,
+        "hz": 19.652,
+        "gap_max_ms": 100.0
+      }
+    },
+    {
+      "id": "interactive:56",
+      "start": 74.05,
+      "end": 79.8,
+      "wall_s": 5.745522,
+      "ticks": 115,
+      "vision": {
+        "n": 85,
+        "hz": 14.783,
+        "gap_max_ms": 100.0
+      },
+      "age_ms": {
+        "n": 85,
+        "p50": 54.481,
+        "p95": 76.053,
+        "maximum": 80.175
+      },
+      "age_upper_ms": {
+        "n": 85,
+        "p50": 100.0,
+        "p95": 100.0,
+        "maximum": 100.0
+      },
+      "skew_ms": {
+        "n": 85,
+        "p50": 0.0,
+        "p95": 50.0,
+        "maximum": 50.0
+      },
+      "different_rgb": 85,
+      "different_depth": 85,
+      "state": {
+        "n": 114,
+        "hz": 19.826,
+        "gap_max_ms": 50.0
+      }
+    }
+  ],
+  "partial": [],
+  "alarms": {
+    "clock": [],
+    "image": []
+  },
+  "limit": 0,
+  "model_ms": {
+    "n": 8,
+    "p50": 41.721,
+    "p95": 49.01,
+    "maximum": 49.501
+  },
+  "vision": {
+    "rpc_ms": {
+      "n": 2097,
+      "p50": 40.218,
+      "p95": 61.737,
+      "maximum": 88.776
+    },
+    "duplicate": 0
+  },
+  "state": {
+    "rpc_ms": {
+      "n": 2792,
+      "p50": 17.535,
+      "p95": 38.585,
+      "maximum": 57.239
+    },
+    "duplicate": 7
+  }
+}

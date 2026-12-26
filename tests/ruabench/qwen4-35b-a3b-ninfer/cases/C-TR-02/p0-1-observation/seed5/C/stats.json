@@ -1,0 +1,204 @@
+{
+  "seed": 5,
+  "episode": "d886a83c5a1f459aaee10f7d87dcbf9e",
+  "outcome": "timeout",
+  "score": 45,
+  "extracted": 2,
+  "sorted": 2,
+  "parts": {
+    "score_grasp_parcel_first": 0,
+    "score_grasp_parcel_second": 0,
+    "score_grasp_tube_first": 5,
+    "score_grasp_tube_second": 4,
+    "score_place_red": 0,
+    "score_place_blue": 18,
+    "score_place_red2": 0,
+    "score_place_blue2": 18,
+    "score_native": 0,
+    "score_completion_adjustment": 0
+  },
+  "sim_s": 160.0,
+  "wall_s": 159.97381080826744,
+  "submissions": 144,
+  "completed": 143,
+  "grabs": [
+    {
+      "id": "interactive:49",
+      "start": 39.25,
+      "end": 45.0,
+      "wall_s": 5.718149,
+      "ticks": 115,
+      "vision": {
+        "n": 84,
+        "hz": 14.609,
+        "gap_max_ms": 150.0
+      },
+      "age_ms": {
+        "n": 84,
+        "p50": 52.462,
+        "p95": 75.051,
+        "maximum": 82.134
+      },
+      "age_upper_ms": {
+        "n": 84,
+        "p50": 100.0,
+        "p95": 100.0,
+        "maximum": 100.0
+      },
+      "skew_ms": {
+        "n": 84,
+        "p50": 0.0,
+        "p95": 50.0,
+        "maximum": 50.0
+      },
+      "different_rgb": 84,
+      "different_depth": 84,
+      "state": {
+        "n": 114,
+        "hz": 19.826,
+        "gap_max_ms": 50.0
+      }
+    },
+    {
+      "id": "interactive:73",
+      "start": 69.9,
+      "end": 75.65,
+      "wall_s": 5.720662,
+      "ticks": 115,
+      "vision": {
+        "n": 84,
+        "hz": 14.609,
+        "gap_max_ms": 100.0
+      },
+      "age_ms": {
+        "n": 84,
+        "p50": 53.611,
+        "p95": 75.31,
+        "maximum": 82.26
+      },
+      "age_upper_ms": {
+        "n": 84,
+        "p50": 100.0,
+        "p95": 100.0,
+        "maximum": 100.0
+      },
+      "skew_ms": {
+        "n": 84,
+        "p50": 0.0,
+        "p95": 50.0,
+        "maximum": 50.0
+      },
+      "different_rgb": 84,
+      "different_depth": 84,
+      "state": {
+        "n": 114,
+        "hz": 19.826,
+        "gap_max_ms": 50.0
+      }
+    },
+    {
+      "id": "interactive:75",
+      "start": 82.95,
+      "end": 88.7,
+      "wall_s": 5.748975,
+      "ticks": 115,
+      "vision": {
+        "n": 84,
+        "hz": 14.609,
+        "gap_max_ms": 150.0
+      },
+      "age_ms": {
+        "n": 84,
+        "p50": 53.386,
+        "p95": 74.814,
+        "maximum": 79.144
+      },
+      "age_upper_ms": {
+        "n": 84,
+        "p50": 100.0,
+        "p95": 100.0,
+        "maximum": 100.0
+      },
+      "skew_ms": {
+        "n": 84,
+        "p50": 0.0,
+        "p95": 50.0,
+        "maximum": 50.0
+      },
+      "different_rgb": 84,
+      "different_depth": 84,
+      "state": {
+        "n": 114,
+        "hz": 19.826,
+        "gap_max_ms": 50.0
+      }
+    },
+    {
+      "id": "interactive:77",
+      "start": 96.0,
+      "end": 101.75,
+      "wall_s": 5.745585,
+      "ticks": 115,
+      "vision": {
+        "n": 85,
+        "hz": 14.783,
+        "gap_max_ms": 100.0
+      },
+      "age_ms": {
+        "n": 85,
+        "p50": 52.577,
+        "p95": 76.726,
+        "maximum": 82.035
+      },
+      "age_upper_ms": {
+        "n": 85,
+        "p50": 100.0,
+        "p95": 100.0,
+        "maximum": 100.0
+      },
+      "skew_ms": {
+        "n": 85,
+        "p50": 0.0,
+        "p95": 50.0,
+        "maximum": 50.0
+      },
+      "different_rgb": 85,
+      "different_depth": 85,
+      "state": {
+        "n": 114,
+        "hz": 19.826,
+        "gap_max_ms": 50.0
+      }
+    }
+  ],
+  "partial": [],
+  "alarms": {
+    "clock": [],
+    "image": []
+  },
+  "limit": 0,
+  "model_ms": {
+    "n": 8,
+    "p50": 47.554,
+    "p95": 54.195,
+    "maximum": 54.316
+  },
+  "vision": {
+    "rpc_ms": {
+      "n": 2394,
+      "p50": 39.867,
+      "p95": 62.17,
+      "maximum": 133.139
+    },
+    "duplicate": 0
+  },
+  "state": {
+    "rpc_ms": {
+      "n": 3188,
+      "p50": 17.736,
+      "p95": 39.228,
+      "maximum": 56.796
+    },
+    "duplicate": 4
+  }
+}

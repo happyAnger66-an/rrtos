@@ -1,0 +1,89 @@
+{
+  "seed": 3,
+  "episode": "971f2be457a9446498f4322ac9495114",
+  "outcome": "failure",
+  "score": 27,
+  "extracted": 2,
+  "sorted": 1,
+  "parts": {
+    "score_grasp_parcel_first": 0,
+    "score_grasp_parcel_second": 0,
+    "score_grasp_tube_first": 5,
+    "score_grasp_tube_second": 4,
+    "score_place_red": 0,
+    "score_place_blue": 0,
+    "score_place_red2": 0,
+    "score_place_blue2": 18,
+    "score_native": 0,
+    "score_completion_adjustment": 0
+  },
+  "sim_s": 120.45,
+  "wall_s": 120.40971445431933,
+  "submissions": 114,
+  "completed": 113,
+  "grabs": [
+    {
+      "id": "interactive:0",
+      "start": 0.15,
+      "end": 5.9,
+      "wall_s": 5.70437,
+      "ticks": 115,
+      "vision": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      },
+      "state": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      }
+    },
+    {
+      "id": "interactive:5",
+      "start": 15.4,
+      "end": 21.150000000000002,
+      "wall_s": 5.70417,
+      "ticks": 115,
+      "vision": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      },
+      "state": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      }
+    },
+    {
+      "id": "interactive:68",
+      "start": 74.5,
+      "end": 80.25,
+      "wall_s": 5.705273,
+      "ticks": 115,
+      "vision": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      },
+      "state": {
+        "n": 0,
+        "hz": 0.0,
+        "gap_max_ms": 5750.0
+      }
+    }
+  ],
+  "partial": [],
+  "alarms": {
+    "clock": [],
+    "image": []
+  },
+  "limit": 0,
+  "model_ms": {
+    "n": 6,
+    "p50": 42.277,
+    "p95": 47.138,
+    "maximum": 47.157
+  }
+}
