@@ -1,0 +1,97 @@
+{
+  "robot_id": "panda",
+  "joint_names": [
+    "panda_joint1",
+    "panda_joint2",
+    "panda_joint3",
+    "panda_joint4",
+    "panda_joint5",
+    "panda_joint6",
+    "panda_joint7"
+  ],
+  "positions": [
+    0.0,
+    -0.5690000057220459,
+    0.0,
+    -2.809999942779541,
+    0.0,
+    3.0369999408721924,
+    0.7409999966621399
+  ],
+  "state": {
+    "robot_id": "panda",
+    "joint_names": [
+      "panda_joint1",
+      "panda_joint2",
+      "panda_joint3",
+      "panda_joint4",
+      "panda_joint5",
+      "panda_joint6",
+      "panda_joint7"
+    ],
+    "tool_frame": "panda_hand",
+    "finger_links": [
+      "panda_leftfinger",
+      "panda_rightfinger"
+    ],
+    "gripper_max_width_m": 0.08,
+    "gripper_mode": "binary",
+    "gripper_step_m": 0.004,
+    "hand_position": [
+      -0.17055214941501617,
+      -5.3783878684043884e-08,
+      1.3098242282867432
+    ],
+    "hand_quaternion": [
+      0.008603350259363651,
+      0.921610951423645,
+      0.020462676882743835,
+      0.38748010993003845
+    ],
+    "finger_mid_position": [
+      -0.12882164865732193,
+      -5.960464477539063e-08,
+      1.2689693570137024
+    ],
+    "left_finger_position": [
+      -0.12757964432239532,
+      -0.03996064141392708,
+      1.270237922668457
+    ],
+    "right_finger_position": [
+      -0.13006365299224854,
+      0.03996052220463753,
+      1.2677007913589478
+    ],
+    "joint_pos": [
+      0.0,
+      -0.5690000057220459,
+      0.0,
+      -2.809999942779541,
+      0.0,
+      3.0369999408721924,
+      0.7409999966621399,
+      0.03999999910593033,
+      0.03999999910593033
+    ],
+    "finger_gap": 0.07999999821186066,
+    "gripper_closing_effort_n": 0.0,
+    "finger_applied_effort_n": [
+      0.0,
+      0.0
+    ]
+  },
+  "base_pose": {
+    "position_m": [
+      -0.56,
+      0.0,
+      0.852
+    ],
+    "orientation_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

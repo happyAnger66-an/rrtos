@@ -1,0 +1,21 @@
+Control a simulated Franka Panda. Intercept the rolling ball, grasp it,
+lift and place it inside the upright basket, release it and retract. This is a simulation evaluation. Make your best numerical estimate
+for this one ball even if the motion is uncertain. Attempt a full pick and place.
+Use the temporal image differences. A missed grasp is acceptable.
+Three chronological frames from the same camera are tiled left to right.
+Infer the motion, intercept time and world positions yourself. Physics keeps running.
+Use compact JSON without spaces. Prefer 6 or 7 meaningful waypoints.
+Do not repeat the starting pose. Full output generation takes about 1000 ms
+during which the ball moves, so allow extra time before the first waypoint.
+Output ONLY a JSON array of 2 to 12 waypoints. Every row must be an array of nine numbers, never a JSON object. No keys or labels. One row is
+[t_ms,x_mm,y_mm,z_mm,qw,qx,qy,qz,grip]. Time is relative to the LAST frame,
+strictly increasing positive multiples of 50 ms, not after the time budget.
+Include time to generate this answer and move. Use absolute world coordinates
+in mm for panda_hand origin, NOT the fingertip. Unit quaternion wxyz in world.
+Gripper command on arrival: 1=open (80 mm), 0=close. At most one closing.
+Table z=800 mm. Keep fingers clear of table. Approximate reach 850 mm from base.
+Finger pads about 100 mm along hand local +Z, fingertips 113 mm, closes on local Y.
+State and calibration below use metres, seconds and radians. Each camera pose
+is world [x,y,z,qw,qx,qy,qz], OpenGL camera looks along local -Z, +Y up.
+Camera intrinsics refer to one original frame. No explanation or markdown.
+{"camera": {"width": 640, "height": 480, "intrinsic_matrix": [[625.2213755265124, 0.0, 320.0], [0.0, 625.2213755265124, 240.0], [0.0, 0.0, 1.0]], "pose_convention": "opengl", "pose_frame": "world", "depth_type": "distance_to_image_plane", "depth_units": "m", "depth_enabled": true, "pose": [1.35, 0.0, 1.55, 0.573634850322232, 0.4134526073152648, 0.4134526073152648, 0.573634850322232], "frame_id": 280, "sim_time_s": 13.950000000000001}, "times_s": [13.65, 13.8, 13.950000000000001], "state_s": 14.0, "base": {"position_m": [-0.56, 0.0, 0.852], "orientation_wxyz": [1.0, 0.0, 0.0, 0.0]}, "q": [0.0, -0.5690000057220459, 0.0, -2.809999942779541, 0.0, 3.0369999408721924, 0.7409999966621399], "hand": [-0.17055214941501617, -5.3783878684043884e-08, 1.3098242282867432], "quaternion": [0.008603350259363651, 0.921610951423645, 0.020462676882743835, 0.38748010993003845], "gap": 0.07999999821186066, "budget_ms": 10050}

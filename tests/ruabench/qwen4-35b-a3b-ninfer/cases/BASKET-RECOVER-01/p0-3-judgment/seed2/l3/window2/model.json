@@ -1,0 +1,33 @@
+{
+  "build_ms": 60.01,
+  "sent": 2278963.111427099,
+  "text": "[[-1000,-171,0,1310,0.009,0.922,0.02,0.387,1],[-500,-100,100,1100,0.009,0.922,0.02,0.387,1],[0,0,200,950,0.009,0.922,0.02,0.387,1],[500,100,250,900,0.009,0.922,0.02,0.387,1],[1000,150,200,950,0.009,0.922,0.02,0.387,0],[1500,100,100,1100,0.009,0.922,0.02,0.387,0],[2000,-171,0,1310,0.009,0.922,0.02,0.387,1]]",
+  "finish": "stop",
+  "ttft_ms": 165.47,
+  "usage": {
+    "completion_tokens": 290,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 2007,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2297
+  },
+  "timings": {
+    "cache_n": 0,
+    "draft_n": 351,
+    "draft_n_accepted": 238,
+    "predicted_ms": 319.228238,
+    "predicted_n": 290,
+    "predicted_per_second": 905.3083831512424,
+    "predicted_per_token_ms": 1.1045959792387543,
+    "prompt_ms": 115.333433,
+    "prompt_n": 2007,
+    "prompt_per_second": 17401.719066144506,
+    "prompt_per_token_ms": 0.05746558694569009
+  },
+  "http_ms": 486.24,
+  "returned": 2278963.597667439
+}

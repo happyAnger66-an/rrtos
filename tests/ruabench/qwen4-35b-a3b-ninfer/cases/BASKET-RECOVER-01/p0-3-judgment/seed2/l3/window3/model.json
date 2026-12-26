@@ -1,0 +1,33 @@
+{
+  "build_ms": 64.22,
+  "sent": 2278973.104614877,
+  "text": "{\"waypoints\":[[1500,-171,0,1310,0.0086,0.9216,0.0205,0.3875,1],[2000,-100,100,1100,0.0,0.707,0.0,0.707,1],[2500,0,200,900,0.0,0.707,0.0,0.707,1],[3000,100,300,840,0.0,0.707,0.0,0.707,0],[3500,100,300,900,0.0,0.707,0.0,0.707,0],[4000,-100,100,1100,0.0,0.707,0.0,0.707,0],[4500,-171,0,1310,0.0086,0.9216,0.0205,0.3875,0]]}",
+  "finish": "stop",
+  "ttft_ms": 152.52,
+  "usage": {
+    "completion_tokens": 294,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1968,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2262
+  },
+  "timings": {
+    "cache_n": 0,
+    "draft_n": 389,
+    "draft_n_accepted": 236,
+    "predicted_ms": 357.385918,
+    "predicted_n": 294,
+    "predicted_per_second": 819.8420397750534,
+    "predicted_per_token_ms": 1.2197471604095562,
+    "prompt_ms": 104.389366,
+    "prompt_n": 1968,
+    "prompt_per_second": 18852.494994557204,
+    "prompt_per_token_ms": 0.05304337703252032
+  },
+  "http_ms": 510.13,
+  "returned": 2278973.614752288
+}
