@@ -1,0 +1,10 @@
+A 0.001 ['plan', 'segment', 'segment', 'segment', 'segment', 'segment', 'segment', 'segment']
+B 0.001 ['plan', 'segment', 'segment', 'brake', 'segment', 'segment', 'plan', 'segment', 'segment', 'segment']
+C 0.001 ['plan', 'segment', 'segment', 'revise', 'plan', 'segment', 'segment', 'segment', 'segment', 'segment']
+A 0.05 ['plan', 'segment', 'segment', 'segment', 'segment', 'segment', 'segment', 'segment']
+B 0.05 ['plan', 'segment', 'segment', 'brake', 'segment', 'segment', 'plan', 'segment', 'segment', 'segment']
+C 0.05 ['plan', 'segment', 'segment', 'revise', 'plan', 'segment', 'segment', 'segment', 'segment', 'segment']
+A 0.099 ['plan', 'segment', 'segment', 'segment', 'segment', 'segment', 'segment', 'segment']
+B 0.099 ['plan', 'segment', 'segment', 'brake', 'segment', 'segment', 'plan', 'segment', 'segment', 'segment']
+C 0.099 ['plan', 'segment', 'segment', 'revise', 'plan', 'segment', 'segment', 'segment', 'segment', 'segment']
+passed

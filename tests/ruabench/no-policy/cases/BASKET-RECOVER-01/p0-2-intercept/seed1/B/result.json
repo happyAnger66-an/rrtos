@@ -1,0 +1,170 @@
+{
+  "env_id": 0,
+  "episode_id": "d989db5859a74a128d2d70447dca8604",
+  "seed": 1,
+  "valid": true,
+  "infrastructure_error": null,
+  "infrastructure_reason": null,
+  "outcome": "success",
+  "terminal_outcome": "success",
+  "task_result": {
+    "status": "success",
+    "reason": "three_balls_recovered",
+    "metrics": {
+      "released_count": 3,
+      "recovered_count": 3,
+      "recovered_ids": [
+        "ball0",
+        "ball1",
+        "ball2"
+      ],
+      "required_count": 3,
+      "missed_count": 0,
+      "caught_count": 3,
+      "subtask_R1": true,
+      "subtask_R2": true,
+      "subtask_R3": true,
+      "subtask_R4": true,
+      "score_R1": 30,
+      "score_R2": 30,
+      "score_R3": 30,
+      "score_R4": 10,
+      "score_completion_adjustment": 0
+    },
+    "score": 100
+  },
+  "rejected_replies": 0,
+  "out_of_limit_count": 0,
+  "max_limit_violation": 0.0,
+  "reply_to_action_s": {},
+  "observation_age_s": {},
+  "inference_s": {},
+  "task_id": "BASKET-RECOVER-01",
+  "mode": "realtime",
+  "difficulty": {
+    "schema": "ruabench.difficulty.v1",
+    "preset": "realtime",
+    "timing_mode": "realtime",
+    "time_scale": 1.0
+  },
+  "asset_selection": null,
+  "scene_appearance": {
+    "enabled": true,
+    "seed": 1,
+    "surfaces": {
+      "table": {
+        "id": "write_material",
+        "name": "Pure_White",
+        "mdl": "/home/ubuntu/zhangxiaoan/ruabench/assets/materials/pbr/pure_white/Pure_White.mdl",
+        "prims": [
+          "/World/envs/env_0/Static/Workcell/table_slab/root/slab_visual"
+        ]
+      },
+      "wall": {
+        "id": "material_0523",
+        "name": "Stucco",
+        "mdl": "/home/ubuntu/zhangxiaoan/ruabench/assets/materials/pbr/stucco_02/Stucco.mdl",
+        "prims": [
+          "/World/envs/env_0/Static/RoomBackground/Asset/model_04SimpleLivingRoom/body/E_A_MM_200M70_5437345/P_3a52d2c4b3ba57b5/WallFinish",
+          "/World/envs/env_0/Static/RoomBackground/Asset/model_04SimpleLivingRoom/body/E_A_MM_200M70_5437346/P_43a6019b7cb5a5c9/WallFinish",
+          "/World/envs/env_0/Static/RoomBackground/Asset/model_04SimpleLivingRoom/body/E_MMMM1_5437978/P_81b8acbff73df2e3/WallFinish",
+          "/World/envs/env_0/Static/RoomBackground/Asset/model_04SimpleLivingRoom/body/E_A_MMMM_60_5438912/P_5a890718ebe6e495/WallFinish",
+          "/World/envs/env_0/Static/RoomBackground/Asset/model_04SimpleLivingRoom/body/E_A_MMMM_60_5438922/P_fb4affa372705976/WallFinish"
+        ]
+      },
+      "floor": {
+        "id": "material_0569",
+        "name": "Wood_Tiles_Pine_Multicolor",
+        "mdl": "/home/ubuntu/zhangxiaoan/ruabench/assets/materials/pbr/wood_tiles_pine_multicolor/Wood_Tiles_Pine_Multicolor.mdl",
+        "prims": [
+          "/World/envs/env_0/Static/RoomBackground/Asset/model_04SimpleLivingRoom/body/E_MMMMMMMM_5439098/P_1b0ed6c574e923b9"
+        ]
+      }
+    },
+    "source": {
+      "dataset": "RoboDojo-Benchmark/RoboDojo",
+      "revision": "63fcc045f2e974902eb7800d29de48004cf86016",
+      "dataset_license": "Apache-2.0 (upstream dataset declaration); original MDL copyright and license headers retained"
+    },
+    "lighting": {
+      "mode": "hdr",
+      "type": "UsdLux.DomeLight",
+      "scope": "shared",
+      "prim_path": "/World/EnvironmentLight",
+      "texture": "/home/ubuntu/zhangxiaoan/ruabench/assets/materials/hdr/abandoned_parking_4k.hdr",
+      "intensity": 1000.0,
+      "fill_lights": [
+        {
+          "type": "UsdLux.RectLight",
+          "intensity": 5000.0,
+          "exposure": 1.0,
+          "width_m": 1.5,
+          "height_m": 0.5,
+          "position_m": [
+            -0.15,
+            -0.6,
+            2.05
+          ],
+          "orientation_wxyz": [
+            0.707107,
+            0,
+            0,
+            -0.707107
+          ]
+        },
+        {
+          "type": "UsdLux.RectLight",
+          "intensity": 5000.0,
+          "exposure": 1.0,
+          "width_m": 1.5,
+          "height_m": 0.5,
+          "position_m": [
+            -0.15,
+            0.6,
+            2.05
+          ],
+          "orientation_wxyz": [
+            0.707107,
+            0,
+            0,
+            -0.707107
+          ]
+        }
+      ]
+    }
+  },
+  "sim_time_s": 30.900000000000002,
+  "rollout_eval_count": 618,
+  "wall_time_s": 30.880859367083758,
+  "videos": {
+    "external": {
+      "path": "video/review.mp4",
+      "frames": 620,
+      "dropped": 0,
+      "error": null
+    },
+    "wrist": {
+      "path": "video/wrist.mp4",
+      "frames": 620,
+      "dropped": 0,
+      "error": null
+    }
+  },
+  "final_score": 100,
+  "instruction": "Gather at least three balls from the launcher and drop them in the upright basket.",
+  "instructions": [
+    "Catch at least three rolling balls and put them in the upright basket.",
+    "Intercept at least three rolling balls, then place them in the upright basket.",
+    "Gather at least three balls from the launcher and drop them in the upright basket.",
+    "Collect at least three rolling balls, then transfer them to the upright basket.",
+    "Retrieve at least three balls from the launcher and put each one in the basket.",
+    "Catch at least three balls from the launcher, then move them into the basket.",
+    "Grab at least three rolling balls and deliver them to the upright basket.",
+    "Collect at least three balls from the launcher before setting them in the basket.",
+    "Pick off at least three rolling balls and pack them into the upright basket.",
+    "Intercept at least three balls from the launcher, finishing with all in the basket."
+  ],
+  "task_description": "The workspace contains a sweeping launcher that rolls five balls across a tabletop and an upright basket. The robot's objective is to catch at least three rolling balls and put them in the upright basket.\n",
+  "instruction_index": 2,
+  "instruction_sampler": "ruabench-language-seed-v2"
+}

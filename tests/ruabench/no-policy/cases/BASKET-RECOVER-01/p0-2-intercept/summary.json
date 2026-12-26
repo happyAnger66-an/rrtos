@@ -1,0 +1,507 @@
+{
+  "results": {
+    "A": {
+      "total": {
+        "released": 13,
+        "caught": 11,
+        "recovered": 9,
+        "missed": 4,
+        "success": 3,
+        "alerts": 0,
+        "rejected": 0,
+        "limit": 0,
+        "closures": 12,
+        "carry": 9,
+        "loss": 2,
+        "resume": 1,
+        "underruns": 550,
+        "catch_rate": 0.8461538461538461,
+        "success_rate": 1.0,
+        "mean_score": 100.0,
+        "R": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "edits": 0,
+        "decision_to_accept_ms": [
+          null,
+          null
+        ]
+      },
+      "cases": [
+        {
+          "source": "paired1-A1",
+          "released": 4,
+          "caught": 4,
+          "recovered": 3,
+          "missed": 1,
+          "ids": [
+            "ball1",
+            "ball2",
+            "ball3"
+          ],
+          "R": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "score": 100,
+          "success": 1,
+          "sim_s": 41.0,
+          "wall_s": 40.98,
+          "commands": 333,
+          "alerts": 0,
+          "rejected": 0,
+          "limit": 0,
+          "loss": 0,
+          "resume": 0,
+          "closures": 4,
+          "carry": 3,
+          "edits": [],
+          "gap_ms": [
+            0.0,
+            50
+          ],
+          "age_ms": [
+            0.0,
+            50
+          ],
+          "underruns": 154,
+          "client_wall_s": 66.76,
+          "client_cpu_s": 13.81,
+          "rss_kib": 157532.0,
+          "gpu_peak_mib": 27049,
+          "gpu_mean_pct": 4.6
+        },
+        {
+          "source": "paired1-A2",
+          "released": 4,
+          "caught": 3,
+          "recovered": 3,
+          "missed": 1,
+          "ids": [
+            "ball0",
+            "ball1",
+            "ball3"
+          ],
+          "R": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "score": 100,
+          "success": 1,
+          "sim_s": 40.2,
+          "wall_s": 40.16,
+          "commands": 320,
+          "alerts": 0,
+          "rejected": 0,
+          "limit": 0,
+          "loss": 1,
+          "resume": 1,
+          "closures": 4,
+          "carry": 3,
+          "edits": [],
+          "gap_ms": [
+            50,
+            50
+          ],
+          "age_ms": [
+            0,
+            50
+          ],
+          "underruns": 166,
+          "client_wall_s": 71.41,
+          "client_cpu_s": 13.34,
+          "rss_kib": 141780.0,
+          "gpu_peak_mib": 27017,
+          "gpu_mean_pct": 4.0
+        },
+        {
+          "source": "paired1-A3",
+          "released": 5,
+          "caught": 4,
+          "recovered": 3,
+          "missed": 2,
+          "ids": [
+            "ball0",
+            "ball2",
+            "ball4"
+          ],
+          "R": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "score": 100,
+          "success": 1,
+          "sim_s": 51.3,
+          "wall_s": 51.28,
+          "commands": 399,
+          "alerts": 0,
+          "rejected": 0,
+          "limit": 0,
+          "loss": 1,
+          "resume": 0,
+          "closures": 4,
+          "carry": 3,
+          "edits": [],
+          "gap_ms": [
+            50.0,
+            50
+          ],
+          "age_ms": [
+            0.0,
+            50
+          ],
+          "underruns": 230,
+          "client_wall_s": 79.21,
+          "client_cpu_s": 17.09,
+          "rss_kib": 142176.0,
+          "gpu_peak_mib": 27129,
+          "gpu_mean_pct": 4.5
+        }
+      ]
+    },
+    "B": {
+      "total": {
+        "released": 12,
+        "caught": 9,
+        "recovered": 6,
+        "missed": 5,
+        "success": 1,
+        "alerts": 0,
+        "rejected": 0,
+        "limit": 0,
+        "closures": 10,
+        "carry": 6,
+        "loss": 1,
+        "resume": 0,
+        "underruns": 425,
+        "catch_rate": 0.75,
+        "success_rate": 0.3333333333333333,
+        "mean_score": 63.333333333333336,
+        "R": [
+          3,
+          2,
+          1,
+          1
+        ],
+        "edits": 0,
+        "decision_to_accept_ms": [
+          null,
+          null
+        ]
+      },
+      "cases": [
+        {
+          "source": "paired1-B1",
+          "released": 3,
+          "caught": 3,
+          "recovered": 3,
+          "missed": 0,
+          "ids": [
+            "ball0",
+            "ball1",
+            "ball2"
+          ],
+          "R": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "score": 100,
+          "success": 1,
+          "sim_s": 30.9,
+          "wall_s": 30.88,
+          "commands": 260,
+          "alerts": 0,
+          "rejected": 0,
+          "limit": 0,
+          "loss": 0,
+          "resume": 0,
+          "closures": 3,
+          "carry": 3,
+          "edits": [],
+          "gap_ms": [
+            0,
+            50
+          ],
+          "age_ms": [
+            0,
+            50
+          ],
+          "underruns": 100,
+          "client_wall_s": 57.08,
+          "client_cpu_s": 10.21,
+          "rss_kib": 152900.0,
+          "gpu_peak_mib": 27049,
+          "gpu_mean_pct": 3.8
+        },
+        {
+          "source": "paired1-B2",
+          "released": 4,
+          "caught": 2,
+          "recovered": 1,
+          "missed": 3,
+          "ids": [
+            "ball2"
+          ],
+          "R": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "score": 30,
+          "success": 0,
+          "sim_s": 37.25,
+          "wall_s": 37.21,
+          "commands": 302,
+          "alerts": 0,
+          "rejected": 0,
+          "limit": 0,
+          "loss": 0,
+          "resume": 0,
+          "closures": 3,
+          "carry": 1,
+          "edits": [],
+          "gap_ms": [
+            0,
+            50
+          ],
+          "age_ms": [
+            0,
+            50
+          ],
+          "underruns": 142,
+          "client_wall_s": 68.6,
+          "client_cpu_s": 12.52,
+          "rss_kib": 159468.0,
+          "gpu_peak_mib": 27017,
+          "gpu_mean_pct": 4.3
+        },
+        {
+          "source": "paired1-B3",
+          "released": 5,
+          "caught": 4,
+          "recovered": 2,
+          "missed": 2,
+          "ids": [
+            "ball0",
+            "ball2"
+          ],
+          "R": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "score": 60,
+          "success": 0,
+          "sim_s": 53.0,
+          "wall_s": 52.97,
+          "commands": 439,
+          "alerts": 0,
+          "rejected": 0,
+          "limit": 0,
+          "loss": 1,
+          "resume": 0,
+          "closures": 4,
+          "carry": 2,
+          "edits": [],
+          "gap_ms": [
+            0.0,
+            50
+          ],
+          "age_ms": [
+            0,
+            50
+          ],
+          "underruns": 183,
+          "client_wall_s": 80.87,
+          "client_cpu_s": 17.3,
+          "rss_kib": 164692.0,
+          "gpu_peak_mib": 27017,
+          "gpu_mean_pct": 5.2
+        }
+      ]
+    },
+    "C": {
+      "total": {
+        "released": 11,
+        "caught": 10,
+        "recovered": 9,
+        "missed": 2,
+        "success": 3,
+        "alerts": 0,
+        "rejected": 0,
+        "limit": 0,
+        "closures": 11,
+        "carry": 9,
+        "loss": 2,
+        "resume": 2,
+        "underruns": 452,
+        "catch_rate": 0.9090909090909091,
+        "success_rate": 1.0,
+        "mean_score": 100.0,
+        "R": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "edits": 0,
+        "decision_to_accept_ms": [
+          null,
+          null
+        ]
+      },
+      "cases": [
+        {
+          "source": "paired1-C1",
+          "released": 3,
+          "caught": 3,
+          "recovered": 3,
+          "missed": 0,
+          "ids": [
+            "ball0",
+            "ball1",
+            "ball2"
+          ],
+          "R": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "score": 100,
+          "success": 1,
+          "sim_s": 31.4,
+          "wall_s": 31.37,
+          "commands": 250,
+          "alerts": 0,
+          "rejected": 0,
+          "limit": 0,
+          "loss": 0,
+          "resume": 0,
+          "closures": 3,
+          "carry": 3,
+          "edits": [],
+          "gap_ms": [
+            50,
+            50
+          ],
+          "age_ms": [
+            0.0,
+            50
+          ],
+          "underruns": 130,
+          "client_wall_s": 57.78,
+          "client_cpu_s": 10.32,
+          "rss_kib": 151632.0,
+          "gpu_peak_mib": 27049,
+          "gpu_mean_pct": 4.2
+        },
+        {
+          "source": "paired1-C2",
+          "released": 4,
+          "caught": 3,
+          "recovered": 3,
+          "missed": 1,
+          "ids": [
+            "ball0",
+            "ball1",
+            "ball3"
+          ],
+          "R": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "score": 100,
+          "success": 1,
+          "sim_s": 40.7,
+          "wall_s": 40.68,
+          "commands": 323,
+          "alerts": 0,
+          "rejected": 0,
+          "limit": 0,
+          "loss": 1,
+          "resume": 1,
+          "closures": 4,
+          "carry": 3,
+          "edits": [],
+          "gap_ms": [
+            50.0,
+            50
+          ],
+          "age_ms": [
+            0,
+            50
+          ],
+          "underruns": 167,
+          "client_wall_s": 71.69,
+          "client_cpu_s": 13.62,
+          "rss_kib": 142020.0,
+          "gpu_peak_mib": 27017,
+          "gpu_mean_pct": 4.4
+        },
+        {
+          "source": "paired1-C3",
+          "released": 4,
+          "caught": 4,
+          "recovered": 3,
+          "missed": 1,
+          "ids": [
+            "ball0",
+            "ball2",
+            "ball3"
+          ],
+          "R": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "score": 100,
+          "success": 1,
+          "sim_s": 41.95,
+          "wall_s": 41.91,
+          "commands": 342,
+          "alerts": 0,
+          "rejected": 0,
+          "limit": 0,
+          "loss": 1,
+          "resume": 1,
+          "closures": 4,
+          "carry": 3,
+          "edits": [],
+          "gap_ms": [
+            0,
+            50
+          ],
+          "age_ms": [
+            0,
+            50
+          ],
+          "underruns": 155,
+          "client_wall_s": 70.04,
+          "client_cpu_s": 13.78,
+          "rss_kib": 155916.0,
+          "gpu_peak_mib": 27017,
+          "gpu_mean_pct": 4.4
+        }
+      ]
+    }
+  },
+  "catch_gate": false,
+  "task_gate": false
+}
