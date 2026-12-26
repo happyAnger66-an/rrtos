@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="390" viewBox="0 0 1080 390" role="img" aria-label="Seed 1 首次抓取。原策略段内没有新帧，并发读取在闭合前收到51帧，整段84帧。">
+<rect width="1080" height="390" rx="18" fill="#f4f8fb"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#17334a">
+<text x="28" y="41" font-size="23" font-weight="bold">同一段抓取，什么时候能看到新画面？</text>
+<text x="1050" y="40" text-anchor="end" font-size="16">Seed 1　首次抓取　·　115 个控制点</text>
+<rect x="196" y="98" width="228.4" height="34" rx="4" fill="#dbe7ef"/>
+<text x="311.2" y="121" text-anchor="middle" font-size="16" fill="#17334a">接近</text>
+<rect x="426.4" y="98" width="271.6" height="34" rx="4" fill="#dbe7ef"/>
+<text x="563.2" y="121" text-anchor="middle" font-size="16" fill="#17334a">下降</text>
+<rect x="700.0" y="98" width="62.8" height="34" rx="4" fill="#dbe7ef"/>
+<text x="732.4" y="121" text-anchor="middle" font-size="16" fill="#17334a">闭合</text>
+<rect x="764.8000000000001" y="98" width="257.2" height="34" rx="4" fill="#dbe7ef"/>
+<text x="894.4" y="121" text-anchor="middle" font-size="16" fill="#17334a">提升与保持</text>
+<text x="196" y="85" text-anchor="middle" font-size="16" fill="#17334a">0 s</text>
+<text x="426.4" y="85" text-anchor="middle" font-size="16" fill="#17334a">1.60 s</text>
+<text x="700.0" y="85" text-anchor="middle" font-size="16" fill="#17334a">3.50 s · 开始闭合</text>
+<text x="1024.0" y="85" text-anchor="middle" font-size="16" fill="#17334a">5.75 s</text>
+<text x="28" y="173" text-anchor="start" font-size="18" fill="#5c7081">改前 · 视觉</text>
+<rect x="196" y="151" width="828" height="32" fill="#e4ecf2" rx="4"/>
+<text x="28" y="235" text-anchor="start" font-size="18" fill="#1762c0">改后 · 视觉</text>
+<rect x="196" y="213" width="828" height="32" fill="#e4ecf2" rx="4"/>
+<path d="M213.9 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M225.8 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M232.6 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M242.5 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M253.9 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M260.7 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M271.4 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M282.7 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M289.9 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M300.1 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M311.4 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M318.5 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M329.5 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M340.0 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M347.7 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M357.7 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M368.9 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M376.1 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M386.8 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M398.6 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M405.2 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M415.4 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M427.0 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M434.0 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M444.3 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M455.4 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M462.8 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M474.1 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M484.0 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M491.7 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M501.9 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M513.1 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M520.2 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M530.6 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M541.5 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M548.6 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M559.5 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M570.7 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M577.9 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M592.0 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M599.1 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M606.4 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M617.2 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M628.1 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M635.4 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M645.9 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M657.0 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M664.4 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M678.7 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M685.9 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M693.6 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M707.7 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M714.6 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M721.3 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M732.5 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M743.5 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M750.4 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M765.0 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M771.7 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M779.4 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M790.7 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M800.6 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M808.0 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M822.4 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M829.7 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M837.0 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M851.1 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M859.1 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M865.7 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M880.2 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M888.0 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M893.8 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M909.1 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M916.3 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M923.2 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M934.8 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M945.3 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M953.1 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M967.2 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M973.7 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M982.8 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M995.3 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M1002.6 217v24" stroke="#1762c0" stroke-width="3"/>
+<path d="M1009.9 217v24" stroke="#1762c0" stroke-width="3"/>
+<text x="28" y="286" text-anchor="start" font-size="18" fill="#008474">改后 · 状态</text>
+<rect x="196" y="264" width="828" height="32" fill="#e4ecf2" rx="4"/>
+<path d="M208.1 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M216.4 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M223.9 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M230.8 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M237.4 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M245.1 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M252.6 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M258.3 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M266.2 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M273.9 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M281.4 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M287.5 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M295.1 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M302.7 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M310.1 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M317.0 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M323.8 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M331.7 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M338.8 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M346.0 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M352.5 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M360.3 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M367.7 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M374.7 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M381.3 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M389.1 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M395.3 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M403.6 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M410.3 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M417.9 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M425.1 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M431.1 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M439.1 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M446.8 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M452.6 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M460.3 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M468.0 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M475.4 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M482.8 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M489.0 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M496.7 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M504.3 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M510.4 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M518.5 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M525.3 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M532.9 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M540.4 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M547.1 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M553.9 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M561.9 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M569.2 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M576.4 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M583.2 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M590.9 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M597.6 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M604.9 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M611.2 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M619.4 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M626.9 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M633.7 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M640.4 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M648.3 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M655.4 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M662.7 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M669.5 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M677.5 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M684.4 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M691.8 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M698.1 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M706.4 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M713.1 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M720.0 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M726.7 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M734.5 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M740.7 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M748.9 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M755.6 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M763.7 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M769.5 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M775.6 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M784.0 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M792.1 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M799.5 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M806.3 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M813.6 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M820.5 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M828.2 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M835.3 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M844.1 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M851.3 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M859.1 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M865.7 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M872.8 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M880.2 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M887.6 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M894.5 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M901.7 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M909.1 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M916.3 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M923.3 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M930.5 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M937.7 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M945.1 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M952.7 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M959.3 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M967.0 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M973.7 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M981.6 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M988.1 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M995.3 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M1002.6 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M1009.9 268v24" stroke="#008474" stroke-width="3"/>
+<path d="M1016.9 268v24" stroke="#008474" stroke-width="3"/>
+<text x="610" y="173" text-anchor="middle" font-size="17" fill="#53697a">段内 0 帧，动作结束后才返回下一次观测</text>
+<path d="M700 96V307" stroke="#bf5214" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="446" y="328" text-anchor="middle" font-size="20" fill="#1762c0">闭合前已收到 51 帧</text>
+<text x="862" y="328" text-anchor="middle" font-size="18" fill="#006756">全段 84 帧、113 次状态</text>
+<text x="28" y="368" text-anchor="start" font-size="16" fill="#526b80">每条竖线代表一次新数据到达，按仿真时钟插值。两组都执行原轨迹，本轮没有改变落点。</text>
+</g></svg>
