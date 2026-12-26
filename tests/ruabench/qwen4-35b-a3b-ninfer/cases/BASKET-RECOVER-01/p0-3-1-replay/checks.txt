@@ -1,0 +1,12 @@
+PASS | 99 ordered slots, request hashes, raw SSE, 18 constrained arrays, 9 visual panels, bounds and probe
+A latency/TTFT/tokens/cache [542.95, 611.35] [111.98, 122.03] [493.0, 512.0] [0.0, 1972.8]
+B latency/TTFT/tokens/cache [443.21, 661.42] [18.75, 114.86] [476.0, 676.4] [1969.0, 1999.6]
+C latency/TTFT/tokens/cache [321.5, 437.71] [20.13, 76.65] [307.0, 427.2] [1969.0, 2000.6]
+D latency/TTFT/tokens/cache [319.09, 468.37] [17.91, 78.04] [323.0, 438.8] [1973.0, 2000.6]
+F1 latency/TTFT/tokens/cache [132.82, 144.96] [14.49, 27.46] [128.0, 128.0] [250.0, 250.0]
+V1 latency/TTFT/tokens/cache [158.85, 176.25] [98.61, 103.09] [43.0, 48.0] [0.0, 0.0]
+V2 latency/TTFT/tokens/cache [160.79, 192.74] [108.61, 113.29] [33.0, 48.0] [0.0, 0.0]
+S1 latency/TTFT/tokens/cache [144.29, 188.01] [98.48, 99.98] [22.0, 42.0] [0.0, 0.0]
+S2 latency/TTFT/tokens/cache [160.65, 176.55] [98.93, 102.16] [26.0, 26.6] [0.0, 0.0]
+M1 latency/TTFT/tokens/cache [171.29, 180.24] [99.38, 108.01] [41.0, 42.2] [0.0, 0.0]
+M2 latency/TTFT/tokens/cache [190.88, 198.27] [125.79, 130.83] [37.0, 44.4] [0.0, 0.0]

@@ -1,0 +1,27 @@
+[model]
+path = "/work/qwen4_35b_a3b.ninfer"
+vision = true
+
+[engine]
+max_context = 8192
+max_concurrency = 1
+kv_dtype = "fp8"
+linear_state_dtype = "fp32"
+ple_placement = "host"
+context_capacity = "1GiB"
+memory_headroom = "1GiB"
+prefill_chunk = 1024
+cuda_graph = true
+
+[speculative]
+backend = "dflash2"
+draft_tokens = 7
+proposal_head = "full"
+
+[vision]
+memory_budget = "512MiB"
+
+[server]
+host = "127.0.0.1"
+port = 18784
+model_id = "qwen4-35b-a3b"
