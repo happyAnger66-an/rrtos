@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "seeds": [1, 2, 3],
+  "tasks": [
+    {"id": "BOOK-EXTRACT-01", "group": "static", "scene": "default"},
+    {"id": "LID-PROP-01", "group": "static", "scene": "default"},
+    {"id": "C-TR-01", "group": "dynamic", "scene": "default"},
+    {"id": "C-TR-02", "group": "dynamic", "scene": "default"},
+    {"id": "BASKET-RECOVER-01", "group": "dynamic", "scene": "home"}
+  ]
+}
