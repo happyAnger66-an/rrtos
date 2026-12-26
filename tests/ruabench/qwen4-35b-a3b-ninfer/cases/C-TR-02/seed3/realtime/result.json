@@ -1,0 +1,188 @@
+{
+  "env_id": 0,
+  "episode_id": "d6042e7d4df3444392d2818b092d3c1c",
+  "seed": 3,
+  "valid": true,
+  "infrastructure_error": null,
+  "infrastructure_reason": null,
+  "outcome": "failure",
+  "terminal_outcome": "failure",
+  "task_result": {
+    "status": "failure",
+    "reason": "missed_pick",
+    "metrics": {
+      "progress": 0.5,
+      "grasped_count": 2,
+      "extracted_count": 2,
+      "sorted_count": 2,
+      "current_subtask_grasp_parcel_first": false,
+      "current_subtask_grasp_parcel_second": false,
+      "current_subtask_grasp_tube_first": true,
+      "current_subtask_grasp_tube_second": true,
+      "current_subtask_place_red": false,
+      "current_subtask_place_blue": true,
+      "current_subtask_place_red2": false,
+      "current_subtask_place_blue2": true,
+      "current_subtask_native": false,
+      "subtask_grasp_parcel_first": false,
+      "subtask_grasp_parcel_second": false,
+      "subtask_grasp_tube_first": true,
+      "subtask_grasp_tube_second": true,
+      "subtask_place_red": false,
+      "subtask_place_blue": true,
+      "subtask_place_red2": false,
+      "subtask_place_blue2": true,
+      "subtask_native": false,
+      "score_grasp_parcel_first": 0,
+      "score_grasp_parcel_second": 0,
+      "score_grasp_tube_first": 5,
+      "score_grasp_tube_second": 4,
+      "score_place_red": 0,
+      "score_place_blue": 18,
+      "score_place_red2": 0,
+      "score_place_blue2": 18,
+      "score_native": 0,
+      "score_completion_adjustment": 0
+    },
+    "score": 45
+  },
+  "rejected_replies": 0,
+  "out_of_limit_count": 0,
+  "max_limit_violation": 0.0,
+  "reply_to_action_s": {},
+  "observation_age_s": {},
+  "inference_s": {},
+  "task_id": "C-TR-02",
+  "mode": "realtime",
+  "difficulty": {
+    "schema": "ruabench.difficulty.v1",
+    "preset": "realtime",
+    "timing_mode": "realtime",
+    "time_scale": 1.0
+  },
+  "asset_selection": null,
+  "scene_appearance": {
+    "enabled": true,
+    "seed": 3,
+    "surfaces": {
+      "table": {
+        "id": "material_0434",
+        "name": "Iron",
+        "mdl": "/home/ubuntu/zhangxiaoan/ruabench/assets/materials/pbr/iron_02/Iron.mdl",
+        "prims": [
+          "/World/envs/env_0/Static/Workcell/table_slab/root/slab_visual"
+        ]
+      },
+      "wall": {
+        "id": "material_0108",
+        "name": "MDF",
+        "mdl": "/home/ubuntu/zhangxiaoan/ruabench/assets/materials/pbr/mdf/MDF.mdl",
+        "prims": [
+          "/World/envs/env_0/Static/RoomBackground/Asset/workroom/root/back_wall",
+          "/World/envs/env_0/Static/RoomBackground/Asset/workroom/root/opposite_wall",
+          "/World/envs/env_0/Static/RoomBackground/Asset/feed_wall/root/inlet_aisle",
+          "/World/envs/env_0/Static/RoomBackground/Asset/feed_wall/root/inlet_back",
+          "/World/envs/env_0/Static/RoomBackground/Asset/feed_wall/root/inlet_below",
+          "/World/envs/env_0/Static/RoomBackground/Asset/feed_wall/root/inlet_above",
+          "/World/envs/env_0/Static/RoomBackground/Asset/feed_wall/root/outlet_aisle",
+          "/World/envs/env_0/Static/RoomBackground/Asset/feed_wall/root/outlet_back",
+          "/World/envs/env_0/Static/RoomBackground/Asset/feed_wall/root/outlet_below",
+          "/World/envs/env_0/Static/RoomBackground/Asset/feed_wall/root/outlet_above"
+        ]
+      },
+      "floor": {
+        "id": "write_material",
+        "name": "Pure_White",
+        "mdl": "/home/ubuntu/zhangxiaoan/ruabench/assets/materials/pbr/pure_white/Pure_White.mdl",
+        "prims": [
+          "/World/envs/env_0/Static/RoomBackground/Asset/workroom/root/floor"
+        ]
+      }
+    },
+    "source": {
+      "dataset": "RoboDojo-Benchmark/RoboDojo",
+      "revision": "63fcc045f2e974902eb7800d29de48004cf86016",
+      "dataset_license": "Apache-2.0 (upstream dataset declaration); original MDL copyright and license headers retained"
+    },
+    "lighting": {
+      "mode": "hdr",
+      "type": "UsdLux.DomeLight",
+      "scope": "shared",
+      "prim_path": "/World/EnvironmentLight",
+      "texture": "/home/ubuntu/zhangxiaoan/ruabench/assets/materials/hdr/abandoned_parking_4k.hdr",
+      "intensity": 1000.0,
+      "fill_lights": [
+        {
+          "type": "UsdLux.RectLight",
+          "intensity": 5000.0,
+          "exposure": 1.0,
+          "width_m": 1.5,
+          "height_m": 0.5,
+          "position_m": [
+            -0.15,
+            -0.6,
+            2.05
+          ],
+          "orientation_wxyz": [
+            0.707107,
+            0,
+            0,
+            -0.707107
+          ]
+        },
+        {
+          "type": "UsdLux.RectLight",
+          "intensity": 5000.0,
+          "exposure": 1.0,
+          "width_m": 1.5,
+          "height_m": 0.5,
+          "position_m": [
+            -0.15,
+            0.6,
+            2.05
+          ],
+          "orientation_wxyz": [
+            0.707107,
+            0,
+            0,
+            -0.707107
+          ]
+        }
+      ]
+    }
+  },
+  "sim_time_s": 120.4,
+  "rollout_eval_count": 2408,
+  "wall_time_s": 120.35836376994848,
+  "videos": {
+    "external": {
+      "path": "video/review.mp4",
+      "frames": 2410,
+      "dropped": 0,
+      "error": null
+    },
+    "wrist": {
+      "path": "video/wrist.mp4",
+      "frames": 2410,
+      "dropped": 0,
+      "error": null
+    }
+  },
+  "final_score": 45,
+  "instruction": "Sort the packages by shape, placing rectangular packages in the right basket and cylindrical packages in the left.",
+  "instructions": [
+    "Sort the parcels by shape, putting rectangular parcels in the right basket and cylindrical parcels in the left.",
+    "Group the packages by shape, placing box-shaped packages in the right basket and tube-shaped packages in the left.",
+    "Sort the parcels by shape, putting cuboid parcels in the right basket and mailing tubes in the left.",
+    "Sort the packages by shape, placing rectangular packages in the right basket and cylindrical packages in the left.",
+    "Separate the parcels by shape, putting box-shaped parcels in the right basket and tube-shaped parcels in the left.",
+    "Group the packages by shape, placing cuboid packages in the right basket and mailing tubes in the left.",
+    "Sort the packages by shape, putting rectangular packages in the right basket and cylindrical packages in the left.",
+    "Group the parcels by shape, placing box-shaped parcels in the right basket and tube-shaped parcels in the left.",
+    "Sort the packages by shape, putting cuboid packages in the right basket and cylindrical packages in the left.",
+    "Separate the parcels by shape, placing rectangular parcels in the right basket and mailing tubes in the left."
+  ],
+  "task_description": "The workspace contains a conveyor carrying rectangular and cylindrical parcels and two baskets. The robot's objective is to sort the parcels by shape, putting rectangular parcels in the right basket and cylindrical parcels in the left.\n",
+  "instruction_index": 3,
+  "instruction_sampler": "ruabench-language-seed-v2"
+}

@@ -1,5 +1,7 @@
 # Qwen4-35B-A3B · NInfer · Panda
 
+[C-TR-02 连续分拣 · 离线 2/5，实时 0/5，含独立夹爪复核补测](cases/C-TR-02/README.md)
+
 [P0-2 实时评测 · 1/5 → 1/5](cases/C-TR-01/p0-2-realtime/README.md)
 
 [P0-2 · 524 张离线读号对照，44 → 159 张正确](cases/C-TR-01/p0-2-ocr/README.md)
