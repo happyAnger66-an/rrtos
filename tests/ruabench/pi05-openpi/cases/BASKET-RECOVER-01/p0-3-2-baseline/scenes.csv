@@ -1,0 +1,16 @@
+tag,episode,seed,mode,kind,workcell,table,instruction
+A1,b5034420e38243f1aec8ecea12db6d9d,1,realtime,home,warehouse_workcell.yaml,Pure_White,Gather at least three balls from the launcher and drop them in the upright basket.
+B1,d989db5859a74a128d2d70447dca8604,1,realtime,home,warehouse_workcell.yaml,Pure_White,Gather at least three balls from the launcher and drop them in the upright basket.
+C1,e5b5dfe72fa1444e96034ac02238e474,1,realtime,home,warehouse_workcell.yaml,Pure_White,Gather at least three balls from the launcher and drop them in the upright basket.
+O1,03c31e69ce0646fbbb76d74d77e47350,1,offline,warehouse,warehouse_workcell.yaml,Carpaint_Solid,Gather at least three balls from the launcher and drop them in the upright basket.
+R1,9c49db4056114befaa052370129d3966,1,realtime,warehouse,warehouse_workcell.yaml,Carpaint_Solid,Gather at least three balls from the launcher and drop them in the upright basket.
+A2,783b819979b843c0bbd1c0c09491be7a,2,realtime,home,warehouse_workcell.yaml,Wood_Cork,Catch at least three rolling balls and put them in the upright basket.
+B2,17c1196f2b674846a610abcf724b08ba,2,realtime,home,warehouse_workcell.yaml,Wood_Cork,Catch at least three rolling balls and put them in the upright basket.
+C2,674e88310f0748539b1eb389346fb250,2,realtime,home,warehouse_workcell.yaml,Wood_Cork,Catch at least three rolling balls and put them in the upright basket.
+O2,abeecce215c743cb996b12f544264c50,2,offline,warehouse,warehouse_workcell.yaml,Zinc_Sheet,Catch at least three rolling balls and put them in the upright basket.
+R2,1e770112f12b4024a79e02372aae9585,2,realtime,warehouse,warehouse_workcell.yaml,Zinc_Sheet,Catch at least three rolling balls and put them in the upright basket.
+A3,064bbc1b986f4e35adcdd44ad3ec046b,3,realtime,home,warehouse_workcell.yaml,Wood_Grain_Varnish_01,"Collect at least three rolling balls, then transfer them to the upright basket."
+B3,da859f9bb12f46feb469ca2488f7fb79,3,realtime,home,warehouse_workcell.yaml,Wood_Grain_Varnish_01,"Collect at least three rolling balls, then transfer them to the upright basket."
+C3,1c3da1d8b3d141d6b70dd9ce961d68c8,3,realtime,home,warehouse_workcell.yaml,Wood_Grain_Varnish_01,"Collect at least three rolling balls, then transfer them to the upright basket."
+O3,5799b7e03a5341e4b6949afb653a6fc8,3,offline,warehouse,warehouse_workcell.yaml,Iron,"Collect at least three rolling balls, then transfer them to the upright basket."
+R3,7a1036165add4d09b1c91a558dc9fd2c,3,realtime,warehouse,warehouse_workcell.yaml,Iron,"Collect at least three rolling balls, then transfer them to the upright basket."

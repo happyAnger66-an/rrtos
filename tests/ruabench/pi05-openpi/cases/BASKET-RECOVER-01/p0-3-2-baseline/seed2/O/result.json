@@ -1,0 +1,183 @@
+{
+  "env_id": 0,
+  "episode_id": "abeecce215c743cb996b12f544264c50",
+  "seed": 2,
+  "valid": true,
+  "infrastructure_error": null,
+  "infrastructure_reason": null,
+  "outcome": "failure",
+  "terminal_outcome": "failure",
+  "task_result": {
+    "status": "failure",
+    "reason": "insufficient_remaining_balls",
+    "metrics": {
+      "released_count": 3,
+      "recovered_count": 0,
+      "recovered_ids": [],
+      "required_count": 3,
+      "missed_count": 3,
+      "caught_count": 0,
+      "subtask_R1": false,
+      "subtask_R2": false,
+      "subtask_R3": false,
+      "subtask_R4": false,
+      "score_R1": 0,
+      "score_R2": 0,
+      "score_R3": 0,
+      "score_R4": 0,
+      "score_completion_adjustment": 0
+    },
+    "score": 0
+  },
+  "rejected_replies": 0,
+  "out_of_limit_count": 0,
+  "max_limit_violation": 0.0,
+  "reply_to_action_s": {},
+  "observation_age_s": {},
+  "inference_s": {
+    "count": 11,
+    "mean": 0.07198811157352546,
+    "p95": 0.074280661996454,
+    "max": 0.07524881698191166
+  },
+  "task_id": "BASKET-RECOVER-01",
+  "mode": "offline",
+  "difficulty": {
+    "schema": "ruabench.difficulty.v1",
+    "preset": "offline",
+    "timing_mode": "offline",
+    "time_scale": null
+  },
+  "asset_selection": null,
+  "scene_appearance": {
+    "enabled": true,
+    "seed": 2,
+    "surfaces": {
+      "table": {
+        "id": "material_0502",
+        "name": "Zinc_Sheet",
+        "mdl": "/home/ubuntu/zhangxiaoan/ruabench/assets/materials/pbr/zinc_sheet/Zinc_Sheet.mdl",
+        "prims": [
+          "/World/envs/env_0/Static/Workcell/table_slab/root/slab_visual"
+        ]
+      },
+      "wall": {
+        "id": "material_0373",
+        "name": "Facade_Brick_Grey",
+        "mdl": "/home/ubuntu/zhangxiaoan/ruabench/assets/materials/pbr/facade_brick_grey/Facade_Brick_Grey.mdl",
+        "prims": [
+          "/World/envs/env_0/Static/RoomBackground/Asset/workroom/root/back_wall",
+          "/World/envs/env_0/Static/RoomBackground/Asset/workroom/root/opposite_wall",
+          "/World/envs/env_0/Static/RoomBackground/Asset/feed_wall/root/inlet_aisle",
+          "/World/envs/env_0/Static/RoomBackground/Asset/feed_wall/root/inlet_back",
+          "/World/envs/env_0/Static/RoomBackground/Asset/feed_wall/root/inlet_below",
+          "/World/envs/env_0/Static/RoomBackground/Asset/feed_wall/root/inlet_above",
+          "/World/envs/env_0/Static/RoomBackground/Asset/feed_wall/root/outlet_aisle",
+          "/World/envs/env_0/Static/RoomBackground/Asset/feed_wall/root/outlet_back",
+          "/World/envs/env_0/Static/RoomBackground/Asset/feed_wall/root/outlet_below",
+          "/World/envs/env_0/Static/RoomBackground/Asset/feed_wall/root/outlet_above",
+          "/World/envs/env_0/Static/RoomBackground/Asset/ClosedPorts/passage_visual",
+          "/World/envs/env_0/Static/RoomBackground/Asset/ClosedPorts/exit_passage_visual"
+        ]
+      },
+      "floor": {
+        "id": "material_0313",
+        "name": "Concrete_Wall_Even",
+        "mdl": "/home/ubuntu/zhangxiaoan/ruabench/assets/materials/pbr/concrete_wall_even/Concrete_Wall_Even.mdl",
+        "prims": [
+          "/World/envs/env_0/Static/RoomBackground/Asset/workroom/root/floor"
+        ]
+      }
+    },
+    "source": {
+      "dataset": "RoboDojo-Benchmark/RoboDojo",
+      "revision": "63fcc045f2e974902eb7800d29de48004cf86016",
+      "dataset_license": "Apache-2.0 (upstream dataset declaration); original MDL copyright and license headers retained"
+    },
+    "lighting": {
+      "mode": "hdr",
+      "type": "UsdLux.DomeLight",
+      "scope": "shared",
+      "prim_path": "/World/EnvironmentLight",
+      "texture": "/home/ubuntu/zhangxiaoan/ruabench/assets/materials/hdr/abandoned_parking_4k.hdr",
+      "intensity": 1000.0,
+      "fill_lights": [
+        {
+          "type": "UsdLux.RectLight",
+          "intensity": 5000.0,
+          "exposure": 1.0,
+          "width_m": 1.5,
+          "height_m": 0.5,
+          "position_m": [
+            -0.15,
+            -0.6,
+            2.05
+          ],
+          "orientation_wxyz": [
+            0.707107,
+            0,
+            0,
+            -0.707107
+          ]
+        },
+        {
+          "type": "UsdLux.RectLight",
+          "intensity": 5000.0,
+          "exposure": 1.0,
+          "width_m": 1.5,
+          "height_m": 0.5,
+          "position_m": [
+            -0.15,
+            0.6,
+            2.05
+          ],
+          "orientation_wxyz": [
+            0.707107,
+            0,
+            0,
+            -0.707107
+          ]
+        }
+      ]
+    }
+  },
+  "sim_time_s": 26.95,
+  "rollout_eval_count": 539,
+  "wall_time_s": 9.543608265928924,
+  "videos": {
+    "external": {
+      "path": "video/review.mp4",
+      "frames": 541,
+      "dropped": 0,
+      "error": null
+    },
+    "wrist": {
+      "path": "video/wrist.mp4",
+      "frames": 541,
+      "dropped": 0,
+      "error": null
+    }
+  },
+  "model_inference_s": {
+    "count": 11,
+    "mean": 0.06750985582105139,
+    "p95": 0.06917392183095217,
+    "max": 0.069659607950598
+  },
+  "instruction": "Catch at least three rolling balls and put them in the upright basket.",
+  "instructions": [
+    "Catch at least three rolling balls and put them in the upright basket.",
+    "Intercept at least three rolling balls, then place them in the upright basket.",
+    "Gather at least three balls from the launcher and drop them in the upright basket.",
+    "Collect at least three rolling balls, then transfer them to the upright basket.",
+    "Retrieve at least three balls from the launcher and put each one in the basket.",
+    "Catch at least three balls from the launcher, then move them into the basket.",
+    "Grab at least three rolling balls and deliver them to the upright basket.",
+    "Collect at least three balls from the launcher before setting them in the basket.",
+    "Pick off at least three rolling balls and pack them into the upright basket.",
+    "Intercept at least three balls from the launcher, finishing with all in the basket."
+  ],
+  "task_description": "The workspace contains a sweeping launcher that rolls five balls across a tabletop and an upright basket. The robot's objective is to catch at least three rolling balls and put them in the upright basket.\n",
+  "instruction_index": 0,
+  "instruction_sampler": "ruabench-language-seed-v2"
+}

@@ -1,0 +1,181 @@
+{
+  "A": {
+    "released": 13,
+    "caught": 11,
+    "recovered": 9,
+    "first3": 6,
+    "common": 9,
+    "success": 3,
+    "mean_score": 100.0,
+    "subtasks": [
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "B": {
+    "released": 12,
+    "caught": 9,
+    "recovered": 6,
+    "first3": 6,
+    "common": 9,
+    "success": 1,
+    "mean_score": 63.33,
+    "subtasks": [
+      3,
+      2,
+      1,
+      1
+    ]
+  },
+  "C": {
+    "released": 11,
+    "caught": 10,
+    "recovered": 9,
+    "first3": 7,
+    "common": 9,
+    "success": 3,
+    "mean_score": 100.0,
+    "subtasks": [
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "O": {
+    "released": 9,
+    "caught": 1,
+    "recovered": 0,
+    "first3": 0,
+    "common": 9,
+    "success": 0,
+    "mean_score": 0.0,
+    "subtasks": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "requests": 33,
+    "client_ms": [
+      33,
+      [
+        69.37,
+        75.053
+      ]
+    ],
+    "model_ms": [
+      33,
+      [
+        65.961,
+        69.368
+      ]
+    ],
+    "age_ms": [
+      33,
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "last_age_ms": [
+      33,
+      [
+        2450.0,
+        2450.0
+      ]
+    ],
+    "gap_ms": [
+      30,
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "accepted": [
+      33,
+      [
+        50.0,
+        50.0
+      ]
+    ],
+    "applied": [
+      33,
+      [
+        50.0,
+        50.0
+      ]
+    ],
+    "steps": 1617,
+    "unmatched": 0
+  },
+  "R": {
+    "released": 9,
+    "caught": 0,
+    "recovered": 0,
+    "first3": 0,
+    "common": 9,
+    "success": 0,
+    "mean_score": 0.0,
+    "subtasks": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "requests": 33,
+    "client_ms": [
+      33,
+      [
+        72.784,
+        76.764
+      ]
+    ],
+    "model_ms": [
+      33,
+      [
+        68.656,
+        71.776
+      ]
+    ],
+    "age_ms": [
+      33,
+      [
+        150.0,
+        150.0
+      ]
+    ],
+    "last_age_ms": [
+      33,
+      [
+        2600.0,
+        2600.0
+      ]
+    ],
+    "gap_ms": [
+      30,
+      [
+        100.0,
+        100.0
+      ]
+    ],
+    "accepted": [
+      33,
+      [
+        50.0,
+        50.0
+      ]
+    ],
+    "applied": [
+      33,
+      [
+        50.0,
+        50.0
+      ]
+    ],
+    "steps": 1548,
+    "unmatched": 0
+  }
+}

@@ -1,0 +1,8 @@
+T00 T04 PASS
+O1 valid 11 requests 545 points 0 rejected 0 limits
+R1 valid 11 requests 522 points 0 rejected 0 limits
+O2 valid 11 requests 539 points 0 rejected 0 limits
+R2 valid 11 requests 516 points 0 rejected 0 limits
+O3 valid 11 requests 533 points 0 rejected 0 limits
+R3 valid 11 requests 510 points 0 rejected 0 limits
+T01 T02 T03 T05 PASS: 6 episodes, 6 external + 6 wrist + 3 synchronized videos
