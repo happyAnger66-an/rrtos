@@ -1,0 +1,19 @@
+{
+  "hardware": "RTX 5090 32607 MiB",
+  "platform": "torch 2.7.0+cu128, transformers 4.57.1, bfloat16",
+  "weights": {
+    "model-00001-of-00008.safetensors": "0e36bb1dd408569baa883ebdbff142d6d71ad9b2bcdb335c2d7c103ae8184aad",
+    "model-00002-of-00008.safetensors": "a148abecde4269be5b71362d1e2b8d8b7f3b59a8761565d3ca8f1472bf1d463b",
+    "model-00003-of-00008.safetensors": "7d4570c4a93212a62649fc205a4c1b894b58d69b32419686547be0f172a056c8",
+    "model-00004-of-00008.safetensors": "3c572605ad05b34b25d9ecd0f0af3bc7af9f59f2201c2425e1417841a0b82a0c",
+    "model-00005-of-00008.safetensors": "844a285fc8c07677c48cd2066d2e6ed753eaa74bf2934dc905fa5e2f0ac1c0cf",
+    "model-00006-of-00008.safetensors": "7537a5af433d4ce6373b065b96d8504b530875ef1b9becb3c558066f45c35499",
+    "model-00007-of-00008.safetensors": "fe4373ca73e9951d3f11a38a0344cc7772d7ead0152b43584779f4f728306f11",
+    "model-00008-of-00008.safetensors": "0c2b1c96b4e41af8c8729e4d97e0f9d5039bec6f2fa39808bc7cfcb4b0ca55e0"
+  },
+  "RUABench": "e1cbd5195d1995bdc1510078a3df0c41d07a3f79",
+  "warmup": [
+    "../runs/sort-b-offline-s1/t000000.png Point to the center of the package. {'raw': '<points coords=\"1 1 520 511\">center of the package.</points>', 'tokens': 24, 'model_ms': 1211.8102284148335, 'service_ms': 1228.9040670730174, 'peak_mib': 18899.07373046875}",
+    "../runs/sort-b-offline-s1/t000000.png What is visible? Answer briefly. {'raw': 'The image shows a close-up view of a finger. It appears to be a light-skinned finger, likely the index finger, with a visible fingernail. The finger is positioned against a plain white background, creating a stark contrast.', 'tokens': 48, 'model_ms': 860.8773392625153, 'service_ms': 865.9937768243253, 'peak_mib': 18899.07373046875}"
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "videos": {
+    "place_can_basket-s100001.mp4": 1240,
+    "place_can_basket-s100003.mp4": 953,
+    "place_can_basket-s100004.mp4": 1161,
+    "place_object_basket-s100000.mp4": 394,
+    "place_object_basket-s100010.mp4": 1066,
+    "place_object_basket-s100014.mp4": 396
+  },
+  "episodes": {
+    "p02/place_can_basket-l0-offline-1": {
+      "actions": 700,
+      "calls": 44,
+      "longest_request_gap_ms": 78.29897198826075,
+      "waits_100ms": 0,
+      "wait_steps": 0,
+      "first_contact_s": 19.448000923730433,
+      "max_lift_mm": 22.914409637451172,
+      "first_wait_motion_mm": 0.0
+    },
+    "p02/place_can_basket-l0-realtime-1": {
+      "actions": 700,
+      "calls": 44,
+      "longest_request_gap_ms": 4.4278171844780445,
+      "waits_100ms": 0,
+      "wait_steps": 1286,
+      "first_contact_s": 19.72400093683973,
+      "max_lift_mm": 13.087451457977295,
+      "first_wait_motion_mm": 0.9544400218313013
+    },
+    "p02/place_can_basket-l1-offline-1": {
+      "actions": 700,
+      "calls": 44,
+      "longest_request_gap_ms": 76.07507705688477,
+      "waits_100ms": 0,
+      "wait_steps": 0,
+      "first_contact_s": 20.488000973127782,
+      "max_lift_mm": 6.253182888031006,
+      "first_wait_motion_mm": 0.0
+    },
+    "p02/place_can_basket-l1-realtime-1": {
+      "actions": 700,
+      "calls": 44,
+      "longest_request_gap_ms": 4.301715176552534,
+      "waits_100ms": 0,
+      "wait_steps": 1308,
+      "first_contact_s": 20.784000987187028,
+      "max_lift_mm": 5.652964115142822,
+      "first_wait_motion_mm": 2.0967690172221154
+    },
+    "p02/place_can_basket-l2-offline-1": {
+      "actions": 700,
+      "calls": 44,
+      "longest_request_gap_ms": 78.17823998630047,
+      "waits_100ms": 0,
+      "wait_steps": 0,
+      "first_contact_s": 19.256000914610922,
+      "max_lift_mm": 11.206269264221191,
+      "first_wait_motion_mm": 0.0
+    },
+    "p02/place_can_basket-l2-realtime-1": {
+      "actions": 700,
+      "calls": 44,
+      "longest_request_gap_ms": 4.491881001740694,
+      "waits_100ms": 0,
+      "wait_steps": 1283,
+      "first_contact_s": 19.552000928670168,
+      "max_lift_mm": 11.511743068695068,
+      "first_wait_motion_mm": 0.9543939717775675
+    },
+    "p02/place_object_basket-l0-offline-1": {
+      "actions": 238,
+      "calls": 15,
+      "longest_request_gap_ms": 75.54569095373154,
+      "waits_100ms": 0,
+      "wait_steps": 0,
+      "first_contact_s": 17.404000826645643,
+      "max_lift_mm": 259.68873500823975,
+      "first_wait_motion_mm": 0.0
+    },
+    "p02/place_object_basket-l0-realtime-1": {
+      "actions": 239,
+      "calls": 15,
+      "longest_request_gap_ms": 4.217757843434811,
+      "waits_100ms": 0,
+      "wait_steps": 445,
+      "first_contact_s": 17.828000846784562,
+      "max_lift_mm": 257.4906349182129,
+      "first_wait_motion_mm": 1.5845514654743977
+    },
+    "p02/place_object_basket-l1-offline-1": {
+      "actions": 700,
+      "calls": 44,
+      "longest_request_gap_ms": 140.90690901502967,
+      "waits_100ms": 1,
+      "wait_steps": 0,
+      "first_contact_s": 18.10400085989386,
+      "max_lift_mm": 141.89553260803223,
+      "first_wait_motion_mm": 0.0
+    },
+    "p02/place_object_basket-l1-realtime-1": {
+      "actions": 145,
+      "calls": 10,
+      "longest_request_gap_ms": 4.301849752664566,
+      "waits_100ms": 2,
+      "wait_steps": 322,
+      "first_contact_s": 18.412000874523073,
+      "max_lift_mm": 125.95111131668091,
+      "first_wait_motion_mm": 1.190119249884201
+    },
+    "p02/place_object_basket-l2-offline-1": {
+      "actions": 240,
+      "calls": 15,
+      "longest_request_gap_ms": 95.74462985619903,
+      "waits_100ms": 0,
+      "wait_steps": 0,
+      "first_contact_s": 18.004000855144113,
+      "max_lift_mm": 253.04198265075684,
+      "first_wait_motion_mm": 0.0
+    },
+    "p02/place_object_basket-l2-realtime-1": {
+      "actions": 237,
+      "calls": 15,
+      "longest_request_gap_ms": 4.248510114848614,
+      "waits_100ms": 0,
+      "wait_steps": 442,
+      "first_contact_s": 18.356000871863216,
+      "max_lift_mm": 254.46176528930664,
+      "first_wait_motion_mm": 1.865699445986214
+    }
+  }
+}

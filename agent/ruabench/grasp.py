@@ -46,7 +46,7 @@ def ik(q,xyz):
     if np.linalg.norm(r.fun[:6])>.003: raise ValueError(('unreachable',xyz,r.fun))
     return r.x
 
-def parcels(r):
+def parcels(r, *, components=None):
     meta=r['cameras']['external']
     x,y,z,w,i,j,k=meta['pose']
     dep=r['depth_frames']['external']
@@ -67,6 +67,8 @@ def parcels(r):
         cy=float(np.median(Y[take]))
         if abs(cy)>.56:continue
         out.append((cy,(b.start-4,a.start-5,b.stop+4,a.stop+6)))
+        if components is not None:
+            components.append((take, out[-1]))
     return out
 def read_id(crop,instruction,name,target):
     img=crop.resize((crop.width*7,crop.height*7),Image.Resampling.LANCZOS)

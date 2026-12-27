@@ -18,7 +18,7 @@ SPEED = .022
 URL = os.getenv("SORT_SERVER", "http://127.0.0.1:18784") + "/v1/chat/completions"
 
 
-def candidates(r):
+def candidates(r, *, components=None):
     meta = r["cameras"]["wrist"]
     x, y, z, w, i, j, k = meta["pose"]
     depth = r["depth_frames"]["wrist"]
@@ -39,6 +39,8 @@ def candidates(r):
         lo, hi = np.percentile(Y[a, b][sel], [1, 99])
         if .032 < hi-lo < .076:
             found.append((float((lo+hi)/2), (b.start-3, a.start-5, b.stop+3, a.stop+4)))
+            if components is not None:
+                components.append((labels == n, found[-1]))
     return sorted(found, reverse=True)
 
 
@@ -51,7 +53,7 @@ def identify(r, box, name):
     return query(pic, prompt, name, r, box=box), pic
 
 
-def verify(r, crop, gap):
+def verify(r, crop, gap, reviewer=None):
     wrist = Image.fromarray(r["frames"]["wrist"][..., :3])
     wrist.thumbnail((416, 320))
     pair = Image.new("RGB", (256 + wrist.width, 320), "black")
@@ -59,7 +61,7 @@ def verify(r, crop, gap):
     crop.thumbnail((248, 320))
     pair.paste(crop, ((248-crop.width)//2, (320-crop.height)//2))
     pair.paste(wrist, (256, (320-wrist.height)//2))
-    return query(pair, inspection_prompt(gap), "check%06d" % round(r["sim_time_s"]*100), r, gap=gap)
+    return (reviewer or query)(pair, inspection_prompt(gap), "check%06d" % round(r["sim_time_s"]*100), r, gap=gap)
 
 
 def inspection_prompt(gap):
@@ -142,7 +144,7 @@ class SortAgent:
     def predict(self, observation):
         return self.rows
 
-    def plan(self, r):
+    def plan(self, r, reviewer=None):
         robot = r["robots"]["panda"]
         now = r["sim_time_s"]
         gap = robot["state"]["finger_gap"]
@@ -151,7 +153,7 @@ class SortAgent:
             self.home = plan.q.copy()
         if self.pending:
             (initial, crop), self.pending = self.pending, None
-            label = verify(r, crop, gap)
+            label = verify(r, crop, gap, reviewer)
             held = label in self.releases
             log(t=now, held=held, gap=gap, predicted=initial, verified=label)
             if held:

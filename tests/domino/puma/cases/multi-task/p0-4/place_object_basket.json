@@ -1,0 +1,73 @@
+{
+  "metadata": {
+    "format_version": 1,
+    "task_name": "place_object_basket",
+    "task_config": "demo_clean_dynamic",
+    "embodiment": [
+      "aloha-agilex"
+    ],
+    "cli_seed": 0,
+    "st_seed": 100000,
+    "test_num": 3,
+    "use_dynamic": true,
+    "dynamic_level": 1,
+    "dynamic_coefficient": 0.1,
+    "created_at": "2026-12-27 12:29:26",
+    "git_commit": null
+  },
+  "accepted_seeds": [
+    100000,
+    100010,
+    100014
+  ],
+  "rejected": [
+    {
+      "seed": 100001,
+      "reason": "expert_check_fail"
+    },
+    {
+      "seed": 100002,
+      "reason": "expert_check_fail"
+    },
+    {
+      "seed": 100003,
+      "reason": "expert_check_fail"
+    },
+    {
+      "seed": 100004,
+      "reason": "expert_check_fail"
+    },
+    {
+      "seed": 100005,
+      "reason": "expert_check_fail"
+    },
+    {
+      "seed": 100006,
+      "reason": "expert_check_fail"
+    },
+    {
+      "seed": 100007,
+      "reason": "expert_check_fail"
+    },
+    {
+      "seed": 100008,
+      "reason": "expert_check_fail"
+    },
+    {
+      "seed": 100009,
+      "reason": "expert_check_fail"
+    },
+    {
+      "seed": 100011,
+      "reason": "expert_check_fail"
+    },
+    {
+      "seed": 100012,
+      "reason": "expert_check_fail"
+    },
+    {
+      "seed": 100013,
+      "reason": "expert_check_fail"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "videos": {
+    "C-TR-01-s1.mp4": 820,
+    "C-TR-01-s2.mp4": 79,
+    "C-TR-01-s3.mp4": 820,
+    "C-TR-02-s1.mp4": 519,
+    "C-TR-02-s2.mp4": 720,
+    "C-TR-02-s3.mp4": 622
+  },
+  "episodes": {
+    "m01/C-TR-01-s1-offline-1": {
+      "views": [
+        3202,
+        3202
+      ],
+      "calls": 59,
+      "points": 34,
+      "selected": 25,
+      "first_actions_ms": []
+    },
+    "m01/C-TR-01-s1-realtime-1": {
+      "views": [
+        3202,
+        3202
+      ],
+      "calls": 13,
+      "points": 7,
+      "selected": 6,
+      "first_actions_ms": []
+    },
+    "m01/C-TR-01-s2-offline-1": {
+      "views": [
+        221,
+        221
+      ],
+      "calls": 12,
+      "points": 6,
+      "selected": 6,
+      "first_actions_ms": [
+        0.0
+      ]
+    },
+    "m01/C-TR-01-s2-realtime-1": {
+      "views": [
+        238,
+        238
+      ],
+      "calls": 4,
+      "points": 2,
+      "selected": 2,
+      "first_actions_ms": [
+        1000.0
+      ]
+    },
+    "m01/C-TR-01-s3-offline-1": {
+      "views": [
+        3202,
+        3202
+      ],
+      "calls": 319,
+      "points": 182,
+      "selected": 137,
+      "first_actions_ms": []
+    },
+    "m01/C-TR-01-s3-realtime-1": {
+      "views": [
+        3202,
+        3202
+      ],
+      "calls": 81,
+      "points": 42,
+      "selected": 39,
+      "first_actions_ms": []
+    },
+    "m01/C-TR-02-s1-offline-1": {
+      "views": [
+        1996,
+        1996
+      ],
+      "calls": 68,
+      "points": 60,
+      "selected": 4,
+      "first_actions_ms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "m01/C-TR-02-s1-realtime-1": {
+      "views": [
+        1996,
+        1996
+      ],
+      "calls": 29,
+      "points": 21,
+      "selected": 4,
+      "first_actions_ms": [
+        950.0,
+        950.0,
+        950.0,
+        950.0
+      ]
+    },
+    "m01/C-TR-02-s2-offline-1": {
+      "views": [
+        2792,
+        2792
+      ],
+      "calls": 62,
+      "points": 56,
+      "selected": 3,
+      "first_actions_ms": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "m01/C-TR-02-s2-realtime-1": {
+      "views": [
+        2799,
+        2799
+      ],
+      "calls": 9,
+      "points": 3,
+      "selected": 3,
+      "first_actions_ms": [
+        1000.0,
+        950.0,
+        950.0
+      ]
+    },
+    "m01/C-TR-02-s3-offline-1": {
+      "views": [
+        1977,
+        1977
+      ],
+      "calls": 70,
+      "points": 66,
+      "selected": 2,
+      "first_actions_ms": [
+        0.0,
+        0.0
+      ]
+    },
+    "m01/C-TR-02-s3-realtime-1": {
+      "views": [
+        2410,
+        2410
+      ],
+      "calls": 15,
+      "points": 9,
+      "selected": 3,
+      "first_actions_ms": [
+        950.0,
+        950.0,
+        950.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "hardware": "RTX 5090 32607 MiB",
+  "platform": "torch 2.7.0+cu128, transformers 4.57.1, bfloat16",
+  "weights": {
+    "model-00001-of-00002.safetensors": "9348636cf63c0518423dc3e5a9c35ea171dbd0511e33c2d5ec1af70c55dadce9",
+    "model-00002-of-00002.safetensors": "cdda85dcec9d4a96a66533d3dda74ace362b0ab5a1d9048a235fc058e1b9418a",
+    "checkpoints/steps_100000_pytorch_model.pt": "45af1158227071cf1e9d2bcb5ad6c9b9945987e0ee3c8384ff5c449963737fdc",
+    "embodiments.zip": "85ffeff55a5066def5931224a85cfa3f8abaa1fbf779bd17789a7fb3f85bc789",
+    "objects.zip": "6aa56b3cf1e1064f7c809308144da36b00815f8b137fef2d7e4de856f8becf27",
+    "dinov2_vitb14_pretrain.pth": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73"
+  },
+  "domino": "9c94f2d3a700fff3b65f041df4038d497139ed1f",
+  "strict_load_parameters": 4603140110
+}
