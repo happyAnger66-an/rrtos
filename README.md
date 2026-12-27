@@ -2,7 +2,7 @@
 
 在 Ubuntu x86_64 上运行 CUA-Speedrun 0.3.14 与 OSWorld-50。Agent 按步读取虚拟桌面截图，通过本机 vLLM 调用 Qwen3-VL-8B-Instruct-FP8，解析完整动作后交给虚拟机执行。全双工和推理中追加观测属于后续设计。
 
-[设计评审](docs/design.html) · [完整设计](docs/design.full-20261224.html) · [双工协议草案](docs/realtime.proto) · [Skydive 实测](docs/research/Skydive.html) · [评测预算](docs/research/benchmark-budget.html)
+[文档目录](docs/README.md) · [设计评审](docs/design/index.html) · [架构参考](docs/design/references/README.md) · [完整设计](docs/design/full-20261224.html) · [双工协议草案](docs/design/realtime.proto) · [Skydive 实测](docs/design/references/skydive/Skydive.html) · [评测预算](docs/benchmarks/benchmark-budget.html)
 
 | 目录 | 维护内容 |
 |---|---|

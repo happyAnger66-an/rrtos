@@ -1,8 +1,8 @@
 # P0-4 · PUMA 动态抓取与 Molmo2-8B 视觉定位
 
-[已完成的 24 轮结果](P0-4-results.md) · [配对录像集锦](P0-4.mp4)
+[已完成的 24 轮结果](../reports/P0-4-results.md) · [配对录像集锦](../reports/P0-4.mp4)
 
-**用户已评审通过（PUMA 先用官方 DOMINO）** · [Molmo2 用例](../../tests/ruabench/molmo2-8b/cases/multi-task/p0-4/TEST_PLAN.md) · [PUMA 用例](../../tests/domino/puma/cases/multi-task/p0-4/TEST_PLAN.md) · [选型依据](../research/ultrafast-ruabench.html)
+**用户已评审通过（PUMA 先用官方 DOMINO）** · [Molmo2 用例](../../tests/ruabench/molmo2-8b/cases/multi-task/p0-4/TEST_PLAN.md) · [PUMA 用例](../../tests/domino/puma/cases/multi-task/p0-4/TEST_PLAN.md) · [选型依据](../design/references/ultrafast-ruabench.html)
 
 ## 核心问题
 

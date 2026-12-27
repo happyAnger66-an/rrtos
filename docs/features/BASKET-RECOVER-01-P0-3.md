@@ -1,6 +1,6 @@
 # P0-3 v3 · Qwen4 直接生成末端空间动作序列
 
-**用户已评审通过 v3**　[测试用例](../../tests/ruabench/qwen4-35b-a3b-ninfer/cases/BASKET-RECOVER-01/p0-3-judgment/TEST_PLAN.md) · [P0-2 实测](../../tests/ruabench/no-policy/cases/BASKET-RECOVER-01/p0-2-intercept/README.md) · [双工协议草案](../realtime.proto)
+**用户已评审通过 v3**　[测试用例](../../tests/ruabench/qwen4-35b-a3b-ninfer/cases/BASKET-RECOVER-01/p0-3-judgment/TEST_PLAN.md) · [P0-2 实测](../../tests/ruabench/no-policy/cases/BASKET-RECOVER-01/p0-2-intercept/README.md) · [双工协议草案](../design/realtime.proto)
 
 [A 组实测与录像](../../tests/ruabench/qwen4-35b-a3b-ninfer/cases/BASKET-RECOVER-01/p0-3-judgment/README.md)　接球 0/9，整轮成功 0/3，九次模型输出均未通过执行前校验。
 

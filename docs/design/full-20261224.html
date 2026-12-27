@@ -948,7 +948,7 @@ Env   → Agent  Ack(action_id, applied_count, last_applied_tick)</pre>
 <div><b>V3 · 研究</b><span>同一变化时刻，比较完整重算与中途换条件。测任务成功率、首次正确修正 P95、误执行、重启率与轨迹连续性。若输出不稳定，退回 V2。真正多帧增量前缀单独验证模型改造。</span></div></figure>
 <p class="hint">15 Hz 的帧间隔为 66.7 ms。<a href="https://github.com/vllm-project/vllm-omni/blob/main/recipes/lerobot/Pi05.md">官方 base 示例</a>中 H100、BF16、双相机、10 步的客户端往返 P50 为 301 ms，跨约 4.5 个采样周期。此数字只说明为什么要合并输入，不能代替 LIBERO 的实测。<a href="#interrupts">B 图</a>的 99 ms 是假设参数。</p>
 </section>
-<footer class="row"><span>Skydive　/　功能讨论稿　·　示意图不代表实测性能</span><span><a href="skydive.html">原理分析</a>　<a href="private-runtime.html">开源调研与实验方案</a>　<a href="realtime.proto">Agent 接口草案</a></span></footer>
+<footer class="row"><span>Skydive　/　功能讨论稿　·　示意图不代表实测性能</span><span><a href="references/skydive/architecture.html">原理分析</a>　<a href="private-runtime.html">开源调研与实验方案</a>　<a href="realtime.proto">Agent 接口草案</a></span></footer>
 </main></div>
 <script>
 const el=id=>document.getElementById(id);

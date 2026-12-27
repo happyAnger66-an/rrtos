@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORA 源码分析与 RRTOS 实时架构取舍</title>
+<style>
+:root{--ink:#182f42;--dim:#50667a;--border:#d8e2e6;--teal:#006d61;--tealbg:#e5f4f0;--blue:#2155ae;--bluebg:#eaf1ff;--rust:#a63d10;--rustbg:#fff0e6;--bg:#f6f8f9;--violet:#71419e}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:var(--bg);font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}.wrap{max-width:1370px;margin:auto;display:grid;grid-template-columns:204px minmax(0,1fr);gap:clamp(26px,4vw,66px);padding:0 30px 80px}
+aside{position:sticky;top:0;align-self:start;padding:40px 0 18px;max-height:100vh;overflow:auto}nav{display:grid;gap:4px}nav a{display:flex;gap:13px;padding:9px 12px;text-decoration:none;color:var(--dim);border-radius:7px;align-items:center}nav a span,.kicker,.mono,.stat small,.brand{font:600 12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em}nav a.on,nav a:hover{color:var(--teal);background:#dfefec}nav a.on{font-weight:650}.brand{font-size:16px;letter-spacing:.08em;display:flex;gap:9px;align-items:center;padding:0 10px 21px;border-bottom:1px solid var(--border);margin-bottom:18px}.brand i{width:22px;height:22px;border:5px solid var(--teal);border-radius:50%;box-shadow:inset 0 0 0 2px var(--bg);background:var(--teal)}
+a{color:#18599a;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:#a1bddc}a:hover{color:var(--teal);text-decoration-color:currentColor}aside footer{margin:28px 10px 0;border-top:1px solid var(--border);padding-top:16px;font-size:13px;color:var(--dim)}main{min-width:0}header{padding:39px 0 0}.kicker{color:var(--teal);letter-spacing:.1em}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.1vw,44px);line-height:1.25;letter-spacing:-.035em;margin:9px 0 12px}h2{font-size:clamp(22px,2.15vw,30px);letter-spacing:-.02em;line-height:1.34;margin:6px 0 16px}h3{font-size:17px;margin-bottom:6px}p+p{margin-top:8px}section{margin-top:44px}header+section{margin-top:28px}.lead{font-size:17px;max-width:940px}.sub,figcaption,.source{color:var(--dim);font-size:13px;line-height:1.75}.sub{margin-top:9px}.source{margin-top:13px}figure,.box,.gridbox,.demo{margin:12px 0;background:white;border:1px solid var(--border);border-radius:13px;overflow:hidden}figure{box-shadow:0 4px 16px #203e5210}figcaption{border-top:1px solid var(--border);padding:12px 18px}svg{display:block;width:100%;height:auto;font-family:inherit}svg text{fill:var(--ink)}svg .small{font-size:13px;fill:var(--dim)}svg .node{font-weight:650;font-size:16px}svg .level{font-size:14px;font-weight:650}svg .label{font-size:13px;font-weight:550}svg path{fill:none;stroke-width:2.2;stroke-linejoin:round}svg .rail{stroke-dasharray:5 7;animation:travel 1.6s linear infinite}@keyframes travel{to{stroke-dashoffset:-36}}
+.hscroll,.gridbox{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:12px 15px;vertical-align:top;border-bottom:1px solid #e3eaed}th{background:#edf2f5;color:#385269;font-size:13px;white-space:nowrap}tr:last-child td{border:0}td:first-child{font-weight:600;white-space:nowrap}td a,td code{overflow-wrap:anywhere}.note,.info{background:var(--tealbg);border-left:3px solid var(--teal);padding:13px 17px;margin:14px 0;font-size:14px;border-radius:0 7px 7px 0}.note b{color:var(--teal)}.info{border-color:var(--rust);background:var(--rustbg)}.info b{color:var(--rust)}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}.box{padding:17px 19px;margin:0}.box p{font-size:14px;color:var(--dim)}.box a{overflow-wrap:anywhere}.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:20px}.stat div{background:white;padding:14px 18px}.stat small{color:var(--dim);display:block}.stat b{font-size:22px;letter-spacing:-.02em}.green{color:var(--teal)}.blue{color:var(--blue)}.rust{color:var(--rust)}.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px;align-items:center}.badge{display:inline-block;font-weight:600;line-height:1.8;padding:2px 9px;color:var(--teal);font-size:12px;background:var(--tealbg);border-radius:5px}.badge.new{color:var(--blue);background:var(--bluebg)}.badge.local{color:#74448a;background:#f3eafa}
+code,pre{font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}code{color:#234869;background:#edf2f7;border-radius:4px;padding:1px 4px}pre{padding:14px 16px;margin:8px 0 10px;background:#142f42;color:#d9f8f4;border-radius:8px;overflow:auto}ol,ul{padding-left:21px;margin:5px 0}li+li{margin-top:6px}details{border-top:1px solid var(--border);margin-top:15px;padding-top:12px}summary{font-weight:650;color:var(--teal);cursor:pointer}details p{margin-top:7px;color:var(--dim);font-size:14px}
+.toolbar,.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:13px 16px;border-bottom:1px solid var(--border)}button{background:white;font:inherit;font-size:14px;line-height:1.55;padding:7px 13px;border:1px solid #c9d7dd;border-radius:7px;color:var(--ink);cursor:pointer}button:hover{border-color:var(--teal)}button[aria-pressed=true],button.run{background:var(--teal);color:white;border-color:var(--teal)}button:disabled{opacity:.48;cursor:default}.controls{border-top:1px solid var(--border)}.controls input{flex:1;min-width:100px;accent-color:var(--teal)}.push{margin-left:auto}.caption{padding:15px 18px;min-height:79px;background:#eaf5f2}.caption strong{color:var(--teal);margin-right:10px}.bar{height:8px;width:100%;border-radius:9px;background:#edf1f4;margin:6px 0 0;min-width:85px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:9px}.bar.under i{background:var(--teal)}.numbers td:nth-child(3),.numbers td:nth-child(4){width:22%;font-weight:600}.source a{display:inline-block;margin-right:11px}main>footer{margin-top:34px;padding:15px 0;font-size:13px;color:var(--dim);border-top:1px solid var(--border)}.hint{display:none}.hscroll svg{min-width:800px}
+@media(max-width:1000px){.wrap{display:block;padding:0 20px 55px}aside{padding:10px 0;z-index:4;background:var(--bg);overflow:auto}.brand,aside footer{display:none}nav{display:flex;white-space:nowrap}nav a{padding:7px 10px;font-size:13px;gap:6px}header{padding-top:23px}html{scroll-padding-top:70px}}
+@media(max-width:790px){.hint{display:block;margin:9px 0 0 14px;color:var(--dim);font-size:12px}.cols{grid-template-columns:1fr}.gridbox table{min-width:680px}.wrap{padding-inline:13px}.stat{grid-template-columns:1fr}.stat div{display:flex;align-items:center;justify-content:space-between;padding:9px 13px}.stat b{font-size:18px}.push{margin:0}.lead{font-size:16px}.toolbar button,.controls button{padding:6px 9px}.toolbar,.controls{padding:11px}.controls input{order:5;flex-basis:100%}.controls output{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}svg .rail{animation:none}}
+@media print{body{background:white;font-size:12px}.wrap{display:block;padding:0}aside,.controls,.hint{display:none}section{margin-top:20px}figure,.box,table{break-inside:avoid}.hscroll svg,.gridbox table{min-width:0}th,td{padding:6px;font-size:11px}a{text-decoration:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside><div class="brand"><i></i>RRTOS / 研究</div>
+<nav aria-label="目录">
+<a href="#loop" class="on"><span>01</span>ORA 运行架构</a>
+<a href="#skills"><span>02</span>一次抓取怎么做</a>
+<a href="#results"><span>03</span>效果与评测口径</a>
+<a href="#rt"><span>04</span>能在哪里打断</a>
+<a href="#design"><span>05</span>我们的全双工架构</a>
+<a href="#cases"><span>06</span>五项任务与优先级</a>
+<a href="#source"><span>07</span>源码与依据</a>
+</nav>
+<footer>单会话 · 架构调研<br>ORA v0.1.0<br>RRTOS P0-2 / P0-4<br><br><a href="https://github.com/fast-rua/ORA/tree/v0.1.0">打开上游源码 ↗</a></footer></aside>
+<main>
+<header><div class="kicker">RRTOS　/　OPEN ROBOT-USE AGENTS</div>
+<h1>ORA 如何让通用模型操作机器人？</h1>
+<p class="lead">ORA 把机器人操作拆成模型决策、动作准入、物理执行和独立判分。RRTOS 值得沿用这套分工，再让观测与执行独立推进，使新证据能及时阻止下一段错误动作。</p>
+<div class="badges"><span class="badge">上游源码与公开结果</span><span class="badge local">本地既有实验</span><span class="badge new">架构建议 · 未实施</span></div>
+</header>
+<section id="loop"><div class="kicker">01　/　ORA 运行架构</div>
+<h2>一个任务，两层决策，一条受控的动作通路</h2>
+<p>通用模型可以调用工具，也可以写一小段 Python 组合工具。感知、几何、逆解和运动规划由工具及环境提供。模型无需直接预测每个关节，也无需专门的 VLA。这里的 Pi 是智能体运行框架，与 π0.5 无关。</p>
+<figure><div class="hint">左右滑动查看完整架构</div><div class="hscroll"><svg role="img" aria-label="ORA 模型与工具、监督器和执行环境的分工" viewBox="0 0 1000 472"><defs><marker id="o0" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><polygon points="0,0 6,3 0,6" fill="#2056ac"/></marker><marker id="o1" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><polygon points="0,0 6,3 0,6" fill="#007564"/></marker><marker id="o2" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><polygon points="0,0 6,3 0,6" fill="#a54017"/></marker><marker id="o3" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><polygon points="0,0 6,3 0,6" fill="#71439d"/></marker><marker id="o4" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><polygon points="0,0 6,3 0,6" fill="#617484"/></marker></defs><rect x="16" y="15" width="968" height="103" rx="9" fill="#edf3ff" stroke="none"/><text x="34" y="40" class="level" style="fill:#2056ac" text-anchor="start">策略端　·　Pi + Python Toolkit</text><text x="966" y="40" class="label" style="fill:#2056ac" text-anchor="end">任务说明、当前观测、工具契约与历史</text><rect x="16" y="166" width="968" height="103" rx="9" fill="#fff1e6" stroke="none"/><text x="34" y="191" class="level" style="fill:#a54017" text-anchor="start">监督器</text><text x="163" y="191" class="level" style="fill:#a54017" text-anchor="start">Supervisor</text><text x="966" y="191" class="label" style="fill:#a54017" text-anchor="end">所有改变环境的操作逐个准入</text><rect x="16" y="317" width="968" height="103" rx="9" fill="#e6f6f1" stroke="none"/><text x="34" y="342" class="level" style="fill:#007564" text-anchor="start">环境端</text><text x="163" y="342" class="level" style="fill:#007564" text-anchor="start">独立 Worker</text><text x="806" y="342" class="label" style="fill:#007564" text-anchor="end">后端适配器持有模拟器与控制器</text><rect x="35" y="48" width="200" height="61" rx="9" fill="white" stroke="#2056ac80"/><text x="135" y="73" class="node" style="fill:#2056ac" text-anchor="middle">模型 API</text><text x="135" y="94" class="small" style="fill:#617484" text-anchor="middle">下一步目标与参数</text><rect x="292" y="48" width="200" height="61" rx="9" fill="white" stroke="#2056ac80"/><text x="392" y="73" class="node" style="fill:#2056ac" text-anchor="middle">Pi 智能体</text><text x="392" y="94" class="small" style="fill:#617484" text-anchor="middle">工具调用 / Python 程序</text><rect x="549" y="48" width="200" height="61" rx="9" fill="white" stroke="#2056ac80"/><text x="649" y="73" class="node" style="fill:#2056ac" text-anchor="middle">工具运行时</text><text x="649" y="94" class="small" style="fill:#617484" text-anchor="middle">分割、测量、技能调用</text><rect x="764" y="48" width="200" height="61" rx="9" fill="white" stroke="#61748480"/><text x="864" y="73" class="node" style="fill:#617484" text-anchor="middle">只读结果</text><text x="864" y="94" class="small" style="fill:#617484" text-anchor="middle">几何、掩码、候选位姿</text><path d="M235 70 H291" stroke="#2056ac" marker-end="url(#o0)" /><path d="M292 91 H236" stroke="#2056ac" marker-end="url(#o0)" /><path d="M492 79 H548" stroke="#2056ac" marker-end="url(#o0)" /><path d="M749 79 H763" stroke="#617484" marker-end="url(#o4)" /><path d="M864 109 V124 H458 V110" stroke="#617484" marker-end="url(#o4)" /><rect x="549" y="199" width="200" height="61" rx="9" fill="white" stroke="#a5401780"/><text x="649" y="224" class="node" style="fill:#a54017" text-anchor="middle">动作准入</text><text x="649" y="245" class="small" style="fill:#617484" text-anchor="middle">观测绑定、契约、预算</text><rect x="292" y="199" width="200" height="61" rx="9" fill="white" stroke="#a5401780"/><text x="392" y="224" class="node" style="fill:#a54017" text-anchor="middle">派发与记录</text><text x="392" y="245" class="small" style="fill:#617484" text-anchor="middle">动作 ID、执行进度</text><rect x="35" y="199" width="200" height="61" rx="9" fill="white" stroke="#61748480"/><text x="135" y="224" class="node" style="fill:#617484" text-anchor="middle">回执与新观测</text><text x="135" y="245" class="small" style="fill:#617484" text-anchor="middle">阶段结果、拒绝原因</text><rect x="764" y="199" width="200" height="61" rx="9" fill="white" stroke="#61748480"/><text x="864" y="224" class="node" style="fill:#617484" text-anchor="middle">回放与审计</text><text x="864" y="245" class="small" style="fill:#617484" text-anchor="middle">请求、动作、证据</text><path d="M649 109 V198" stroke="#a54017" marker-end="url(#o2)" class="rail"/><text x="663" y="147" class="label" style="fill:#a54017" text-anchor="start">动作提案</text><path d="M549 229 H493" stroke="#a54017" marker-end="url(#o2)" /><path d="M749 229 H763" stroke="#617484" marker-end="url(#o4)" /><path d="M292 229 H236" stroke="#617484" marker-end="url(#o4)" /><path d="M135 199 V143 H392 V110" stroke="#2056ac" marker-end="url(#o0)" class="rail"/><text x="206" y="135" class="label" style="fill:#2056ac" text-anchor="start">更新上下文</text><rect x="292" y="350" width="200" height="61" rx="9" fill="white" stroke="#00756480"/><text x="392" y="375" class="node" style="fill:#007564" text-anchor="middle">规划与轨迹定时</text><text x="392" y="396" class="small" style="fill:#617484" text-anchor="middle">深度障碍、逆解、限速</text><rect x="549" y="350" width="200" height="61" rx="9" fill="white" stroke="#00756480"/><text x="649" y="375" class="node" style="fill:#007564" text-anchor="middle">执行与测量</text><text x="649" y="396" class="small" style="fill:#617484" text-anchor="middle">写控制点、读真实状态</text><rect x="35" y="350" width="200" height="61" rx="9" fill="white" stroke="#00756480"/><text x="135" y="375" class="node" style="fill:#007564" text-anchor="middle">观测投影</text><text x="135" y="396" class="small" style="fill:#617484" text-anchor="middle">仅公开传感器与状态</text><rect x="764" y="350" width="200" height="61" rx="9" fill="white" stroke="#61748480"/><text x="864" y="375" class="node" style="fill:#617484" text-anchor="middle">官方判分</text><text x="864" y="396" class="small" style="fill:#617484" text-anchor="middle">只进评测记录</text><path d="M392 260 V349" stroke="#a54017" marker-end="url(#o2)" class="rail"/><text x="406" y="300" class="label" style="fill:#a54017" text-anchor="start">已准入动作</text><path d="M492 380 H548" stroke="#007564" marker-end="url(#o1)" /><path d="M749 380 H763" stroke="#617484" marker-end="url(#o4)" /><path d="M649 411 V446 H135 V412" stroke="#007564" marker-end="url(#o1)" class="rail"/><text x="392" y="462" class="label" style="fill:#007564" text-anchor="middle">测得的动作效果与新图像</text><path d="M135 350 V261" stroke="#007564" marker-end="url(#o1)" /><text x="149" y="300" class="label" style="fill:#007564" text-anchor="start">回传</text><path d="M864 350 V261" stroke="#617484" marker-end="url(#o4)" /><text x="878" y="300" class="label" style="fill:#617484" text-anchor="start">评分</text></svg></div>
+<figcaption>箭头表示数据方向，虚线突出动作提案与回执的流动。只读工具可直接返回证据。执行结果回到模型，评测器的私有真值只进入记录。图示为逻辑关系，具体后端也可在工具执行期间同步回传。</figcaption></figure>
+<div class="cols"><div class="box"><h3>模型接收什么</h3><p>任务、机器人手册、坐标系与单位、当前可用工具、公开相机画面与本体状态、上一动作回执和剩余预算。历史可压缩，工具产物可按引用找回。默认不跨任务积累经验。</p></div><div class="box"><h3>谁拥有执行权</h3><p>Python 主进程绑定策略和环境会话。Node.js 里的 Pi 通过 RPC 调工具，环境适配器在独立解释器中运行。版本化的动作提案经 Supervisor 批准，环境才写入控制量。模型说“完成”不会改变官方判分。</p></div></div>
+<details><summary>部署与实验管理也可以单独借鉴</summary><p>RunSpec 描述任务、资源、工具和预算。解析后得到固定的 RunPlan，预检查通过才占用资源。受信任的执行端保存请求、回执和最终判分，完成后封存记录。RPent 的工具调度与取消适合继续用于我们的并发执行，ORA 更值得借鉴的是动作绑定、证据和评测隔离。</p><p>上游支持 LIBERO-Pro、RoboTwin、RoboDojo、RoboCasa365、RoboLab 等仿真环境，也有真实 YAM 工作站接入。可接自托管模型。模型服务、仿真依赖和感知服务需要分别核算，不能直接推定单张 5090 能容纳本地全栈。</p></details><p class="source">上游依据　<a href="https://fastrua.ai/ora/docs/architecture/">架构与运动基座</a><a href="https://fastrua.ai/ora/docs/how-ora-works/">一次模型回合</a><a href="https://fastrua.ai/ora/docs/reference/runtime-lifecycle/">会话生命周期</a></p>
+</section>
+<section id="skills"><div class="kicker">02　/　抓取调用链</div>
+<h2>用一轮推理表达意图，用多个执行阶段验证结果</h2>
+<div class="cols">
+<div class="box"><h3>工具模式 · 模型逐次决定</h3><pre>模型 → 选择工具 → 返回结果
+模型 → 提交动作 → 执行回执
+模型 → 根据回执继续</pre><p>便于重新判断，每次需要模型决策时都要等待。一次复合工具本身也能包含多段运动。</p></div>
+<div class="box"><h3>代码模式 · 模型编排局部分支</h3><pre>模型 → 沙箱中的一个程序
+       读观测 → 调工具 → 检查回执
+       继续 / 换候选 / 返回模型</pre><p>脚本可在当前回合使用更新后的观测。默认每段脚本最多 12 次改变环境的调用，每次都需准入，实际受剩余预算约束。</p></div></div>
+<p>以下是支持抓取工具的配置可走的一条路径。后端、工具集合和模型选项决定实际调用顺序。</p>
+<div class="gridbox"><table><thead><tr><th>步骤</th><th>由谁处理</th><th>输入与输出</th><th>失败时能确定什么</th></tr></thead><tbody>
+<tr><td>① 选目标</td><td>模型 + 感知工具</td><td>文字或点提示 → SAM 3 分割 → 与观测绑定的掩码和目标引用</td><td>目标歧义时，可换视角或重新选择</td></tr>
+<tr><td>② 找抓姿</td><td>几何与抓取规划</td><td>公开 RGB-D、标定 → 点云 → Contact-GraspNet 候选 → 逆解、开度和提离空间筛选</td><td>有候选也可能不可达，规划本身不移动机械臂</td></tr>
+<tr><td>③ 提交候选</td><td>工具 + Supervisor</td><td>绑定观测与动作 ID，核对动作契约和预算，记下本次选定的抓取目标</td><td>记录拒绝阶段、原因与是否已执行</td></tr>
+<tr><td>④ 逐段执行</td><td>技能执行器 + 环境</td><td>张开 → 预抓 → 接近 → 闭合 → 提起。可用深度障碍图、cuRobo 和轨迹定时器</td><td>规划拒绝、跟踪异常和夹爪未到位要分开记录</td></tr>
+<tr><td>⑤ 检查效果</td><td>只读验证阶段</td><td>夹爪测量 + 提起前后可见表面 → 持物证据及原因</td><td>执行完成、物体随动、官方任务成功是三个不同结论</td></tr>
+</tbody></table></div>
+<p class="sub">RoboDojo 的同步工具可逐段执行并取新状态。RoboTwin 的抓取工具可先提交完整技能，由 Supervisor 驱动各阶段。两条实现都保留阶段记录。<a href="https://fastrua.ai/ora/docs/reference/toolkit-execution/">后端差异</a></p>
+<h3 style="margin-top:22px">最值得借鉴的代码 · 物体有没有跟着夹爪走？</h3>
+<figure><div class="hscroll"><svg role="img" aria-label="比较提起后物体随夹爪移动和保持静止两个假设" viewBox="0 0 990 230">
+<defs>
+<g id="jaw" fill="none" stroke="#426175" stroke-width="8" stroke-linejoin="round"><path style="stroke-width:8" d="M0 -35V-20 M-41 20V-20H41V20"/></g>
+<g id="parcel"><rect x="-32" y="-15" width="64" height="44" rx="4" fill="#eac49b" stroke="#a56e3a"/><path d="M-16 -15V29" stroke="#b27c46"/><path d="M-27 -11H27 M-27 0H27 M-27 10H27 M-27 20H27" stroke="#86561d" stroke-width="4" stroke-dasharray="3 5"/></g>
+<g id="table"><path d="M-103 0H103" stroke="#7893a2"/><rect x="-103" y="2" width="206" height="6" fill="#e7edf0"/></g>
+</defs>
+<g text-anchor="middle" font-size="16" font-weight="600"><text x="132" y="30">闭合后 · 建立基准</text><text x="374" y="30">随夹爪移动</text><text x="616" y="30">仍在原处</text><text x="858" y="30">遮挡或区别太小</text></g>
+<g transform="translate(132,136)"><use href="#table" y="29"/><use href="#jaw"/><use href="#parcel"/></g>
+<g transform="translate(374,88)"><use href="#table" y="77"/><use href="#jaw"/><use href="#parcel"/><rect x="-32" y="33" width="64" height="44" rx="4" fill="none" stroke="#97acb8" stroke-dasharray="4 4"/><path d="M59 64V8 M52 15L59 7 66 15" stroke="#007564"/></g>
+<g transform="translate(616,88)"><use href="#table" y="77"/><use href="#jaw"/><use href="#parcel" y="48"/><rect x="-32" y="-15" width="64" height="44" rx="4" fill="none" stroke="#97acb8" stroke-dasharray="4 4"/></g>
+<g transform="translate(858,88)"><use href="#table" y="77"/><use href="#jaw"/><rect x="-54" y="-7" width="108" height="82" rx="6" fill="#e8ebef"/><text x="0" y="48" text-anchor="middle" style="font-size:33px;fill:#627487">?</text></g>
+<g text-anchor="middle" font-size="14"><text x="132" y="203">原始目标点云 P</text><text x="374" y="203" style="fill:#006d61">支持随动假设</text><text x="616" y="203" style="fill:#a63d10">支持静止假设</text><text x="858" y="203">证据不足，保留未知</text></g>
+</svg></div>
+<figcaption>算法示意，未使用仿真真值。比较原始点云 P 和按夹爪实际位姿变换后的 P′，哪组点在提起后的深度图里有更多邻近点。该结果不能单独确认物体身份或稳定夹持。</figcaption></figure>
+<details><summary>展开源码条件与适用边界</summary><p>在 <a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/agent/toolkit/tools/grasp_execute/_lift_evidence.py#L9-L72">compare_surfaces</a> 中，先检查目标在闭合后仍可见。用近邻距离 ≤ 6 mm 的点占比计算支持率。预期运动中位数不足 18 mm，或两种解释区分不开时返回 unknown。胜出假设要求支持率至少 90%，且领先至少 25 个百分点。阈值属于该实现，迁移前需按深度误差和相机标定验证。</p><p>运动皮带上的未抓物体也会移动。用于 C-TR-02 时应加入“物体随传送带移动”这一假设。动态罐子翻倒会改变可见表面，也可能得到未知。模型或验证器输出证据，是否继续转运由技能规则决定。</p></details>
+<p class="source">读源码　<a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/agent/code_mode/contract.py#L80-L91">脚本预算</a><a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/agent/toolkit/tools/grasp_plan/README.md">候选排序</a><a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/agent/toolkit/tools/grasp_execute/_stages.py#L58-L137">逐段执行</a><a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/agent/toolkit/host/skills/driver.py#L176-L248">技能驱动</a><a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/agent/toolkit/host/skills/jaw_hold.py">夹爪证据</a></p></section>
+<section id="results"><div class="kicker">03　/　作者公开数据</div><h2>任务能做成，与能否在预算内做成</h2>
+<p>ORA v0.1 使用 DeepSeek-V4.1-Flash 的零样本代码模式。RoboLab、RoboDojo 可在步数上限后继续。另两项到上限结束。以下是作者公开实验，本次没有在 5090 复跑。</p>
+<div class="gridbox"><table class="numbers"><thead><tr><th>评测集</th><th>样本</th><th>计入后续成功</th><th>步数预算内</th><th>解读</th></tr></thead><tbody><tr><td>LIBERO-Pro</td><td>800</td><td>87.5%<div class="bar"><i style="width:87.5%"></i></div></td><td>87.5%<div class="bar under"><i style="width:87.5%"></i></div></td><td>700/800，工具模式 85.4%</td></tr><tr><td>RoboTwin 2.0</td><td>235</td><td>79.6%<div class="bar"><i style="width:79.6%"></i></div></td><td>79.6%<div class="bar under"><i style="width:79.6%"></i></div></td><td>187/235，工具模式 80.4%</td></tr><tr><td>RoboLab</td><td>500</td><td>79.2%<div class="bar"><i style="width:79.2%"></i></div></td><td>67.0%<div class="bar under"><i style="width:67.0%"></i></div></td><td>覆盖 120 项中的 100 项</td></tr><tr><td>RoboDojo</td><td>198</td><td>39.9%<div class="bar"><i style="width:39.9%"></i></div></td><td>10.6%<div class="bar under"><i style="width:10.6%"></i></div></td><td>79 次成功中有 58 次超步数</td></tr></tbody></table></div>
+<div class="stat"><div><small>每个有动作的模型回合</small><b class="green">1.10 → 3.62 个动作</b></div><div><small>每个动作的推理字符数</small><b class="blue">33.4k → 12.7k</b></div><div><small>RoboDojo 碰撞中止动作占比</small><b class="green">14.1% → 7.0%</b></div></div>
+<p class="sub">前两项来自 59 个 RoboDojo 案例的工具与程序对照。第三项来自匹配案例的运动系统对照，分母为运动次数，不能把降幅全部归因给代码模式。</p>
+<div class="info"><b>对实时系统最有用的反例　</b>另一组 156 个 RoboDojo 案例中，DeepSeek 从工具切到程序，总成功数 58 → 76，预算内却从 36 降至 30。动作打包可以减少模型往返，长程序也可能多耗物理步。步数预算不等同于墙钟延迟，这些数据不能证明新事件响应更快。</div>
+<p class="source">数据来源　<a href="https://fastrua.ai/blog/2026-11-code-mode/">作者实验与附录 How successes are counted</a><a href="https://github.com/fast-rua/ORA/tree/v0.1.0#results">发布版本结果</a><a href="https://fastrua.ai/ora/docs/evaluation/protocol/">评测协议</a></p></section>
+<section id="rt"><div class="kicker">04　/　打断边界</div>
+<h2>程序可以很长，交给设备的不可撤销动作要短</h2>
+<div class="gridbox"><table><thead><tr><th>触发条件</th><th>ORA v0.1 可以做什么</th><th>RRTOS 还需要什么</th></tr></thead><tbody>
+<tr><td>用户改目标</td><td>普通引导消息在下次模型调用前处理。停止运行可中断策略请求并丢弃在途返回</td><td>只撤销相关计划，保留会话和已执行事实。迟到结果不能重新下发</td></tr>
+<tr><td>新画面到达</td><td>工具可读取更新后的公开观测。同步动作需绑定当前发布的观测 ID 和摘要</td><td>持续收帧，判断变化是否与目标有关。新帧号本身不能判定原动作已经失效</td></tr>
+<tr><td>动作执行异常</td><td>跟踪保护、阶段中止、拒绝原因与动作记录。技能中的测量不必每次再问大模型</td><td>定义可切换边界，回报已执行前缀，根据实测位置和速度接续</td></tr>
+<tr><td>推理变慢</td><td>可限制预算，复用同帧的部分感知结果。未发现通用的在途视觉追加与增量 Prefill 接口</td><td>新观测覆盖待处理旧帧。按请求 ID 取消或隔离晚到结果。执行端独立决定暂停</td></tr>
+</tbody></table></div>
+<div class="note"><b>读懂 realtime 配置　</b>默认关闭执行录像采集、额外的可达性参考查询和预览图，减少关键路径开销。运动规划和必要的执行检查仍在。这个开关没有定义 1× 物理时钟，也没有赋予模型边生成边消费新画面的能力。</div>
+<p class="source"><a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/orchestrator/episode/operator_stop.py#L26-L60">停止时处理在途回复</a><a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/orchestrator/episode/tool_execution.py#L225-L257">准入检查</a><a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/agent/code_mode/reuse.py">同帧复用</a><a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/orchestrator/spec/latency.py#L42-L55">实时开关</a><a href="https://fastrua.ai/ora/docs/reference/latency-profile/">耗时分析</a></p>
+</section>
+<section id="design"><div class="kicker">05　/　RRTOS 架构建议 · 未实施</div>
+<h2>按三层划分职责，让规划、检查和控制并行</h2>
+<p>单会话先把任务计划、技能阶段、设备控制段分开。一次模型回复可以覆盖完整任务，技能依据新证据推进阶段，设备只接受当前足以安全执行的一小段。已有模型和确定性技能共用这个入口。</p>
+<figure><div class="hint">左右滑动查看全部并发路径</div><div class="hscroll"><svg role="img" aria-label="RRTOS 单会话观测、决策、打断和执行通路" viewBox="0 0 1000 472"><defs><marker id="r0" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><polygon points="0,0 6,3 0,6" fill="#2056ac"/></marker><marker id="r1" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><polygon points="0,0 6,3 0,6" fill="#007564"/></marker><marker id="r2" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><polygon points="0,0 6,3 0,6" fill="#a54017"/></marker><marker id="r3" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><polygon points="0,0 6,3 0,6" fill="#71439d"/></marker><marker id="r4" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><polygon points="0,0 6,3 0,6" fill="#617484"/></marker></defs><rect x="16" y="15" width="968" height="103" rx="9" fill="#e6f6f1" stroke="none"/><text x="34" y="40" class="level" style="fill:#007564" text-anchor="start">Env　·　观测与执行各自推进</text><text x="966" y="40" class="label" style="fill:#007564" text-anchor="end">设备端拥有最终执行权</text><rect x="16" y="166" width="968" height="103" rx="9" fill="#edf3ff" stroke="none"/><text x="34" y="191" class="level" style="fill:#2056ac" text-anchor="start">Agent</text><text x="163" y="191" class="level" style="fill:#2056ac" text-anchor="start">持续检查，按需规划</text><text x="832" y="191" class="label" style="fill:#2056ac" text-anchor="end">只写入有效动作</text><rect x="16" y="317" width="968" height="103" rx="9" fill="#f4edfb" stroke="none"/><text x="34" y="342" class="level" style="fill:#71439d" text-anchor="start">推理服务</text><text x="243" y="342" class="level" style="fill:#71439d" text-anchor="start">按需调用</text><text x="806" y="342" class="label" style="fill:#71439d" text-anchor="end">独立的推理请求，慢返回不能恢复旧计划</text><rect x="35" y="48" width="200" height="61" rx="9" fill="white" stroke="#00756480"/><text x="135" y="73" class="node" style="fill:#007564" text-anchor="middle">相机与本体状态</text><text x="135" y="94" class="small" style="fill:#617484" text-anchor="middle">采集时刻、帧号</text><rect x="292" y="48" width="200" height="61" rx="9" fill="white" stroke="#00756480"/><text x="392" y="73" class="node" style="fill:#007564" text-anchor="middle">执行回执</text><text x="392" y="94" class="small" style="fill:#617484" text-anchor="middle">已执行前缀、实测位姿</text><rect x="549" y="48" width="200" height="61" rx="9" fill="white" stroke="#00756480"/><text x="649" y="73" class="node" style="fill:#007564" text-anchor="middle">本地控制器</text><text x="649" y="94" class="small" style="fill:#617484" text-anchor="middle">缓冲、跟踪、保持</text><rect x="764" y="48" width="200" height="61" rx="9" fill="white" stroke="#a5401780"/><text x="864" y="73" class="node" style="fill:#a54017" text-anchor="middle">现场接管</text><text x="864" y="94" class="small" style="fill:#617484" text-anchor="middle">本地优先、撤销授权</text><path d="M764 79 H750" stroke="#a54017" marker-end="url(#r2)" /><path d="M549 79 H493" stroke="#007564" marker-end="url(#r1)" class="rail"/><rect x="35" y="199" width="200" height="61" rx="9" fill="white" stroke="#2056ac80"/><text x="135" y="224" class="node" style="fill:#2056ac" text-anchor="middle">最新观测</text><text x="135" y="245" class="small" style="fill:#617484" text-anchor="middle">对齐、去重、有界队列</text><rect x="292" y="199" width="200" height="61" rx="9" fill="white" stroke="#2056ac80"/><text x="392" y="224" class="node" style="fill:#2056ac" text-anchor="middle">动作有效性检查</text><text x="392" y="245" class="small" style="fill:#617484" text-anchor="middle">比较预期与实测效果</text><rect x="549" y="199" width="200" height="61" rx="9" fill="white" stroke="#a5401780"/><text x="649" y="224" class="node" style="fill:#a54017" text-anchor="middle">准入与单写仲裁</text><text x="649" y="245" class="small" style="fill:#617484" text-anchor="middle">版本、期限、切换点</text><rect x="764" y="199" width="200" height="61" rx="9" fill="white" stroke="#2056ac80"/><text x="864" y="224" class="node" style="fill:#2056ac" text-anchor="middle">任务与技能</text><text x="864" y="245" class="small" style="fill:#617484" text-anchor="middle">分阶段、记录进度</text><path d="M135 109 V198" stroke="#007564" marker-end="url(#r1)" class="rail"/><text x="147" y="148" class="label" style="fill:#007564" text-anchor="start">观测</text><path d="M392 109 V198" stroke="#007564" marker-end="url(#r1)" class="rail"/><text x="406" y="148" class="label" style="fill:#007564" text-anchor="start">反馈</text><path d="M235 230 H291" stroke="#2056ac" marker-end="url(#r0)" class="rail"/><path d="M492 230 H548" stroke="#a54017" marker-end="url(#r2)" class="rail"/><text x="520" y="220" class="label" style="fill:#a54017" text-anchor="middle">撤销</text><path d="M649 199 V110" stroke="#a54017" marker-end="url(#r2)" class="rail"/><text x="662" y="148" class="label" style="fill:#a54017" text-anchor="start">下发 / 停止</text><path d="M764 230 H750" stroke="#2056ac" marker-end="url(#r0)" /><path d="M481 199 V160 H864 V198" stroke="#2056ac" marker-end="url(#r0)" /><text x="851" y="153" class="label" style="fill:#2056ac" text-anchor="middle">阶段事件</text><rect x="35" y="350" width="200" height="61" rx="9" fill="white" stroke="#71439d80"/><text x="135" y="375" class="node" style="fill:#71439d" text-anchor="middle">输入快照</text><text x="135" y="396" class="small" style="fill:#617484" text-anchor="middle">关联任务、帧与版本</text><rect x="292" y="350" width="200" height="61" rx="9" fill="white" stroke="#71439d80"/><text x="392" y="375" class="node" style="fill:#71439d" text-anchor="middle">异步推理</text><text x="392" y="396" class="small" style="fill:#617484" text-anchor="middle">识别、复核或规划</text><rect x="549" y="350" width="200" height="61" rx="9" fill="white" stroke="#71439d80"/><text x="649" y="375" class="node" style="fill:#71439d" text-anchor="middle">候选结果</text><text x="649" y="396" class="small" style="fill:#617484" text-anchor="middle">输出引用、状态、原因</text><rect x="764" y="350" width="200" height="61" rx="9" fill="white" stroke="#71439d80"/><text x="864" y="375" class="node" style="fill:#71439d" text-anchor="middle">发布或取消</text><text x="864" y="396" class="small" style="fill:#617484" text-anchor="middle">不直接写动作</text><path d="M135 260 V349" stroke="#71439d" marker-end="url(#r3)" class="rail"/><text x="150" y="300" class="label" style="fill:#71439d" text-anchor="start">抽取证据</text><path d="M235 380 H291" stroke="#71439d" marker-end="url(#r3)" class="rail"/><path d="M492 380 H548" stroke="#71439d" marker-end="url(#r3)" /><path d="M749 380 H763" stroke="#71439d" marker-end="url(#r3)" /><path d="M864 350 V261" stroke="#71439d" marker-end="url(#r3)" class="rail"/><text x="877" y="300" class="label" style="fill:#71439d" text-anchor="start">候选</text><path d="M814 260 V286 H203 V349" stroke="#2056ac" marker-end="url(#r0)" /><text x="469" y="304" class="label" style="fill:#2056ac" text-anchor="middle">按需请求，携带技能与版本</text><text x="500" y="452" class="level" style="fill:#617484" text-anchor="middle">快路径　观测 → 失效检查 → 暂停旧动作　　　　慢路径　新证据 → 推理 → 审核替代动作</text></svg></div>
+<figcaption>绿线为观测与回执，蓝线为任务与技能事件，橙线为动作和撤销，紫线为推理数据。示意图中不同逻辑流可以共用连接。任务编排与检查可在一个进程内运行。</figcaption></figure>
+<div class="demo">
+<div class="toolbar"><b>夹爪闭合后，是否继续转运？</b><span class="push sub" style="margin-top:0">设计演示 · 同一时间轴上的 6 个快照，非实测</span></div>
+<div class="toolbar" id="scenarios"><button data-mode="0" aria-pressed="true">目标随动</button><button data-mode="1" aria-pressed="false">目标留在桌面</button><button data-mode="2" aria-pressed="false">夹爪遮挡</button></div>
+<div class="hscroll"><svg id="swim" role="img" aria-label="同一时刻的相机、检查、推理、准入与执行状态" viewBox="0 0 994 288"></svg></div>
+<div class="controls"><button class="run" id="play">播放</button><button id="prev">上一步</button><button id="next">下一步</button><input id="cursor" type="range" min="0" max="5" step="1" value="3" aria-label="并发快照"><output id="time" class="mono"></output></div>
+<div id="caption" class="caption" aria-live="polite"></div></div>
+<div class="cols">
+<div class="box"><h3>先停掉失效的后续动作</h3><p>观测和本体读数形成事件。Agent 撤销计划 v7 的未提交部分，Env 在允许的边界停止并报告执行到哪一项。现场接管不依赖云端推理。</p></div>
+<div class="box"><h3>再从真实状态接入 v8</h3><p>旧动作停止与新候选准备可并行。替代段需要匹配最新状态、任务版本与设备约束。若重规划依赖停止后的实际位姿，这一步必须等回执。</p></div></div>
+<div class="note"><b>两条计时线　</b>从同一事件起算，分别记录旧动作实际停止和新动作首次生效。能并行准备时，T<sub>修正</sub> = T<sub>发现</sub> + max(T<sub>停旧</sub>, T<sub>新候选就绪</sub>) + T<sub>复核与等待切换</sub>。若必须先获取新状态再规划，相关依赖串行相加。取消请求到达不能当作控制器已停。</div>
+<h3>对照已有代码，哪些值得保留</h3>
+<div class="gridbox"><table><thead><tr><th>位置</th><th>现有基础</th><th>借鉴与改造</th></tr></thead><tbody>
+<tr><td>Env 观测</td><td><a href="../../../env/ruabench/observation/observer.py">Streams / Latest</a>，相机 15 Hz、状态读端 20 Hz</td><td>按捕获时间和坐标系对齐，保留最新帧。关键事件、接管和回执单独可靠传递</td></tr>
+<tr><td>Agent 感知</td><td>ORA 的 <a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/agent/toolkit/lib/geometry.py">几何函数</a>、<a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/agent/toolkit/tools/grasp_execute/_lift_evidence.py#L30-L72">表面比对</a></td><td>优先试接纯计算函数。适配相机标定、点云单位、末端坐标与遮挡策略。夹爪编码器阈值不能跨机型照搬</td></tr>
+<tr><td>Agent 技能</td><td><a href="../../../agent/ruabench/intercept/catch.py">接球版本管理</a>、<a href="../../../agent/ruabench/sort_parcels.py">分拣技能</a></td><td>把任务脚本拆成可复用阶段。每一段声明前置条件、预期效果、失败原因和可中断边界</td></tr>
+<tr><td>Agent 准入</td><td><a href="../realtime.proto">现有协议草案</a>中的 Session、Goal、Chunk、Ack</td><td>增加计划版本、技能阶段和撤销范围。校验动作身份、来源帧、截止时间与目标变化。重复请求只回原收据</td></tr>
+<tr><td>Env 执行</td><td><a href="../../../agent/ruabench/intercept/client.py">单写调用</a>、<a href="../../../agent/runtime/l3_motion.py">轨迹校验</a>、<a href="../../../env/domino/clock_p04.py">仿真时钟</a></td><td>分别适配 Panda 与 ALOHA。后端不支持撤回在途动作时，只取消未提交尾段并等待当前段结束</td></tr>
+<tr><td>推理服务</td><td>既有模型服务、几何策略或固定技能</td><td>统一请求 ID、版本、输入快照、截止时间。取消 GPU 请求可选，阻止旧结果重获执行权是必需能力</td></tr>
+<tr><td>评测与回放</td><td><a href="../../../env/p04/audit.py">P0-4 审计</a>和既有录像</td><td>借鉴 ORA 动作日志。将模型建议、准入、实际控制点、效果证据和任务判分分开，保留拒绝与未知</td></tr>
+</tbody></table></div>
+<p class="sub">Session.epoch 用于会话级失效，plan_version 用于同一会话内换轨。动作唯一键建议用 session + epoch + action_id。回执带 applied_count 和 last_applied_tick。当前协议文件属于设计稿，表中改造尚未实现。</p>
+</section>
+<section id="cases"><div class="kicker">06　/　优先级与现有证据</div>
+<h2>从连续分拣切入，用五项任务验证同一套能力</h2>
+<p>先统一阶段、执行回执和失效处理，再谈换模型。每种技能只声明自己要验证的效果、需要的传感器和允许的动作边界。</p>
+<div class="gridbox"><table><thead><tr><th>固定任务</th><th>关键观察</th><th>系统应支持的反应</th><th>除整轮成功率外看什么</th></tr></thead><tbody>
+<tr><td>C-TR-02 · 连续分拣</td><td>抓前选点、提起后是否随动、放置后是否释放</td><td>持物证据冲突时暂停转运，复查后接续或重抓</td><td>抓后误判、正确入篮、空抓后误转运</td></tr>
+<tr><td>C-TR-01 · 指定编号</td><td>可读时间窗口、输入年龄、目标关联</td><td>读号失败换视角，错过抓取窗口则拒绝过时拦截</td><td>首个有效读号至动作时间、错抓率</td></tr>
+<tr><td>BASKET-RECOVER-01 · 接球</td><td>落点偏移、可达时间与在途段</td><td>预测失效时撤销余段，按已执行前缀重新接轨</td><td>实际触发次数、停止与修正延迟、回收入篮数</td></tr>
+<tr><td>BOOK-EXTRACT-01 · 抽书</td><td>目标位移、邻书倾斜和夹持滑移</td><td>限制接触段，执行异常时停止拉动并重新定位</td><td>提取进度、邻书稳定、错误中止</td></tr>
+<tr><td>LID-PROP-01 · 撑盖取扳手</td><td>支撑物与盖子状态，工具是否可达</td><td>维持“盖已撑稳”的条件，失效时中止取物并恢复支撑</td><td>支撑保持、取放成功、阶段回退</td></tr>
+</tbody></table></div>
+<div class="cols">
+<div class="box"><h3>已有证据 · 抓到却放弃</h3><p>C-TR-02 Seed 1 离线第 63.75 秒，复核给出 EMPTY，但画面可见纸盒，爪间距约 64 mm。应保留冲突证据。单独依据图像、爪宽任一项都可能误判。</p><p><a href="../../../tests/ruabench/molmo2-8b/cases/multi-task/p0-4/check006375.png">查看当时送检图</a>　<a href="../../reports/P0-4-results.md">P0-4 结果</a></p></div>
+<div class="box"><h3>已有证据 · 空抓仍继续</h3><p>DOMINO 罐子 Seed 100001 实时约 19.72 秒接触，123.91 秒已抬起空篮。可作为跨平台复盘样例。若后端没有合适深度视图，保留未知，评测私有信息不可充当控制输入。</p><p><a href="../../../tests/domino/puma/cases/multi-task/p0-4/empty-basket-100001.jpg">查看抬空篮画面</a>　<a href="../../../tests/domino/puma/cases/multi-task/p0-4/README.md">分项与录像</a></p></div>
+</div>
+<div class="note"><b>推进顺序　</b>① 用既有日志复原“提案 → 实际执行 → 回执 → 任务效果”，缺证据就标不可判定。② 对同一技能增加阶段检查，先只记录建议，再比较启用与关闭。③ 最后接入在途撤销与轨迹接续，专门统计是否触发。<a href="../../../tests/ruabench/no-policy/cases/BASKET-RECOVER-01/p0-2-intercept/README.md">P0-2 九轮正式接球</a>没有一次因预测偏移重规划，因此必须另有受控触发案例。</div>
+<p class="sub">以上是架构建议。完整开发方案、用例及验收阈值仍需单独评审。五项按 <a href="../../../tests/ruabench/regression.json">固定清单</a> 分组，报告三种时间口径，包括任务步数、仿真时间和墙钟。除成功率，保留分项、误打断、漏打断和超时统计。</p>
+</section>
+<section id="source"><div class="kicker">07　/　追到源文件</div><h2>建议按这个顺序读 ORA</h2>
+<div class="gridbox"><table><thead><tr><th>问题</th><th>源码入口 · ccd1801</th><th>阅读重点</th></tr></thead><tbody>
+<tr><td>谁推进回合</td><td><a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/orchestrator/episode/loop.py#L485-L511">loop.py</a> · <a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora-pi/src/core/dispatch.ts">dispatch.ts</a></td><td>先检查终局、停止和预算，再区分工具内已执行与待派发的提案</td></tr>
+<tr><td>模型怎么写程序</td><td><a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/agent/code_mode/README.md">code_mode</a> · <a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/agent/code_mode/sandbox.py#L197">sandbox.py</a> · <a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/orchestrator/episode/code_mode_execution.py">执行适配</a></td><td>Python 沙箱、持久工作目录、脚本内工具和实际动作记账</td></tr>
+<tr><td>模型与工具边界</td><td><a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/agent/model_services/grounding_grasp.py">感知服务</a> · <a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/agent/toolkit/tools/vision_ground/README.md">视觉定位</a></td><td>公共观测与可替换感知服务分离，按配置暴露能力</td></tr>
+<tr><td>失败后能否重发</td><td><a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/orchestrator/episode/tool_execution.py#L90-L185">工具账本</a> · <a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/orchestrator/episode/skill_sequence_job.py#L61">技能序列</a></td><td>开始记录后若失联，执行结果可能未知。先核实真实状态，避免盲目重复动作</td></tr>
+<tr><td>轨迹和跟踪</td><td><a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/environment/controllers/motion_planner.py">规划器</a> · <a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/environment/controllers/motion_progress.py">进度检测</a> · <a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/ora/environment/controllers/fk_parity.py">运动学校验</a></td><td>后端特定控制约定、受阻检测和共享规划接口，不应原样搬用其他机型参数</td></tr>
+<tr><td>现场操作与仿真</td><td><a href="https://fastrua.ai/ora/docs/architecture/">上游部署说明</a> · <a href="https://github.com/fast-rua/ORA/blob/ccd1801ebec262ad5764af163519c14260c943a4/NOTICE">依赖许可</a></td><td>官方含 I2RT YAM 实机适配，默认规划路径有差异。没有现成 RUABench 适配器。复用前核对第三方许可</td></tr>
+</tbody></table></div></section>
+<footer>范围　ORA v0.1.0 源码静态分析、上游结果与 RRTOS 历史录像记录。未部署 ORA、未新增评测，演示中的分支与时间均属设计示意。<a href="../index.html">RRTOS 原设计</a></footer>
+</main></div>
+<script>
+const $=s=>document.querySelector(s)
+const phases=['接近','闭合','短距离提起','核对证据','处置结果','下一动作']
+const lanes=['Env · 采集','Agent · 检查','推理服务','Agent · 准入','Env · 执行']
+const starts=[['目标可见','爪位更新','新深度图'],['跟踪目标','记录基准','比较两种假设'],['准备后续计划','计算中','计算中'],['允许接近','允许闭合','只准提起'],['移动到预抓位','闭合夹爪','执行提起段']]
+const branch=[
+[['随动证据','继续采集','继续采集'],['支持随动','核对新状态','检查是否滑落'],['返回候选 v7','空闲','空闲'],['复核 v7','允许转运','检查下一段'],['到切换点','接收转运段','开始转运']],
+[['目标仍在桌上','回报停止位置','持续观测'],['支持静止','更新目标位置','验证新目标'],['v7 在途','v7 迟到','准备重抓 v8'],['冻结转运','拒绝旧 v7','等待候选 v8'],['到切换点','保持并回执','保持']],
+[['画面受遮挡','取得新视角','补充状态'],['证据不足','请求复查','仍待确认'],['返回候选 v7','复查请求','计算中'],['暂缓 v7','只准复查','不准转运'],['到切换点','保持','保持']]
+]
+const common=['任务计划允许抓取。相机仍在采集，后续规划与机械臂接近可并行。','记录闭合后的实际位置、夹爪反馈和可见表面，为提起后的判断建立基准。','只提交提起段，转运留在待审队列。提起过程中继续接收新画面，不等待后续模型回复。']
+const notes=[
+['可见表面更符合随动假设。结合夹爪和阶段回执复核候选 v7。','通过版本、状态与期限校验后，才允许向设备下发转运段。','执行转运，后台继续监测滑移。是否最终入篮由评测器单独判定。'],
+['发现目标仍在桌面，先冻结转运、使 v7 失效。无需等待在途推理返回。','设备回报已执行前缀。旧推理此时返回也不能恢复 v7，记录拒绝原因。','已有动作没有被倒回。根据实际停止位置和最新证据准备 v8，未通过复核前继续保持。'],
+['遮挡导致两种解释都不可靠。保留未知，暂缓转运，避免直接宣布抓取失败。','可请求其他相机视角或用已有模型复核。禁止以评测真值补全未知状态。','如果到达复查期限仍不能确认，按该技能的退出规则结束或请求接管，不无限等待。']
+]
+let mode=0,index=3,timer=null
+function show(){
+ let x='<rect x="'+(144+index*140)+'" y="5" width="140" height="275" rx="8" fill="#e5edf1"/>'
+ const colors=['#006e61','#1f54ad','#71419e','#994312','#006e61']
+ phases.forEach((v,i)=>x+='<text text-anchor="middle" x="'+(214+i*140)+'" y="29" font-size="14" font-weight="600">'+(i+1)+'　'+v+'</text>')
+ lanes.forEach((v,r)=>{
+  let y=44+r*47
+  x+='<text x="13" y="'+(y+25)+'" class="level">'+v+'</text>'
+  starts[r].concat(branch[mode][r]).forEach((w,i)=>{
+   const c=colors[r],left=148+i*140
+   x+='<rect x="'+left+'" y="'+y+'" width="132" height="40" rx="6" fill="'+(i===index?c:c+(i<index?'19':'0b'))+'"/>'
+   x+='<text text-anchor="middle" x="'+(left+66)+'" y="'+(y+25)+'" style="font-size:14px;fill:'+(i===index?'white':i<index?c:'#677786')+'">'+w+'</text>'
+  })
+ })
+ $('#swim').innerHTML=x
+ $('#time').textContent=(index+1)+' / 6'
+ $('#caption').innerHTML='<strong>'+phases[index]+'</strong>'+(index<3?common[index]:notes[mode][index-3])
+ $('#prev').disabled=index===0;$('#next').disabled=index===5
+ $('#cursor').value=index
+ $('#play').textContent=timer?'暂停':index===5?'重播':'播放'
+}
+function pause(){clearInterval(timer);timer=null}
+function seek(i){pause();index=Math.max(0,Math.min(5,i));show()}
+$('#prev').onclick=()=>seek(index-1)
+$('#next').onclick=()=>seek(index+1)
+$('#cursor').oninput=e=>seek(Number(e.target.value))
+$('#play').onclick=()=>{
+ if(timer)pause()
+ else{
+  if(index===5)index=0
+  timer=setInterval(()=>{index++;if(index===5)pause();show()},1600)
+ }
+ show()
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+ mode=Number(b.dataset.mode)
+ document.querySelectorAll('[data-mode]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)))
+ seek(3)
+})
+show()
+function spot(){
+ const links=[...document.querySelectorAll('nav a')]
+ const chosen=links.filter(a=>$(a.hash).getBoundingClientRect().top<=160).pop()||links[0]
+ links.forEach(a=>a.classList.toggle('on',a===chosen))
+}
+window.addEventListener('scroll',spot,{passive:true});spot()
+</script></body></html>

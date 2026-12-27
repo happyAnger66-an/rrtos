@@ -2,7 +2,7 @@
 
 **官方判定成功 2/6 → 3/6，多 1 轮。** 新增的成功是粉色玩具车 100010，实时终帧仍疑似被夹持。另两条玩具车布局两侧都完成，罐子两侧都没提起。任务分与视频必须一起看。
 
-[总体报告](../../../../../../docs/features/P0-4-results.md) · [用例](TEST_PLAN.md) · [逐轮结果](results.json) · [时钟与动作审计](audit.json) · [部署记录](deployment.json) · [复现](../../../../../../env/p04/README.md)
+[总体报告](../../../../../../docs/reports/P0-4-results.md) · [用例](TEST_PLAN.md) · [逐轮结果](results.json) · [时钟与动作审计](audit.json) · [部署记录](deployment.json) · [复现](../../../../../../env/p04/README.md)
 
 ## 配对结果
 

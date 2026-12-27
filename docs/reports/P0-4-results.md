@@ -1,6 +1,6 @@
 # P0-4 · 推理期间环境继续运动，任务还能完成吗？
 
-[51 秒视频对照](P0-4.mp4) · [Molmo2 的 6 对完整录像](../../tests/ruabench/molmo2-8b/cases/multi-task/p0-4/README.md) · [PUMA 的 6 对完整录像](../../tests/domino/puma/cases/multi-task/p0-4/README.md) · [方案与测试用例](PUMA-MOLMO2-P0-4.md) · [部署与复现](../../env/p04/README.md)
+[51 秒视频对照](P0-4.mp4) · [Molmo2 的 6 对完整录像](../../tests/ruabench/molmo2-8b/cases/multi-task/p0-4/README.md) · [PUMA 的 6 对完整录像](../../tests/domino/puma/cases/multi-task/p0-4/README.md) · [方案与测试用例](../features/PUMA-MOLMO2-P0-4.md) · [部署与复现](../../env/p04/README.md)
 
 **24 轮全部有效。Molmo2 整轮成功数持平。PUMA 多成功一轮，但录像未能确认玩具车已稳定释放。** 每项只有 3 对，暂不能认为实时调度提升了成功率。
 
